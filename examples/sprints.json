@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "namespace": "agenda-exemplo",
+  "target": {
+    "owner": "octocat",
+    "ownerType": "user",
+    "repositories": ["octocat/agenda"],
+    "projectTitle": "Agenda comunitária"
+  },
+  "profile": "sprints",
+  "dependencies": true,
+  "sprints": { "start": "2026-12-07", "days": 14, "count": 3 },
+  "areas": ["Agenda", "Consulta"],
+  "issues": [
+    {
+      "key": "contrato",
+      "title": "Definir os dados de um evento",
+      "kind": "docs",
+      "impact": "high",
+      "effort": "small",
+      "sprint": "S1",
+      "area": "Agenda",
+      "acceptance": ["Definir título, horário e local do evento"],
+      "labels": ["area:agenda"]
+    },
+    {
+      "key": "cadastro",
+      "title": "Cadastrar um evento",
+      "kind": "feature",
+      "impact": "high",
+      "effort": "medium",
+      "sprint": "S1",
+      "area": "Agenda",
+      "dependsOn": ["contrato"],
+      "tasks": [
+        "Permitir preencher e salvar o evento",
+        "Exibir erros de campos obrigatórios"
+      ],
+      "acceptance": [
+        "Evento salvo aparece na consulta",
+        "Título vazio impede salvar"
+      ],
+      "labels": ["area:agenda"]
+    },
+    {
+      "key": "busca",
+      "title": "Consultar os próximos eventos",
+      "kind": "feature",
+      "impact": "normal",
+      "effort": "medium",
+      "sprint": "S2",
+      "area": "Consulta",
+      "dependsOn": ["cadastro"],
+      "acceptance": ["Listar eventos em ordem de horário"],
+      "labels": ["area:consulta"]
+    },
+    {
+      "key": "avaliacao",
+      "title": "Avaliar acessibilidade da consulta",
+      "kind": "test",
+      "impact": "high",
+      "effort": "small",
+      "area": "Consulta",
+      "dependsOn": ["busca"],
+      "acceptance": ["Permitir consultar usando apenas teclado"]
+    }
+  ]
+}

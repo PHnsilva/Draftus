@@ -1,0 +1,129 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { Transport, GitHub } from "../src/github.js";
+test("transporte limita host, rejeita redirects e nunca expõe token em erro", async () => {
+  const requests = [];
+  const t = new Transport({
+    token: "secret-fixture",
+    fetchImpl: async (url, options) => {
+      requests.push({ url, options });
+      return { ok: false, status: 403 };
+    },
+  });
+  await assert.rejects(
+    t.request("GET", "/user"),
+    (e) => e.status === 403 && !e.message.includes("secret-fixture"),
+  );
+  assert.equal(requests[0].url, "https://api.github.com/user");
+  assert.equal(requests[0].options.redirect, "error");
+  await assert.rejects(t.request("GET", "//evil.example"), /inválido/);
+});
+test("paginação REST não perde segunda página", async () => {
+  const t = new Transport();
+  let n = 0;
+  t.request = async () =>
+    ++n === 1
+      ? Array.from({ length: 100 }, (_, id) => ({ id }))
+      : [{ id: 100 }];
+  assert.equal((await t.pages("/repos/o/r/issues")).length, 101);
+});
+test("GraphQL com resposta HTTP 200 e errors não é sucesso", async () => {
+  const t = new Transport();
+  t.request = async () => ({
+    errors: [{ type: "FORBIDDEN", message: "secret-content" }],
+  });
+  await assert.rejects(t.graphql("query{viewer{login}}"), /FORBIDDEN/);
+});
+test("campos: preserva IDs, opções e iterações existentes ao ampliar", async () => {
+  const api = new GitHub();
+  const captured = [];
+  api.mutate = async (name, input) => {
+    captured.push({ name, input });
+    return {};
+  };
+  api.connection = async () => [{ id: "f" }];
+  await api.updateField(
+    {
+      id: "f",
+      projectId: "p",
+      options: [
+        { id: "opt", name: "Custom", color: "BLUE", description: "Human" },
+      ],
+    },
+    { options: ["Custom", "High"] },
+  );
+  assert.equal(captured[0].input.singleSelectOptions[0].id, "opt");
+  assert.equal(captured[0].input.singleSelectOptions.length, 2);
+  await api.updateField(
+    {
+      id: "s",
+      projectId: "p",
+      configuration: {
+        duration: 7,
+        completedIterations: [
+          { id: "old", title: "S0", startDate: "2026-12-01", duration: 7 },
+        ],
+        iterations: [],
+      },
+    },
+    { calendar: [{ name: "S1", start: "2026-12-08", days: 14 }] },
+  );
+  assert.equal(
+    captured[1].input.iterationConfiguration.iterations[0].id,
+    "old",
+  );
+  assert.equal(
+    captured[1].input.iterationConfiguration.iterations[1].duration,
+    14,
+  );
+});
+test("view de organização usa REST com agrupamento e campos numéricos", async () => {
+  const sent = [];
+  const api = new GitHub({ request: async (...args) => sent.push(args) });
+  await api.createView(
+    { target: { owner: "org", ownerType: "organization" } },
+    { number: 4 },
+    {
+      name: "Kanban por sprints",
+      layout: "BOARD_LAYOUT",
+      filter: "is:open",
+      visible: ["Title", "Status"],
+      group: "Sprint",
+      columns: "Status",
+    },
+    [
+      { name: "Title", id: "a", databaseId: 1 },
+      { name: "Status", id: "b", databaseId: 2 },
+      { name: "Sprint", id: "c", databaseId: 3 },
+    ],
+  );
+  assert.equal(sent[0][1], "/orgs/org/projectsV2/4/views");
+  assert.deepEqual(sent[0][2].group_by, [3]);
+  assert.deepEqual(sent[0][2].vertical_group_by, [2]);
+});
+
+test("Project pessoal cria view agrupada pela API REST", async () => {
+  let sent;
+  const api = new GitHub({
+    request: async (...args) => {
+      sent = args;
+      return { id: 1 };
+    },
+  });
+  await api.createView(
+    { target: { owner: "octocat", ownerType: "user" } },
+    { number: 13 },
+    {
+      name: "Sprints",
+      layout: "TABLE_LAYOUT",
+      visible: ["Title"],
+      group: "Sprint",
+    },
+    [
+      { name: "Title", databaseId: 1 },
+      { name: "Sprint", databaseId: 2 },
+    ],
+  );
+  assert.equal(sent[1], "/users/octocat/projectsV2/13/views");
+  assert.deepEqual(sent[2].group_by, [2]);
+});

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-06",
+  "allAttemptsFailed": true,
+  "samples": [
+    {
+      "attempt": 1,
+      "route": "manual",
+      "input": 97681,
+      "output": 213
+    },
+    {
+      "attempt": 1,
+      "route": "tool",
+      "input": 71819,
+      "output": 280
+    },
+    {
+      "attempt": 2,
+      "route": "manual",
+      "input": 95424,
+      "output": 233
+    },
+    {
+      "attempt": 2,
+      "route": "tool",
+      "input": 69743,
+      "output": 190
+    },
+    {
+      "attempt": 3,
+      "route": "manual",
+      "input": 298896,
+      "output": 1874
+    },
+    {
+      "attempt": 3,
+      "route": "tool",
+      "input": 166611,
+      "output": 1709
+    },
+    {
+      "attempt": 4,
+      "route": "manual",
+      "input": 223974,
+      "output": 1996
+    },
+    {
+      "attempt": 4,
+      "route": "tool",
+      "input": 328151,
+      "output": 2225
+    }
+  ],
+  "totalTokens": 1361019,
+  "reductionPercent": null,
+  "additionalCharges": false,
+  "standalone": {
+    "source": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+    "license": "Apache-2.0",
+    "sha256": "943ad74573ce3d54e8d052600ce1a43e2aeeba8b9622743915ec4505c94409c4"
+  }
+}

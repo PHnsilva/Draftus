@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "namespace": "agenda-exemplo",
+  "target": {
+    "owner": "octocat",
+    "ownerType": "user",
+    "repositories": [
+      "octocat/agenda"
+    ],
+    "projectTitle": "Agenda comunitária"
+  },
+  "profile": "sprints",
+  "dependencies": true,
+  "sprints": {
+    "start": "2026-12-07",
+    "days": 14,
+    "count": 3
+  },
+  "areas": [
+    "Agenda",
+    "Consulta"
+  ],
+  "issues": [
+    {
+      "key": "t1",
+      "title": "Entregar item 1 da agenda",
+      "kind": "task",
+      "impact": "high",
+      "effort": "small",
+      "sprint": "S1",
+      "area": "Agenda",
+      "tasks": [
+        "Implementar comportamento do item 1"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 1"
+      ]
+    },
+    {
+      "key": "t2",
+      "title": "Entregar item 2 da agenda",
+      "kind": "feature",
+      "impact": "normal",
+      "effort": "medium",
+      "sprint": "S1",
+      "area": "Agenda",
+      "tasks": [
+        "Implementar comportamento do item 2"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 2"
+      ],
+      "dependsOn": [
+        "t1"
+      ]
+    },
+    {
+      "key": "t3",
+      "title": "Entregar item 3 da agenda",
+      "kind": "feature",
+      "impact": "high",
+      "effort": "small",
+      "sprint": "S1",
+      "area": "Agenda",
+      "tasks": [
+        "Implementar comportamento do item 3"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 3"
+      ],
+      "dependsOn": [
+        "t2"
+      ]
+    },
+    {
+      "key": "t4",
+      "title": "Entregar item 4 da agenda",
+      "kind": "task",
+      "impact": "normal",
+      "effort": "medium",
+      "sprint": "S1",
+      "area": "Agenda",
+      "tasks": [
+        "Implementar comportamento do item 4"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 4"
+      ],
+      "dependsOn": [
+        "t3"
+      ]
+    },
+    {
+      "key": "t5",
+      "title": "Entregar item 5 da agenda",
+      "kind": "feature",
+      "impact": "high",
+      "effort": "small",
+      "sprint": "S1",
+      "area": "Agenda",
+      "tasks": [
+        "Implementar comportamento do item 5"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 5"
+      ],
+      "dependsOn": [
+        "t4"
+      ]
+    }
+  ]
+}

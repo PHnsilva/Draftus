@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-06",
+  "project": 13,
+  "firstApply": {
+    "actions": 31,
+    "apiCalls": 41
+  },
+  "secondApply": {
+    "actions": 0,
+    "apiCalls": 13
+  },
+  "verification": {
+    "project": "https://github.com/users/PHnsilva/projects/13",
+    "issues": 4,
+    "dependencies": 3,
+    "contentAndFieldsVerified": true,
+    "views": [
+      "Kanban por sprints",
+      "Sprints e carga",
+      "Por funcionalidade",
+      "Roadmap",
+      "Dependências",
+      "Evolução do acervo"
+    ]
+  },
+  "cleanup": {
+    "deletedIssues": [
+      32,
+      33,
+      34,
+      35
+    ],
+    "deletedLabel": "ghpo:integration-test",
+    "remainingTestIssues": 0,
+    "deletedAlternateProject": 17
+  }
+}

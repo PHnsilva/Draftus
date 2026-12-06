@@ -1,0 +1,19 @@
+{
+  "name": "@phnsilva/gh-project-organizer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "ghpo": "bin/ghpo.js",
+    "ghpo-mcp": "bin/ghpo-mcp.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node bin/ghpo.js plan examples/sprints.json --out work/demo-plan.json",
+    "benchmark": "node scripts/benchmark-agent.js"
+  }
+}
