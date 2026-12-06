@@ -1,7 +1,8 @@
 # MVP: organização de GitHub Issues e Projects
 
-Proposta para revisão de Pedro, 06/12/2026. Issue #1. Estado: planejamento;
-nenhuma função do produto ou economia de tokens foi validada.
+Base de escopo de 06/12/2026, issue #1. Pedro autorizou a implementação na issue #3.
+O estado atual e os resultados estão em `capacidades.md` e `validacao.md`.
+Este documento preserva o protocolo completo; o piloto não comprova seu aceite.
 
 ## Objetivo e decisões
 
@@ -15,7 +16,9 @@ issues de vários repositórios selecionados. Cada execução tem alvo explícit
 respeita as permissões da conta. Não exige servidor, assinatura ou API de IA paga.
 Interface proposta: CLI local com saída curta para agentes e configuração guiada
 para pessoas. MCP poderá expor o mesmo núcleo se a medição justificar seu custo
-de contexto. A interface ainda é proposta, não implementação aprovada.
+de contexto. CLI e servidor MCP local estão implementados. A integração real em
+Project pessoal foi validada; escrita em organização e aceite de tokens continuam
+pendentes, conforme `validacao.md`.
 
 GitLab, Jira, Azure Boards e Linear são alternativas de gestão com sobreposição
 ao Projects. Ficam na evolução futura; não são dependências do MVP. Integrações
@@ -136,4 +139,4 @@ Pedro é o único revisor/aprovador. Produção, merge e publicação exigem sua
 - https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies
 - https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli
 
-![Arquitetura proposta, ainda sem implementação](diagramas/proposta.png)
+![Arquitetura implementada, com aceite de tokens ainda pendente](diagramas/proposta.png)

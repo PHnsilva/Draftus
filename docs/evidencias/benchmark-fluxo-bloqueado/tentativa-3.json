@@ -1,0 +1,50 @@
+{
+  "kind": "workflow-simulation",
+  "count": 20,
+  "pairs": 1,
+  "profile": "sprints",
+  "phases": [
+    "initial",
+    "maintenance",
+    "repeat"
+  ],
+  "quality": "100% dos títulos, fatos, seções, campos, tipos, rótulos, relações, views e agrupamentos; zero mutações na reexecução",
+  "fairness": "Mesmos fatos e API local; scripts e batching permitidos na rota manual. Ambos podem ler arquivos e executar Node. Sem rede ou credenciais GitHub.",
+  "limitation": "Transporte em memória; não mede latência, erros reais ou descoberta da API. Custos de configuração de projeto já representada pelo mesmo arquivo não são medidos.",
+  "model": "gpt-6-luna",
+  "results": [
+    {
+      "pair": 0,
+      "route": "manual",
+      "usage": {
+        "input_tokens": 298896,
+        "cached_input_tokens": 258944,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1874,
+        "reasoning_output_tokens": 1232
+      },
+      "valid": false,
+      "error": "Serviço de provisionamento do shell indisponível; nenhum snapshot produzido.",
+      "elapsedMs": 53787,
+      "toolCalls": 4
+    },
+    {
+      "pair": 0,
+      "route": "tool",
+      "usage": {
+        "input_tokens": 166611,
+        "cached_input_tokens": 130816,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1709,
+        "reasoning_output_tokens": 1134
+      },
+      "valid": false,
+      "error": "Serviço de provisionamento do shell indisponível; nenhum snapshot produzido.",
+      "elapsedMs": 41325,
+      "toolCalls": 3
+    }
+  ],
+  "acceptance": "Falha de ambiente, sem evidência de economia.",
+  "effort": "xhigh",
+  "cliVersion": "codex-cli 0.174.0-alpha.17"
+}

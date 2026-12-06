@@ -1,0 +1,23 @@
+{
+  "project": 13,
+  "createdFields": [
+    {
+      "name": "GHPO TESTE select",
+      "dataType": "SINGLE_SELECT"
+    },
+    {
+      "name": "GHPO TESTE sprint",
+      "dataType": "ITERATION"
+    },
+    {
+      "name": "GHPO TESTE number",
+      "dataType": "NUMBER"
+    },
+    {
+      "name": "GHPO TESTE date",
+      "dataType": "DATE"
+    }
+  ],
+  "viewGroupingSupported": true,
+  "cleaned": true
+}

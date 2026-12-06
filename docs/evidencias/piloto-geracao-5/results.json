@@ -1,0 +1,36 @@
+{
+  "kind": "generation-pilot",
+  "count": 5,
+  "pairs": 1,
+  "limitation": "Geração de conteúdo apenas. Não mede chamadas GitHub, manutenção ou configuração de views; não comprova a meta ponta a ponta.",
+  "results": [
+    {
+      "pair": 0,
+      "route": "manual",
+      "usage": {
+        "input_tokens": 23877,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 969,
+        "reasoning_output_tokens": 0
+      },
+      "valid": true,
+      "qualityError": null,
+      "elapsedMs": 22908
+    },
+    {
+      "pair": 0,
+      "route": "tool",
+      "usage": {
+        "input_tokens": 23865,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 626,
+        "reasoning_output_tokens": 0
+      },
+      "valid": true,
+      "qualityError": null,
+      "elapsedMs": 16680
+    }
+  ]
+}

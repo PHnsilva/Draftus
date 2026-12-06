@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-06",
+  "kind": "generation-pilot",
+  "codexVersion": "0.174.0-alpha.17",
+  "nodeVersion": "v24.22.3",
+  "model": "CLI default; identifier not recorded",
+  "command": "node scripts/benchmark-agent.js 5 1 --run",
+  "measurementEvent": "turn.completed.usage",
+  "totalFormula": "input_tokens + output_tokens; cached and reasoning tokens are subsets and are not added again",
+  "scope": "Generation only, not end-to-end workflow acceptance",
+  "initialPilotCostCheck": "ChatGPT personal included usage verified, additional credits unavailable, no API key",
+  "subsequentRunnerChange": "Added automatic cost gate before every new sample; original results preserved"
+}

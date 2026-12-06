@@ -1,20 +1,87 @@
 {
   "version": 1,
-  "title": "Organizador de GitHub Projects - proposta do MVP",
-  "environment": "Computador do usuário - execução local proposta",
-  "summary": "Regras e modelos locais montam issues e planejamento. A integração GitHub e a economia de tokens ainda precisam de validação.",
-  "nodes": [{"id": "local", "name": "Computador do usuário"}],
-  "people": [{"id":"pessoa","name":"Pessoa ou agente","responsibility":"Informa finalidade e fatos específicos; autoriza as mudanças."}],
-  "instances": [
-    {"id":"tool","parent":"local","kind":"system","name":"gh-project-organizer","responsibility":"Recomenda configuração, monta conteúdo e plano; reconcilia mudanças.","status":"proposto"},
-    {"id":"config","parent":"local","kind":"container","name":"Perfis e configuração","responsibility":"Mantém modelos, regras e preferências do projeto.","status":"proposto"},
-    {"id":"auth","parent":"local","kind":"container","name":"GitHub CLI autorizado","responsibility":"Fornece acesso à conta selecionada para operações remotas.","status":"proposto"}
+  "title": "gh-project-organizer - MVP local em validação",
+  "environment": "Computador do usuário",
+  "summary": "CLI e MCP implementados. Integração real no Project pessoal autorizado validada. Meta de 50% de economia ainda não comprovada.",
+  "nodes": [
+    {
+      "id": "local",
+      "name": "Execução local",
+      "technology": "Node.js >=24"
+    }
   ],
-  "externals": [{"id":"github","name":"GitHub Issues e Projects","responsibility":"Mantém issues, campos, sprints, relações e views do alvo autorizado."}],
+  "people": [
+    {
+      "id": "pessoa",
+      "name": "Pessoa ou Codex",
+      "responsibility": "Define finalidade e fatos; autoriza operações no alvo escolhido."
+    }
+  ],
+  "instances": [
+    {
+      "id": "tool",
+      "parent": "local",
+      "kind": "system",
+      "name": "CLI e servidor MCP",
+      "responsibility": "Recebem o caminho da configuração e retornam resumos compactos.",
+      "details": "Implementados; sem publicação ou configuração global do agente."
+    },
+    {
+      "id": "core",
+      "parent": "local",
+      "kind": "container",
+      "name": "Compilador e sincronizador",
+      "responsibility": "Aplicam regras, montam conteúdo e executam operações autorizadas.",
+      "details": "Núcleo determinístico; testes locais e prova real no Project autorizado."
+    },
+    {
+      "id": "config",
+      "parent": "local",
+      "kind": "container",
+      "name": "Configuração, plano e journal",
+      "responsibility": "Preservam fatos, regras do projeto, IDs e baselines locais."
+    },
+    {
+      "id": "auth",
+      "parent": "local",
+      "kind": "container",
+      "name": "GitHub CLI ou GH_TOKEN",
+      "responsibility": "Fornece a autenticação da própria pessoa, sem token gravado pelo produto.",
+      "details": "Sessão existente do GitHub CLI reutilizada; nenhuma credencial gravada pelo produto."
+    }
+  ],
+  "externals": [
+    {
+      "id": "github",
+      "name": "GitHub Issues e Projects",
+      "responsibility": "Mantém issues, campos, sprints, relações e views do alvo autorizado."
+    }
+  ],
   "relationships": [
-    {"from":"pessoa","to":"tool","label":"Finalidade, fatos e autorização"},
-    {"from":"tool","to":"config","label":"Consulta regras e preferências"},
-    {"from":"tool","to":"auth","label":"Executa operações do plano autorizado"},
-    {"from":"auth","to":"github","label":"Consulta e aplica via APIs"}
+    {
+      "from": "pessoa",
+      "to": "tool",
+      "label": "Caminho dos fatos e autorização"
+    },
+    {
+      "from": "tool",
+      "to": "core",
+      "label": "Compila, consulta ou aplica em lote"
+    },
+    {
+      "from": "core",
+      "to": "config",
+      "label": "Lê regras; preserva plano e journal"
+    },
+    {
+      "from": "core",
+      "to": "auth",
+      "label": "Verifica a conta e usa seu acesso"
+    },
+    {
+      "from": "auth",
+      "to": "github",
+      "label": "REST e GraphQL; integração pessoal validada"
+    }
   ]
 }
