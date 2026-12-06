@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { compile, renderIssue, assert } from "../src/core.js";
+import { compile, renderIssue, assert, addDays } from "../src/core.js";
 import { requireIncludedUsage } from "./usage-check.js";
 
 export function verifyState(config, saved) {
@@ -36,6 +36,10 @@ export function verifyState(config, saved) {
     if (i.sprint) {
       const c = p.calendar.find((s) => s.name === i.sprint);
       assert(issue.body.includes(c.start), "Data inicial ausente do texto");
+      assert(
+        issue.body.includes(addDays(c.start, c.days - 1)),
+        "Data final ausente do texto",
+      );
     }
     for (const heading of [
       "Objetivo",
@@ -53,6 +57,7 @@ export function verifyState(config, saved) {
     const item = saved.itemList.find((v) => v.content.id === issue.node_id);
     assert(item, "Item ausente");
     for (const [name, value] of Object.entries({
+      Status: "Backlog",
       Priority: i.priority,
       Tamanho: i.size,
       Funcionalidade: i.area,

@@ -8,8 +8,8 @@ paginação, autenticação/transporte, preservação de IDs, views, CLI e contr
 Inclui adoção explícita sem perda de texto, nomes locais, peso zero, datas por issue,
 views pessoais REST e detecção de conflitos antes da escrita. O teste unitário usa
 GitHub em memória; a prova real está descrita abaixo.
-O verificador do benchmark também foi testado com perda de tipo, checklist e
-agrupamento: os três defeitos foram rejeitados.
+O verificador do benchmark também foi testado com perda de tipo, checklist,
+agrupamento e status: os quatro defeitos foram rejeitados.
 
 Instalação offline por npm em `work/local-install` e execução do comando instalado
 foram verificadas. A descoberta do executável foi ajustada para funcionar com o
@@ -126,3 +126,16 @@ Para repetir somente o piloto de geração, após verificar custo/franquia:
 `node scripts/benchmark-agent.js 5 1 --run`. Esse script exige autorização explícita
 para fazer requisições e não executa a matriz completa. A aceitação final permanece
 pendente. Não usar a referência corporativa como ambiente de teste.
+
+Após restaurar o shell, para um par do piloto de fluxo simulado:
+
+```powershell
+node scripts/benchmark-workflow.js 20 1 sprints --model gpt-6-luna --effort xhigh --run
+```
+
+Modelo e esforço são fixados igualmente nas duas rotas. O runner confere a franquia
+antes de cada amostra e interrompe falhas de infraestrutura. `GHPO_CODEX_PATH` permite
+selecionar um executável local do Codex; não muda a instalação global. O piloto usa
+uma sessão por rota contendo criação, manutenção e reexecução; ainda não separa os
+tokens por fase nem mede o esforço de produzir a configuração inicial. Não substitui
+a matriz completa de aceite. Os scripts gerados na rota manual podem ser reutilizados.

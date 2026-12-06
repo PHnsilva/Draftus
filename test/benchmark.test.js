@@ -33,4 +33,10 @@ test("verificador do benchmark reprova perda de tipo nativo, checklist e agrupam
   broken = structuredClone(snapshot);
   broken.state.views[0].groupByFields.nodes = [];
   assert.throws(() => verifyState(config, broken), /Agrupamento divergente/);
+  broken = structuredClone(snapshot);
+  broken.itemList[0].fieldValues.nodes =
+    broken.itemList[0].fieldValues.nodes.filter(
+      (v) => v.field.name !== "Status",
+    );
+  assert.throws(() => verifyState(config, broken), /Valor divergente/);
 });
