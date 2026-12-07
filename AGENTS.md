@@ -1,4 +1,4 @@
-# Desenvolvimento do gh-project-organizer
+# Desenvolvimento do Draftus
 
 Responder em português. Trabalhar por issue, branch `codex/` e PR focado; Pedro é
 o único revisor e aprovador. Não publicar, fazer merge, deploy ou mudar visibilidade.

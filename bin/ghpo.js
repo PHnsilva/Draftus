@@ -9,7 +9,7 @@ import { readJson, writeJson, withLock } from "../src/files.js";
 import { GitHub } from "../src/github.js";
 import { sync, emptyJournal } from "../src/sync.js";
 
-const HELP = `ghpo - organização local de GitHub Issues e Projects
+const HELP = `Draftus (ghpo) - organização local de GitHub Issues e Projects
 
 init CONFIG --repo OWNER/REPO --owner-type user|organization --profile sprints|kanban|simple
   [--start YYYY-MM-DD --days 14 --count 6 --dependencies true|false --areas A,B]

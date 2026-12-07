@@ -1,5 +1,10 @@
-# gh-project-organizer
+# Draftus
 Ferramenta para organizar GitHub Projects entre repositórios e organizações.
+
+Repositório: [PHnsilva/Draftus](https://github.com/PHnsilva/Draftus), privado.
+O nome Draftus foi definido por Pedro em 07/12/2026. Os comandos `ghpo`, variáveis
+`GHPO_*` e marcadores de gerenciamento continuam estáveis para preservar integrações
+e baselines. Os artefatos históricos mantêm o conteúdo usado nas medições.
 
 MVP local implementado, com testes funcionais e integração real no Project 13 de
 `PHnsilva/base-de-projetos`. O aceite da meta de tokens continua pendente. Node.js >=24, sem dependências

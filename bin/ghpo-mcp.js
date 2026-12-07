@@ -80,7 +80,7 @@ export async function dispatch(
     return {
       protocolVersion: message.params?.protocolVersion ?? "2025-06-18",
       capabilities: { tools: {} },
-      serverInfo: { name: "gh-project-organizer", version: "0.1.0" },
+      serverInfo: { name: "draftus", version: "0.1.0" },
     };
   if (message.method === "ping") return {};
   assert(initialized, "Inicialize a conexão MCP.");
