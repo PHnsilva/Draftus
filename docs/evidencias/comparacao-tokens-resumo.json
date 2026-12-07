@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-07",
+  "currentComparisons": [
+    {
+      "id": "sol-20",
+      "label": "Controle Sol",
+      "base": "comparacao-mcp-sol",
+      "folder": "sprints-20",
+      "kind": "mcp-simulated-creation",
+      "count": 20,
+      "profile": "sprints",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "cliVersion": "codex-cli 0.174.0",
+      "completeQualityPassed": true,
+      "manualTokens": 288137,
+      "toolTokens": 221012,
+      "reductionPercent": 23.296209789093382,
+      "pairs": [
+        {
+          "pair": 0,
+          "valid": true,
+          "manualTokens": 143988,
+          "toolTokens": 112544,
+          "reductionPercent": 21.837930938689333
+        },
+        {
+          "pair": 1,
+          "valid": true,
+          "manualTokens": 144149,
+          "toolTokens": 108468,
+          "reductionPercent": 24.752859888032518
+        }
+      ]
+    },
+    {
+      "id": "s2-20",
+      "label": "Série 2",
+      "base": "comparacao-mcp-serie2",
+      "folder": "sprints-20",
+      "kind": "mcp-simulated-creation",
+      "count": 20,
+      "profile": "sprints",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "cliVersion": "codex-cli 0.174.0",
+      "completeQualityPassed": true,
+      "manualTokens": 387742,
+      "toolTokens": 381826,
+      "reductionPercent": 1.525756817677737,
+      "pairs": [
+        {
+          "pair": 0,
+          "valid": true,
+          "manualTokens": 129205,
+          "toolTokens": 127336,
+          "reductionPercent": 1.446538446654544
+        },
+        {
+          "pair": 1,
+          "valid": true,
+          "manualTokens": 129319,
+          "toolTokens": 127191,
+          "reductionPercent": 1.6455431916423735
+        },
+        {
+          "pair": 2,
+          "valid": true,
+          "manualTokens": 129218,
+          "toolTokens": 127299,
+          "reductionPercent": 1.4850872169511975
+        }
+      ]
+    },
+    {
+      "id": "s3-50",
+      "label": "Série 3",
+      "base": "comparacao-mcp-serie3",
+      "folder": "kanban-50",
+      "kind": "mcp-simulated-creation",
+      "count": 50,
+      "profile": "kanban",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "cliVersion": "codex-cli 0.174.0",
+      "completeQualityPassed": true,
+      "manualTokens": 614781,
+      "toolTokens": 584199,
+      "reductionPercent": 4.974454317879051,
+      "pairs": [
+        {
+          "pair": 0,
+          "valid": true,
+          "manualTokens": 253750,
+          "toolTokens": 132759,
+          "reductionPercent": 47.68118226600985
+        },
+        {
+          "pair": 1,
+          "valid": true,
+          "manualTokens": 225750,
+          "toolTokens": 288412,
+          "reductionPercent": -27.757253599114073
+        },
+        {
+          "pair": 2,
+          "valid": true,
+          "manualTokens": 135281,
+          "toolTokens": 163028,
+          "reductionPercent": -20.51064081430505
+        }
+      ]
+    }
+  ],
+  "allMainPairs": 20,
+  "executedMainPairs": 16,
+  "validMainPairs": 13,
+  "invalidExecutedPairs": 3,
+  "missingPairs": 4,
+  "totalMeasuredTokensIncludingInvalidAndPilot": 5447721,
+  "crossModelOrVersionAggregate": null,
+  "reason": "Modelos e versões da interface são apresentados separadamente; nenhuma média entre eles.",
+  "artifactsReaudited": true
+}

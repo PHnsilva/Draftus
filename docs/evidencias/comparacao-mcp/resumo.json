@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-06",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "0.174.0",
+  "plannedMainPairs": 9,
+  "executedMainPairs": 5,
+  "validMainPairs": 4,
+  "invalidMainPairs": 1,
+  "notExecutedMainPairs": 4,
+  "validPairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "manualTokens": 124761,
+      "toolTokens": 122454,
+      "reductionPercent": 1.8491355471661808,
+      "count": 5,
+      "profile": "simple"
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "manualTokens": 179295,
+      "toolTokens": 122281,
+      "reductionPercent": 31.798990490532365,
+      "count": 5,
+      "profile": "simple"
+    },
+    {
+      "pair": 2,
+      "valid": true,
+      "manualTokens": 256766,
+      "toolTokens": 121701,
+      "reductionPercent": 52.60236947259372,
+      "count": 5,
+      "profile": "simple"
+    },
+    {
+      "pair": 0,
+      "valid": true,
+      "manualTokens": 128826,
+      "toolTokens": 126957,
+      "reductionPercent": 1.4507940943598308,
+      "count": 20,
+      "profile": "sprints"
+    }
+  ],
+  "completeMatrix": false,
+  "wholeMatrixReductionPercent": null,
+  "simple5AggregateReduction": 34.660908452236185,
+  "sprints20ValidPairReduction": 1.4507940943598308,
+  "exploratoryPilotReduction": 31.3660324820776,
+  "allNewSamples": 12,
+  "allNewTokensIncludingPilotAndInvalid": 1884297,
+  "budgetStop": {
+    "date": "2026-12-06",
+    "ordinaryUsageAllowed": true,
+    "primaryUsedPercent": 87,
+    "secondaryUsedPercent": 29,
+    "hasAdditionalCredits": false,
+    "unlimitedCredits": false,
+    "balance": "0",
+    "automaticStopThreshold": 85,
+    "accountIdentifiersOmitted": true
+  },
+  "checks": {
+    "externalStateRecheck": true,
+    "nativeUsageEventsRechecked": true,
+    "noExternalToolCalls": true,
+    "mainSourceHashesVerified": true
+  },
+  "limits": [
+    "GitHub simulado, criação inicial, fatos já preparados.",
+    "Não há resultado para 50 issues.",
+    "Um par de 20 issues ficou inválido; sem percentual para ele e para a matriz completa.",
+    "Os perfis e tamanhos variam juntos; não inferir efeito isolado do tamanho.",
+    "Somente gpt-6-luna/medium e o cliente 0.174.0 foram medidos."
+  ]
+}

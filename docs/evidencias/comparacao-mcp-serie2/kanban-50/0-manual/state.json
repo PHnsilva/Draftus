@@ -1,0 +1,3187 @@
+{
+  "n": 121,
+  "state": {
+    "viewer": "octocat",
+    "owner": {
+      "node_id": "U_1"
+    },
+    "project": {
+      "id": "PVT_1",
+      "number": 1,
+      "url": "https://github.com/users/octocat/projects/1"
+    },
+    "fields": [
+      {
+        "id": "1",
+        "databaseId": 1,
+        "name": "Title",
+        "dataType": "TITLE"
+      },
+      {
+        "id": "2",
+        "databaseId": 2,
+        "name": "Type",
+        "dataType": "ISSUE_TYPE"
+      },
+      {
+        "id": "3",
+        "databaseId": 3,
+        "name": "Status",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "4",
+            "name": "Backlog",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "5",
+            "name": "Ready",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "6",
+            "name": "In progress",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "7",
+            "name": "In review",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "8",
+            "name": "Done",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "9",
+        "databaseId": 9,
+        "name": "Priority",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "10",
+            "name": "Urgent",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "11",
+            "name": "High",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "12",
+            "name": "Medium",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "13",
+            "name": "Low",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "14",
+        "databaseId": 14,
+        "name": "Tamanho",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "15",
+            "name": "S",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "16",
+            "name": "M",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "17",
+            "name": "L",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "18",
+        "databaseId": 18,
+        "name": "Funcionalidade",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "19",
+            "name": "Agenda",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "120",
+        "name": "Kanban",
+        "layout": "BOARD_LAYOUT",
+        "filter": "is:open",
+        "groupByFields": {
+          "nodes": []
+        },
+        "verticalGroupByFields": {
+          "nodes": [
+            {
+              "id": "3",
+              "name": "Status"
+            }
+          ]
+        }
+      },
+      {
+        "id": "121",
+        "name": "Por funcionalidade",
+        "layout": "TABLE_LAYOUT",
+        "filter": "",
+        "groupByFields": {
+          "nodes": [
+            {
+              "id": "18",
+              "name": "Funcionalidade"
+            }
+          ]
+        },
+        "verticalGroupByFields": {
+          "nodes": []
+        }
+      }
+    ],
+    "types": [
+      {
+        "name": "Task",
+        "is_enabled": true
+      },
+      {
+        "name": "Feature",
+        "is_enabled": true
+      },
+      {
+        "name": "Bug",
+        "is_enabled": true
+      }
+    ],
+    "repos": {
+      "octocat/agenda": {
+        "meta": {},
+        "issues": [
+          {
+            "title": "[S] Entregar item 1 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t1 -->\n## Objetivo\nPermitir operação 1 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 1\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 1\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 20,
+            "node_id": "I_20",
+            "number": 20,
+            "html_url": "https://github.com/octocat/agenda/issues/20"
+          },
+          {
+            "title": "[M] Entregar item 2 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t2 -->\n## Objetivo\nPermitir operação 2 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 2\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 2\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 21,
+            "node_id": "I_21",
+            "number": 21,
+            "html_url": "https://github.com/octocat/agenda/issues/21"
+          },
+          {
+            "title": "[S] Entregar item 3 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t3 -->\n## Objetivo\nPermitir operação 3 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 3\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 3\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 22,
+            "node_id": "I_22",
+            "number": 22,
+            "html_url": "https://github.com/octocat/agenda/issues/22"
+          },
+          {
+            "title": "[M] Entregar item 4 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t4 -->\n## Objetivo\nPermitir operação 4 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 4\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 4\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 23,
+            "node_id": "I_23",
+            "number": 23,
+            "html_url": "https://github.com/octocat/agenda/issues/23"
+          },
+          {
+            "title": "[S] Entregar item 5 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t5 -->\n## Objetivo\nPermitir operação 5 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 5\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 5\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 24,
+            "node_id": "I_24",
+            "number": 24,
+            "html_url": "https://github.com/octocat/agenda/issues/24"
+          },
+          {
+            "title": "[M] Entregar item 6 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t6 -->\n## Objetivo\nPermitir operação 6 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 6\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 6\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 25,
+            "node_id": "I_25",
+            "number": 25,
+            "html_url": "https://github.com/octocat/agenda/issues/25"
+          },
+          {
+            "title": "[S] Entregar item 7 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t7 -->\n## Objetivo\nPermitir operação 7 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 7\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 7\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 26,
+            "node_id": "I_26",
+            "number": 26,
+            "html_url": "https://github.com/octocat/agenda/issues/26"
+          },
+          {
+            "title": "[M] Entregar item 8 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t8 -->\n## Objetivo\nPermitir operação 8 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 8\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 8\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 27,
+            "node_id": "I_27",
+            "number": 27,
+            "html_url": "https://github.com/octocat/agenda/issues/27"
+          },
+          {
+            "title": "[S] Entregar item 9 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t9 -->\n## Objetivo\nPermitir operação 9 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 9\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 9\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 28,
+            "node_id": "I_28",
+            "number": 28,
+            "html_url": "https://github.com/octocat/agenda/issues/28"
+          },
+          {
+            "title": "[M] Entregar item 10 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t10 -->\n## Objetivo\nPermitir operação 10 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 10\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 10\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 29,
+            "node_id": "I_29",
+            "number": 29,
+            "html_url": "https://github.com/octocat/agenda/issues/29"
+          },
+          {
+            "title": "[S] Entregar item 11 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t11 -->\n## Objetivo\nPermitir operação 11 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 11\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 11\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 30,
+            "node_id": "I_30",
+            "number": 30,
+            "html_url": "https://github.com/octocat/agenda/issues/30"
+          },
+          {
+            "title": "[M] Entregar item 12 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t12 -->\n## Objetivo\nPermitir operação 12 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 12\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 12\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 31,
+            "node_id": "I_31",
+            "number": 31,
+            "html_url": "https://github.com/octocat/agenda/issues/31"
+          },
+          {
+            "title": "[S] Entregar item 13 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t13 -->\n## Objetivo\nPermitir operação 13 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 13\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 13\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 32,
+            "node_id": "I_32",
+            "number": 32,
+            "html_url": "https://github.com/octocat/agenda/issues/32"
+          },
+          {
+            "title": "[M] Entregar item 14 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t14 -->\n## Objetivo\nPermitir operação 14 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 14\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 14\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 33,
+            "node_id": "I_33",
+            "number": 33,
+            "html_url": "https://github.com/octocat/agenda/issues/33"
+          },
+          {
+            "title": "[S] Entregar item 15 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t15 -->\n## Objetivo\nPermitir operação 15 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 15\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 15\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 34,
+            "node_id": "I_34",
+            "number": 34,
+            "html_url": "https://github.com/octocat/agenda/issues/34"
+          },
+          {
+            "title": "[M] Entregar item 16 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t16 -->\n## Objetivo\nPermitir operação 16 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 16\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 16\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 35,
+            "node_id": "I_35",
+            "number": 35,
+            "html_url": "https://github.com/octocat/agenda/issues/35"
+          },
+          {
+            "title": "[S] Entregar item 17 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t17 -->\n## Objetivo\nPermitir operação 17 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 17\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 17\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 36,
+            "node_id": "I_36",
+            "number": 36,
+            "html_url": "https://github.com/octocat/agenda/issues/36"
+          },
+          {
+            "title": "[M] Entregar item 18 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t18 -->\n## Objetivo\nPermitir operação 18 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 18\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 18\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 37,
+            "node_id": "I_37",
+            "number": 37,
+            "html_url": "https://github.com/octocat/agenda/issues/37"
+          },
+          {
+            "title": "[S] Entregar item 19 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t19 -->\n## Objetivo\nPermitir operação 19 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 19\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 19\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 38,
+            "node_id": "I_38",
+            "number": 38,
+            "html_url": "https://github.com/octocat/agenda/issues/38"
+          },
+          {
+            "title": "[M] Entregar item 20 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t20 -->\n## Objetivo\nPermitir operação 20 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 20\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 20\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 39,
+            "node_id": "I_39",
+            "number": 39,
+            "html_url": "https://github.com/octocat/agenda/issues/39"
+          },
+          {
+            "title": "[S] Entregar item 21 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t21 -->\n## Objetivo\nPermitir operação 21 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 21\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 21\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 40,
+            "node_id": "I_40",
+            "number": 40,
+            "html_url": "https://github.com/octocat/agenda/issues/40"
+          },
+          {
+            "title": "[M] Entregar item 22 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t22 -->\n## Objetivo\nPermitir operação 22 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 22\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 22\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 41,
+            "node_id": "I_41",
+            "number": 41,
+            "html_url": "https://github.com/octocat/agenda/issues/41"
+          },
+          {
+            "title": "[S] Entregar item 23 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t23 -->\n## Objetivo\nPermitir operação 23 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 23\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 23\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 42,
+            "node_id": "I_42",
+            "number": 42,
+            "html_url": "https://github.com/octocat/agenda/issues/42"
+          },
+          {
+            "title": "[M] Entregar item 24 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t24 -->\n## Objetivo\nPermitir operação 24 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 24\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 24\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 43,
+            "node_id": "I_43",
+            "number": 43,
+            "html_url": "https://github.com/octocat/agenda/issues/43"
+          },
+          {
+            "title": "[S] Entregar item 25 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t25 -->\n## Objetivo\nPermitir operação 25 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 25\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 25\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 44,
+            "node_id": "I_44",
+            "number": 44,
+            "html_url": "https://github.com/octocat/agenda/issues/44"
+          },
+          {
+            "title": "[M] Entregar item 26 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t26 -->\n## Objetivo\nPermitir operação 26 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 26\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 26\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 45,
+            "node_id": "I_45",
+            "number": 45,
+            "html_url": "https://github.com/octocat/agenda/issues/45"
+          },
+          {
+            "title": "[S] Entregar item 27 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t27 -->\n## Objetivo\nPermitir operação 27 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 27\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 27\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 46,
+            "node_id": "I_46",
+            "number": 46,
+            "html_url": "https://github.com/octocat/agenda/issues/46"
+          },
+          {
+            "title": "[M] Entregar item 28 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t28 -->\n## Objetivo\nPermitir operação 28 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 28\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 28\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 47,
+            "node_id": "I_47",
+            "number": 47,
+            "html_url": "https://github.com/octocat/agenda/issues/47"
+          },
+          {
+            "title": "[S] Entregar item 29 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t29 -->\n## Objetivo\nPermitir operação 29 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 29\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 29\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 48,
+            "node_id": "I_48",
+            "number": 48,
+            "html_url": "https://github.com/octocat/agenda/issues/48"
+          },
+          {
+            "title": "[M] Entregar item 30 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t30 -->\n## Objetivo\nPermitir operação 30 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 30\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 30\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 49,
+            "node_id": "I_49",
+            "number": 49,
+            "html_url": "https://github.com/octocat/agenda/issues/49"
+          },
+          {
+            "title": "[S] Entregar item 31 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t31 -->\n## Objetivo\nPermitir operação 31 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 31\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 31\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 50,
+            "node_id": "I_50",
+            "number": 50,
+            "html_url": "https://github.com/octocat/agenda/issues/50"
+          },
+          {
+            "title": "[M] Entregar item 32 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t32 -->\n## Objetivo\nPermitir operação 32 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 32\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 32\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 51,
+            "node_id": "I_51",
+            "number": 51,
+            "html_url": "https://github.com/octocat/agenda/issues/51"
+          },
+          {
+            "title": "[S] Entregar item 33 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t33 -->\n## Objetivo\nPermitir operação 33 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 33\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 33\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 52,
+            "node_id": "I_52",
+            "number": 52,
+            "html_url": "https://github.com/octocat/agenda/issues/52"
+          },
+          {
+            "title": "[M] Entregar item 34 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t34 -->\n## Objetivo\nPermitir operação 34 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 34\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 34\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 53,
+            "node_id": "I_53",
+            "number": 53,
+            "html_url": "https://github.com/octocat/agenda/issues/53"
+          },
+          {
+            "title": "[S] Entregar item 35 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t35 -->\n## Objetivo\nPermitir operação 35 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 35\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 35\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 54,
+            "node_id": "I_54",
+            "number": 54,
+            "html_url": "https://github.com/octocat/agenda/issues/54"
+          },
+          {
+            "title": "[M] Entregar item 36 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t36 -->\n## Objetivo\nPermitir operação 36 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 36\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 36\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 55,
+            "node_id": "I_55",
+            "number": 55,
+            "html_url": "https://github.com/octocat/agenda/issues/55"
+          },
+          {
+            "title": "[S] Entregar item 37 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t37 -->\n## Objetivo\nPermitir operação 37 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 37\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 37\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 56,
+            "node_id": "I_56",
+            "number": 56,
+            "html_url": "https://github.com/octocat/agenda/issues/56"
+          },
+          {
+            "title": "[M] Entregar item 38 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t38 -->\n## Objetivo\nPermitir operação 38 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 38\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 38\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 57,
+            "node_id": "I_57",
+            "number": 57,
+            "html_url": "https://github.com/octocat/agenda/issues/57"
+          },
+          {
+            "title": "[S] Entregar item 39 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t39 -->\n## Objetivo\nPermitir operação 39 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 39\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 39\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 58,
+            "node_id": "I_58",
+            "number": 58,
+            "html_url": "https://github.com/octocat/agenda/issues/58"
+          },
+          {
+            "title": "[M] Entregar item 40 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t40 -->\n## Objetivo\nPermitir operação 40 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 40\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 40\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 59,
+            "node_id": "I_59",
+            "number": 59,
+            "html_url": "https://github.com/octocat/agenda/issues/59"
+          },
+          {
+            "title": "[S] Entregar item 41 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t41 -->\n## Objetivo\nPermitir operação 41 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 41\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 41\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 60,
+            "node_id": "I_60",
+            "number": 60,
+            "html_url": "https://github.com/octocat/agenda/issues/60"
+          },
+          {
+            "title": "[M] Entregar item 42 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t42 -->\n## Objetivo\nPermitir operação 42 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 42\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 42\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 61,
+            "node_id": "I_61",
+            "number": 61,
+            "html_url": "https://github.com/octocat/agenda/issues/61"
+          },
+          {
+            "title": "[S] Entregar item 43 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t43 -->\n## Objetivo\nPermitir operação 43 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 43\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 43\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 62,
+            "node_id": "I_62",
+            "number": 62,
+            "html_url": "https://github.com/octocat/agenda/issues/62"
+          },
+          {
+            "title": "[M] Entregar item 44 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t44 -->\n## Objetivo\nPermitir operação 44 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 44\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 44\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 63,
+            "node_id": "I_63",
+            "number": 63,
+            "html_url": "https://github.com/octocat/agenda/issues/63"
+          },
+          {
+            "title": "[S] Entregar item 45 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t45 -->\n## Objetivo\nPermitir operação 45 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 45\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 45\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 64,
+            "node_id": "I_64",
+            "number": 64,
+            "html_url": "https://github.com/octocat/agenda/issues/64"
+          },
+          {
+            "title": "[M] Entregar item 46 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t46 -->\n## Objetivo\nPermitir operação 46 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 46\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 46\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 65,
+            "node_id": "I_65",
+            "number": 65,
+            "html_url": "https://github.com/octocat/agenda/issues/65"
+          },
+          {
+            "title": "[S] Entregar item 47 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t47 -->\n## Objetivo\nPermitir operação 47 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 47\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 47\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 66,
+            "node_id": "I_66",
+            "number": 66,
+            "html_url": "https://github.com/octocat/agenda/issues/66"
+          },
+          {
+            "title": "[M] Entregar item 48 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t48 -->\n## Objetivo\nPermitir operação 48 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 48\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 48\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 67,
+            "node_id": "I_67",
+            "number": 67,
+            "html_url": "https://github.com/octocat/agenda/issues/67"
+          },
+          {
+            "title": "[S] Entregar item 49 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t49 -->\n## Objetivo\nPermitir operação 49 da agenda\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 49\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 49\n## Dependências\n",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 68,
+            "node_id": "I_68",
+            "number": 68,
+            "html_url": "https://github.com/octocat/agenda/issues/68"
+          },
+          {
+            "title": "[M] Entregar item 50 da agenda",
+            "body": "<!-- ghpo:comparison-kanban-50:t50 -->\n## Objetivo\nPermitir operação 50 da agenda\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n## Tarefas\n- [ ] Implementar comportamento do item 50\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 50\n## Dependências\n",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 69,
+            "node_id": "I_69",
+            "number": 69,
+            "html_url": "https://github.com/octocat/agenda/issues/69"
+          }
+        ],
+        "labels": [
+          {
+            "name": "exemplo"
+          }
+        ]
+      }
+    }
+  },
+  "itemList": [
+    {
+      "id": "70",
+      "content": {
+        "id": "I_20"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "71",
+      "content": {
+        "id": "I_21"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "72",
+      "content": {
+        "id": "I_22"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "73",
+      "content": {
+        "id": "I_23"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "74",
+      "content": {
+        "id": "I_24"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "75",
+      "content": {
+        "id": "I_25"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "76",
+      "content": {
+        "id": "I_26"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "77",
+      "content": {
+        "id": "I_27"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "78",
+      "content": {
+        "id": "I_28"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "79",
+      "content": {
+        "id": "I_29"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "80",
+      "content": {
+        "id": "I_30"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "81",
+      "content": {
+        "id": "I_31"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "82",
+      "content": {
+        "id": "I_32"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "83",
+      "content": {
+        "id": "I_33"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "84",
+      "content": {
+        "id": "I_34"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "85",
+      "content": {
+        "id": "I_35"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "86",
+      "content": {
+        "id": "I_36"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "87",
+      "content": {
+        "id": "I_37"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "88",
+      "content": {
+        "id": "I_38"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "89",
+      "content": {
+        "id": "I_39"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "90",
+      "content": {
+        "id": "I_40"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "91",
+      "content": {
+        "id": "I_41"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "92",
+      "content": {
+        "id": "I_42"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "93",
+      "content": {
+        "id": "I_43"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "94",
+      "content": {
+        "id": "I_44"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "95",
+      "content": {
+        "id": "I_45"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "96",
+      "content": {
+        "id": "I_46"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "97",
+      "content": {
+        "id": "I_47"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "98",
+      "content": {
+        "id": "I_48"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "99",
+      "content": {
+        "id": "I_49"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "100",
+      "content": {
+        "id": "I_50"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "101",
+      "content": {
+        "id": "I_51"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "102",
+      "content": {
+        "id": "I_52"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "103",
+      "content": {
+        "id": "I_53"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "104",
+      "content": {
+        "id": "I_54"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "105",
+      "content": {
+        "id": "I_55"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "106",
+      "content": {
+        "id": "I_56"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "107",
+      "content": {
+        "id": "I_57"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "108",
+      "content": {
+        "id": "I_58"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "109",
+      "content": {
+        "id": "I_59"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "110",
+      "content": {
+        "id": "I_60"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "111",
+      "content": {
+        "id": "I_61"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "112",
+      "content": {
+        "id": "I_62"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "113",
+      "content": {
+        "id": "I_63"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "114",
+      "content": {
+        "id": "I_64"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "115",
+      "content": {
+        "id": "I_65"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "116",
+      "content": {
+        "id": "I_66"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "117",
+      "content": {
+        "id": "I_67"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "118",
+      "content": {
+        "id": "I_68"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "119",
+      "content": {
+        "id": "I_69"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    }
+  ],
+  "deps": [],
+  "writes": [
+    "project",
+    "field",
+    "field",
+    "field",
+    "field",
+    "POST /repos/octocat/agenda/labels",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "view",
+    "view"
+  ]
+}

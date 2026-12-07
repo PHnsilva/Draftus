@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-07",
+  "plannedPairs": 6,
+  "executedPairs": 6,
+  "validPairs": 4,
+  "invalidPairs": 2,
+  "wholeSeriesReductionPercent": null,
+  "runs": [
+    {
+      "kind": "mcp-simulated-creation",
+      "count": 20,
+      "profile": "sprints",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "cliVersion": "codex-cli 0.174.0",
+      "completeQualityPassed": true,
+      "manualTokens": 387742,
+      "toolTokens": 381826,
+      "reductionPercent": 1.525756817677737,
+      "pairs": [
+        {
+          "pair": 0,
+          "valid": true,
+          "manualTokens": 129205,
+          "toolTokens": 127336,
+          "reductionPercent": 1.446538446654544
+        },
+        {
+          "pair": 1,
+          "valid": true,
+          "manualTokens": 129319,
+          "toolTokens": 127191,
+          "reductionPercent": 1.6455431916423735
+        },
+        {
+          "pair": 2,
+          "valid": true,
+          "manualTokens": 129218,
+          "toolTokens": 127299,
+          "reductionPercent": 1.4850872169511975
+        }
+      ]
+    },
+    {
+      "kind": "mcp-simulated-creation",
+      "count": 50,
+      "profile": "kanban",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "cliVersion": "codex-cli 0.174.0",
+      "completeQualityPassed": false,
+      "manualTokens": 685146,
+      "toolTokens": 400581,
+      "reductionPercent": null,
+      "pairs": [
+        {
+          "pair": 0,
+          "valid": true,
+          "manualTokens": 135168,
+          "toolTokens": 133484,
+          "reductionPercent": 1.245857007575757
+        },
+        {
+          "pair": 1,
+          "valid": false,
+          "manualTokens": 227021,
+          "toolTokens": 133550,
+          "reductionPercent": null
+        },
+        {
+          "pair": 2,
+          "valid": false,
+          "manualTokens": 322957,
+          "toolTokens": 133547,
+          "reductionPercent": null
+        }
+      ]
+    }
+  ],
+  "note": "Dois pares inválidos de 50: um com view extra que o adaptador não removia; outro com tipo do corpo divergente e diagnóstico sem chave/valor. Nenhum percentual global aceito."
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-07",
+  "frozenBeforeRuns": true,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "0.174.0",
+  "pairsPerScenario": 3,
+  "scenarios": [
+    {
+      "count": 50,
+      "profile": "kanban",
+      "first": "manual",
+      "inputHash": "2caef983fcb110f9278634ad61ab7faf82fb4e9261623065543a4c4af342a821"
+    }
+  ],
+  "changesFromSeries2": "Diagnóstico informa chaves e valores ausentes; reset disponível igualmente nas duas rotas, preservando estado da tentativa anterior e histórico. Verificador e critérios de aceite inalterados.",
+  "rule": "Repetir os três pares inteiros, inclusive o controle que havia passado. Custos de correções/reinícios permanecem no total nativo da sessão. Não substituir nem apagar as séries anteriores.",
+  "scope": "GitHub simulado; criação inicial e mesmos fatos/qualidade. Sem manutenção ou API real."
+}

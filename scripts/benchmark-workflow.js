@@ -29,6 +29,11 @@ export function verifyState(config, saved) {
       assert(issue.body.includes(value), `Fato ausente: ${i.key}`);
     for (const value of [...i.tasks, ...i.acceptance])
       assert(issue.body.includes(`- [ ] ${value}`), "Checklist ausente");
+    assert(
+      (issue.body.match(/^- \[ \] /gm) ?? []).length ===
+        i.tasks.length + i.acceptance.length,
+      "Checklist não previsto nos fatos.",
+    );
     for (const value of [i.type, i.priority, i.size, i.area, i.sprint].filter(
       Boolean,
     ))

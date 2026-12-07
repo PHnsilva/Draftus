@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-07",
+  "source": "Codex app-server model/list",
+  "model": "gpt-6.2-sol",
+  "isDefault": true,
+  "mediumSupported": true,
+  "accountIdentifiersOmitted": true
+}

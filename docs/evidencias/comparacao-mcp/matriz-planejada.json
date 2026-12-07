@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "frozenBeforeRuns": true,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "0.174.0",
+  "pairsPerScenario": 3,
+  "scenarios": [
+    {
+      "count": 5,
+      "profile": "simple",
+      "first": "manual",
+      "inputHash": "f466f5bd55b2463b64e6dba8fc48861b6e38ea4d82d9fab7a5c6caa4a4da197d"
+    },
+    {
+      "count": 20,
+      "profile": "sprints",
+      "first": "tool",
+      "inputHash": "a67c88897348cfd4265459fcc2ef0d48342121a5c6f9db951f5352b1aeab840c"
+    },
+    {
+      "count": 50,
+      "profile": "kanban",
+      "first": "manual",
+      "inputHash": "2caef983fcb110f9278634ad61ab7faf82fb4e9261623065543a4c4af342a821"
+    }
+  ],
+  "exploratoryPilot": "simple-5-1796601272779",
+  "rule": "Executar todos os pares, preservar falhas/valores negativos; interromper somente por infraestrutura ou franquia. O piloto exploratório é publicado separadamente e não substitui as repetições planejadas.",
+  "metric": "input_tokens + output_tokens reais; cache já incluso em input, raciocínio já incluso em output.",
+  "scope": "Criação em GitHub simulado usando MCP e verificação externa. Sem manutenção, autorização GitHub ou produção inicial dos fatos; baseline de importação genérica em lote, sem scripts arbitrários via shell."
+}

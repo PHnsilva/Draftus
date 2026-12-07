@@ -1,0 +1,23 @@
+{
+  "kind": "mcp-simulated-creation",
+  "date": "2026-12-06",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "codex-cli 0.174.0",
+  "count": 5,
+  "pairs": 1,
+  "profile": "simple",
+  "inputHash": "f466f5bd55b2463b64e6dba8fc48861b6e38ea4d82d9fab7a5c6caa4a4da197d",
+  "quality": "Títulos, objetivos, checklists, tipos, rótulos, prioridade, tamanho, Status, áreas, sprints/períodos, dependências/URLs, campos, views e agrupamentos; verificador externo ao modelo.",
+  "routes": {
+    "manual": "MCP genérico com importação em lote de payload expandido e resolução de IDs/referências",
+    "tool": "Mesmo MCP genérico mais project_organize, que executa o núcleo real compile/sync sobre o mesmo fixture"
+  },
+  "limits": [
+    "GitHub em memória; sem latência, autorização ou erros reais da API.",
+    "Criação inicial apenas, com configuração factual já preparada igualmente para as duas rotas.",
+    "Rota manual usa importador genérico em lote; não mede scripts arbitrários via shell, indisponível neste ambiente.",
+    "Não comprova a meta original nem generaliza para todo modelo, método ou tipo de projeto."
+  ],
+  "order": "Pares alternados manual/tool, depois tool/manual; sessões independentes."
+}

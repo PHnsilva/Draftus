@@ -1,0 +1,220 @@
+{
+  "protocol": {
+    "kind": "mcp-simulated-creation",
+    "date": "2026-12-07",
+    "timeZone": "America/Sao_Paulo",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "cliVersion": "codex-cli 0.174.0",
+    "count": 50,
+    "pairs": 3,
+    "profile": "kanban",
+    "inputHash": "2caef983fcb110f9278634ad61ab7faf82fb4e9261623065543a4c4af342a821",
+    "sourceHashes": {
+      "scripts/benchmark-mcp.js": "8400bb57769da700a114a4d72d4cc486daf708dcd34a1d05e5aea0b708a9e558",
+      "scripts/comparison-fixture.js": "01b0009de8637a191b6483b6647e75c716b306d992a0461b955769fdc82557f3",
+      "scripts/comparison-mcp.js": "d68933c43a04bbc1c21ced5518bfc457b9e9a7b0743296a207748d952d78b03d",
+      "scripts/benchmark-workflow.js": "f438916bd5e65f34106da677a18fa671905d4b2c3fe27e5a4c3be0fdd98e16ce",
+      "scripts/usage-check.js": "15a419bb73c5cb5e0328915782f7bdcbc69d368d7a5ccacd8c7a85dc13248bc1",
+      "src/core.js": "db4fa6cb92e6f2324d3df9c75f1bc017809962923c37259f2a02df21d1e59cf6",
+      "src/sync.js": "940c3c5007ab268d6422ae719ee5b948be93dacf88fe027b6ffbec179e25cdfc",
+      "test/fake-github.js": "ef3ed81465aa52b67844e2e2e0c39de80d26518eb3e8f9f7cdca2d2d6cc30121"
+    },
+    "quality": "Títulos, objetivos, checklists, tipos, rótulos, prioridade, tamanho, Status, áreas, sprints/períodos, dependências/URLs, campos, views e agrupamentos; verificador externo ao modelo.",
+    "routes": {
+      "manual": "MCP genérico com importação em lote de payload expandido e resolução de IDs/referências",
+      "tool": "Mesmo MCP genérico mais project_organize, que executa o núcleo real compile/sync sobre o mesmo fixture"
+    },
+    "limits": [
+      "GitHub em memória; sem latência, autorização ou erros reais da API.",
+      "Criação inicial apenas, com configuração factual já preparada igualmente para as duas rotas.",
+      "Rota manual usa importador genérico em lote; não mede scripts arbitrários via shell, indisponível neste ambiente.",
+      "Não comprova a meta original nem generaliza para todo modelo, método ou tipo de projeto."
+    ],
+    "order": [
+      [
+        "tool",
+        "manual"
+      ],
+      [
+        "manual",
+        "tool"
+      ],
+      [
+        "tool",
+        "manual"
+      ]
+    ]
+  },
+  "results": [
+    {
+      "pair": 0,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 133272,
+        "cached_input_tokens": 110976,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 212,
+        "reasoning_output_tokens": 21
+      },
+      "totalTokens": 133484,
+      "elapsedMs": 14038,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    },
+    {
+      "pair": 0,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 134285,
+        "cached_input_tokens": 104448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 883,
+        "reasoning_output_tokens": 278
+      },
+      "totalTokens": 135168,
+      "elapsedMs": 27668,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    },
+    {
+      "pair": 1,
+      "route": "manual",
+      "valid": false,
+      "error": "Views duplicadas",
+      "usage": {
+        "input_tokens": 224664,
+        "cached_input_tokens": 163968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2357,
+        "reasoning_output_tokens": 589
+      },
+      "totalTokens": 227021,
+      "elapsedMs": 56358,
+      "mcpCalls": [
+        "scenario_read",
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [
+        {
+          "name": "result_check",
+          "error": "Título divergente: t1"
+        },
+        {
+          "name": "result_check",
+          "error": "View divergente"
+        },
+        {
+          "name": "result_check",
+          "error": "Views duplicadas"
+        }
+      ],
+      "includedUsage": true
+    },
+    {
+      "pair": 1,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 133312,
+        "cached_input_tokens": 111104,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 238,
+        "reasoning_output_tokens": 31
+      },
+      "totalTokens": 133550,
+      "elapsedMs": 14942,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    },
+    {
+      "pair": 2,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 133318,
+        "cached_input_tokens": 111104,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 229,
+        "reasoning_output_tokens": 28
+      },
+      "totalTokens": 133547,
+      "elapsedMs": 12408,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    },
+    {
+      "pair": 2,
+      "route": "manual",
+      "valid": false,
+      "error": "Planejamento ausente do texto",
+      "usage": {
+        "input_tokens": 320348,
+        "cached_input_tokens": 286976,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2609,
+        "reasoning_output_tokens": 1027
+      },
+      "totalTokens": 322957,
+      "elapsedMs": 64705,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "github_import_batch",
+        "result_check",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [
+        {
+          "name": "result_check",
+          "error": "Planejamento ausente do texto"
+        },
+        {
+          "name": "result_check",
+          "error": "Planejamento ausente do texto"
+        },
+        {
+          "name": "result_check",
+          "error": "Planejamento ausente do texto"
+        }
+      ],
+      "includedUsage": true
+    }
+  ]
+}

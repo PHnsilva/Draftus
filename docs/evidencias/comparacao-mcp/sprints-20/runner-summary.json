@@ -1,0 +1,117 @@
+{
+  "root": "sprints-20-1796601688916",
+  "qualityPassed": false,
+  "stoppedReason": "Franquia insuficiente para iniciar outra amostra.",
+  "manualTokens": 402712,
+  "toolTokens": 253941,
+  "reductionPercent": null,
+  "results": [
+    {
+      "pair": 0,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 126730,
+        "cached_input_tokens": 122880,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 227,
+        "reasoning_output_tokens": 15
+      },
+      "totalTokens": 126957,
+      "elapsedMs": 12980,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    },
+    {
+      "pair": 0,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 127842,
+        "cached_input_tokens": 123392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 984,
+        "reasoning_output_tokens": 122
+      },
+      "totalTokens": 128826,
+      "elapsedMs": 25074,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    },
+    {
+      "pair": 1,
+      "route": "manual",
+      "valid": false,
+      "error": "Agrupamento divergente",
+      "usage": {
+        "input_tokens": 271347,
+        "cached_input_tokens": 231552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2539,
+        "reasoning_output_tokens": 616
+      },
+      "totalTokens": 273886,
+      "elapsedMs": 65297,
+      "mcpCalls": [
+        "scenario_read",
+        "scenario_read",
+        "github_import_batch",
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [
+        {
+          "name": "github_import_batch",
+          "error": "Dependência ausente: @t1"
+        },
+        {
+          "name": "result_check",
+          "error": "Agrupamento divergente"
+        },
+        {
+          "name": "result_check",
+          "error": "Agrupamento divergente"
+        }
+      ],
+      "includedUsage": true
+    },
+    {
+      "pair": 1,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 126750,
+        "cached_input_tokens": 99584,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 234,
+        "reasoning_output_tokens": 35
+      },
+      "totalTokens": 126984,
+      "elapsedMs": 13144,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    }
+  ]
+}

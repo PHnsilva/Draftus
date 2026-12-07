@@ -9,6 +9,8 @@ de produção e sem chamadas a modelos dentro da ferramenta.
 - [Como instalar e usar CLI/MCP](docs/uso.md)
 - [Cobertura e limitações por recurso](docs/capacidades.md)
 - [Testes e medição real do piloto](docs/validacao.md)
+- [Comparação de tokens com evidências auditáveis](docs/comparacao-tokens.md)
+- [Relatório da comparação em PDF](docs/comparacao-tokens.pdf)
 - [Manual em PDF](docs/manual.pdf)
 - [Arquitetura atual em PNG](docs/diagramas/proposta.png)
 - [Configuração do exemplo real](examples/base-de-projetos.json)
@@ -22,6 +24,13 @@ mediu 1,43% menos tokens totais, abaixo da meta. A referência foi inspecionada 
 Na integração real, quatro issues descartáveis foram criadas, conferidas e removidas.
 As 12 issues didáticas existentes foram adotadas preservando conteúdo e planejamento;
 a segunda aplicação teve zero mutações. As seis views existentes foram mantidas.
+
+As medições por MCP tiveram resultados mistos. Com gpt-6.2-sol/medium, dois pares
+de 20 issues mediram 23,30% menos tokens. Com Luna, três pares de 20 mediram 1,53%;
+em 50 issues o agregado economizou 4,97%, mas dois pares gastaram mais com a ferramenta.
+O núcleo real foi executado com GitHub simulado e fatos já preparados. Os eventos,
+estados finais, falhas e critérios estão no relatório auditável. Não há garantia de
+economia geral nem aceite da meta original.
 
 Trabalho por issue, branch e PR focados. Pedro é o único revisor e aprovador.
 Visibilidade privada, publicação e licença continuam sujeitos a decisão explícita.

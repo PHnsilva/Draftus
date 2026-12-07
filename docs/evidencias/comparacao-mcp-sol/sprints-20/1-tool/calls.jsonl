@@ -1,0 +1,2 @@
+{"name":"project_organize","arguments":{"apply":true},"result":{"issues":20,"mutations":170,"pending":[{"resource":"Roadmap","reason":"Conferir datas e marcadores do Roadmap na interface ou usar template configurado."}]}}
+{"name":"result_check","arguments":{},"result":{"valid":true,"issues":20,"views":4}}

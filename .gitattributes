@@ -1,2 +1,5 @@
 *.pdf binary
 *.png binary
+docs/evidencias/**/events.jsonl text eol=lf
+docs/evidencias/**/calls.jsonl text eol=lf
+docs/evidencias/**/attempts.jsonl text eol=lf
