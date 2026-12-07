@@ -86,11 +86,11 @@ def build(sources, output, include_diagram=True, document_date='07/12/2026'):
     def footer(canvas, doc):
         canvas.saveState()
         canvas.setFont('Helvetica', 8)
-        canvas.drawString(42, 24, f'gh-project-organizer | {document_date} | MVP em validação')
+        canvas.drawString(42, 24, f'Draftus | {document_date} | MVP em validação')
         canvas.drawRightString(A4[0]-42, 24, str(doc.page))
         canvas.restoreState()
     SimpleDocTemplate(str(root/output), pagesize=A4, rightMargin=42, leftMargin=42,
-                      topMargin=38, bottomMargin=42, title='gh-project-organizer - MVP', author='PHnsilva').build(flow, onFirstPage=footer, onLaterPages=footer)
+                      topMargin=38, bottomMargin=42, title='Draftus - MVP', author='PHnsilva').build(flow, onFirstPage=footer, onLaterPages=footer)
 
 build(['docs/escopo-mvp.md'], 'docs/escopo-mvp.pdf')
 build(['docs/uso.md', 'docs/capacidades.md', 'docs/validacao.md'], 'docs/manual.pdf')

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "gh-project-organizer - MVP local em validação",
+  "title": "Draftus - MVP local em validação",
   "environment": "Computador do usuário",
   "summary": "CLI e MCP implementados. Integração real no Project pessoal autorizado validada. Meta de 50% de economia ainda não comprovada.",
   "nodes": [
