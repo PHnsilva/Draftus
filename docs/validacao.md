@@ -2,7 +2,7 @@
 
 ## Verificação funcional
 
-Em 06/12/2026, `node --test test/*.test.js` aprovou 35 testes. Cobertura: regras,
+Em 07/12/2026, `node --test test/*.test.js` aprovou 39 testes. Cobertura: regras,
 perfis, calendário, conteúdo, dependências, rejeição de entrada inválida, conflitos,
 paginação, autenticação/transporte, preservação de IDs, views, CLI e contrato MCP.
 Inclui adoção explícita sem perda de texto, nomes locais, peso zero, datas por issue,
@@ -109,6 +109,52 @@ Nenhum snapshot de saída válido foi produzido. Os tokens consumidos estão reg
 aprovadas. Não foi desativada a política nem salva confiança global para contorná-la.
 As tentativas permanecem no relatório, inclusive quando a rota com a ferramenta
 consumiu mais tokens. Os resultados inválidos não geram percentual de economia.
+
+## Comparação inicial por MCP em 06/12/2026
+
+O pedido posterior de Pedro foi verificar se existe economia, sem exigir 50% neste
+experimento. Um MCP sintético permitiu executar o núcleo real sem depender do shell
+das sessões filhas. A rota de comparação usou importação genérica em lote, com os
+mesmos fatos e critérios. Tokens nativos e estados foram auditados externamente.
+
+Três pares de 5 issues passaram: 560.822 tokens sem organizador e 366.436 com ele,
+redução agregada de 34,66%. Um par válido de 20 issues mediu 128.826 e 126.957,
+redução de 1,45%. Nos pares sem correções, as reduções foram 1,85% e 1,45%; não se
+deve generalizar o ganho agregado das amostras que tiveram correções.
+
+Outro par de 20 issues ficou inválido por agrupamento e limitação do adaptador de
+teste. Foi preservado e não recebeu percentual. O adaptador e seu schema foram
+corrigidos depois, com teste local; naquele momento ainda sem nova medição com modelo. A utilização
+da franquia chegou a 87%, ultrapassando a reserva preventiva de 85%; o runner
+interrompeu as amostras restantes, incluindo as de 50 issues. Nenhum crédito adicional
+foi usado. A matriz completa e a meta original continuam sem aceite.
+
+O [relatório detalhado](comparacao-tokens.md), seu PDF e os eventos/estados em
+`evidencias/comparacao-mcp/` permitem recalcular os resultados sem IA ou rede:
+`node scripts/report-comparison.js`. Os testes novos conferem equivalência dos
+fixtures, rejeição de metadados divergentes e correção de views no adaptador.
+
+## Retomada em 07/12/2026
+
+Com franquia disponível, a série 2 executou três pares de 20 issues, todos válidos,
+com redução agregada de 1,53%. Nos três pares de 50, apenas um foi comparável; dois
+ficaram inválidos por view extra e texto de planejamento. Não receberam percentual.
+
+A série 3 acrescentou diagnóstico por chave/valor e reinício do fixture com snapshot
+preservado, igualmente disponíveis nas duas rotas. Repetiu os três pares de 50:
+todos passaram. O agregado economizou 4,97%, mas dois pares aumentaram o consumo
+com a ferramenta em 27,76% e 20,51%. Um deles misturou importação genérica e
+organizador. O custo desse fluxo foi incluído, sem descartar o resultado desfavorável.
+
+Um controle separado com gpt-6.2-sol/medium, disponível como padrão no catálogo,
+executou dois pares de 20 issues. Ambos passaram sem correções: 288.137 tokens sem
+organizador e 221.012 com ele, redução de 23,30%. Modelos e versões da interface
+não foram misturados em um percentual único. O teste novo do servidor verifica que
+o reinício preserva a tentativa anterior e exige nova verificação do estado ativo.
+
+Conclusão: há economia observada em recortes medidos, mas ela não é consistente em
+toda execução. Ainda não há prova do requisito original nem do fluxo real completo.
+`node scripts/report-tokens.js` reaudita e recompõe o relatório atual sem IA ou rede.
 
 ## Pendências para o aceite
 

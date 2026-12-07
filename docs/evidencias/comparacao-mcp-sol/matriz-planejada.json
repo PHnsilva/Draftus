@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-07",
+  "frozenBeforeRuns": true,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "cliVersion": "0.174.0",
+  "pairsPerScenario": 2,
+  "scenarios": [
+    {
+      "count": 20,
+      "profile": "sprints",
+      "first": "tool",
+      "inputHash": "a67c88897348cfd4265459fcc2ef0d48342121a5c6f9db951f5352b1aeab840c"
+    }
+  ],
+  "purpose": "Controle adicional com modelo padrão retornado por model/list. Mesma versão do adaptador da série 3; não misturar modelos em um agregado.",
+  "modelAvailability": "Confirmada por model/list; medium entre esforços suportados.",
+  "rule": "Dois pares com ordem alternada, preservando qualquer resultado negativo ou falha. Interromper apenas por infraestrutura ou franquia."
+}

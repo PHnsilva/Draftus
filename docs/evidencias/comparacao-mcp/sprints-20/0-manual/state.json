@@ -1,0 +1,2063 @@
+{
+  "n": 66,
+  "state": {
+    "viewer": "octocat",
+    "owner": {
+      "node_id": "U_1"
+    },
+    "project": {
+      "id": "PVT_1",
+      "number": 1,
+      "url": "https://github.com/users/octocat/projects/1"
+    },
+    "fields": [
+      {
+        "id": "1",
+        "databaseId": 1,
+        "name": "Title",
+        "dataType": "TITLE"
+      },
+      {
+        "id": "2",
+        "databaseId": 2,
+        "name": "Type",
+        "dataType": "ISSUE_TYPE"
+      },
+      {
+        "id": "3",
+        "databaseId": 3,
+        "name": "Status",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "4",
+            "name": "Backlog",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "5",
+            "name": "Ready",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "6",
+            "name": "In progress",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "7",
+            "name": "In review",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "8",
+            "name": "Done",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "9",
+        "databaseId": 9,
+        "name": "Priority",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "10",
+            "name": "Urgent",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "11",
+            "name": "High",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "12",
+            "name": "Medium",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "13",
+            "name": "Low",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "14",
+        "databaseId": 14,
+        "name": "Tamanho",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "15",
+            "name": "S",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "16",
+            "name": "M",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "17",
+            "name": "L",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "18",
+        "databaseId": 18,
+        "name": "Funcionalidade",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "19",
+            "name": "Agenda",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "20",
+        "databaseId": 20,
+        "name": "Sprint",
+        "dataType": "ITERATION",
+        "isIssueField": false,
+        "configuration": {
+          "duration": 14,
+          "startDate": "2026-12-07",
+          "iterations": [
+            {
+              "id": "21",
+              "title": "S1",
+              "startDate": "2026-12-07",
+              "duration": 14
+            },
+            {
+              "id": "22",
+              "title": "S2",
+              "startDate": "2026-12-21",
+              "duration": 14
+            }
+          ],
+          "completedIterations": []
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "63",
+        "name": "Kanban por sprints",
+        "layout": "BOARD_LAYOUT",
+        "filter": "is:open",
+        "groupByFields": {
+          "nodes": [
+            {
+              "id": "20",
+              "name": "Sprint"
+            }
+          ]
+        },
+        "verticalGroupByFields": {
+          "nodes": [
+            {
+              "id": "3",
+              "name": "Status"
+            }
+          ]
+        }
+      },
+      {
+        "id": "64",
+        "name": "Sprints",
+        "layout": "TABLE_LAYOUT",
+        "filter": "",
+        "groupByFields": {
+          "nodes": [
+            {
+              "id": "20",
+              "name": "Sprint"
+            }
+          ]
+        },
+        "verticalGroupByFields": {
+          "nodes": []
+        }
+      },
+      {
+        "id": "65",
+        "name": "Roadmap",
+        "layout": "ROADMAP_LAYOUT",
+        "filter": "is:open",
+        "groupByFields": {
+          "nodes": [
+            {
+              "id": "20",
+              "name": "Sprint"
+            }
+          ]
+        },
+        "verticalGroupByFields": {
+          "nodes": []
+        }
+      },
+      {
+        "id": "66",
+        "name": "Por funcionalidade",
+        "layout": "TABLE_LAYOUT",
+        "filter": "",
+        "groupByFields": {
+          "nodes": [
+            {
+              "id": "18",
+              "name": "Funcionalidade"
+            }
+          ]
+        },
+        "verticalGroupByFields": {
+          "nodes": []
+        }
+      }
+    ],
+    "types": [
+      {
+        "name": "Task",
+        "is_enabled": true
+      },
+      {
+        "name": "Feature",
+        "is_enabled": true
+      },
+      {
+        "name": "Bug",
+        "is_enabled": true
+      }
+    ],
+    "repos": {
+      "octocat/agenda": {
+        "meta": {},
+        "issues": [
+          {
+            "title": "[S1][S] Entregar item 1 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t1 -->\n\n## Objetivo\nPermitir operação 1 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 1\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 1\n\n## Dependências\n- Nenhuma",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 23,
+            "node_id": "I_23",
+            "number": 23,
+            "html_url": "https://github.com/octocat/agenda/issues/23"
+          },
+          {
+            "title": "[S1][M] Entregar item 2 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t2 -->\n\n## Objetivo\nPermitir operação 2 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 2\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 2\n\n## Dependências\n- https://github.com/octocat/agenda/issues/23",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 24,
+            "node_id": "I_24",
+            "number": 24,
+            "html_url": "https://github.com/octocat/agenda/issues/24"
+          },
+          {
+            "title": "[S1][S] Entregar item 3 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t3 -->\n\n## Objetivo\nPermitir operação 3 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 3\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 3\n\n## Dependências\n- https://github.com/octocat/agenda/issues/24",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 25,
+            "node_id": "I_25",
+            "number": 25,
+            "html_url": "https://github.com/octocat/agenda/issues/25"
+          },
+          {
+            "title": "[S1][M] Entregar item 4 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t4 -->\n\n## Objetivo\nPermitir operação 4 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 4\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 4\n\n## Dependências\n- https://github.com/octocat/agenda/issues/25",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 26,
+            "node_id": "I_26",
+            "number": 26,
+            "html_url": "https://github.com/octocat/agenda/issues/26"
+          },
+          {
+            "title": "[S1][S] Entregar item 5 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t5 -->\n\n## Objetivo\nPermitir operação 5 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 5\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 5\n\n## Dependências\n- https://github.com/octocat/agenda/issues/26",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 27,
+            "node_id": "I_27",
+            "number": 27,
+            "html_url": "https://github.com/octocat/agenda/issues/27"
+          },
+          {
+            "title": "[S1][M] Entregar item 6 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t6 -->\n\n## Objetivo\nPermitir operação 6 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 6\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 6\n\n## Dependências\n- https://github.com/octocat/agenda/issues/27",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 28,
+            "node_id": "I_28",
+            "number": 28,
+            "html_url": "https://github.com/octocat/agenda/issues/28"
+          },
+          {
+            "title": "[S1][S] Entregar item 7 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t7 -->\n\n## Objetivo\nPermitir operação 7 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 7\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 7\n\n## Dependências\n- https://github.com/octocat/agenda/issues/28",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 29,
+            "node_id": "I_29",
+            "number": 29,
+            "html_url": "https://github.com/octocat/agenda/issues/29"
+          },
+          {
+            "title": "[S1][M] Entregar item 8 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t8 -->\n\n## Objetivo\nPermitir operação 8 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 8\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 8\n\n## Dependências\n- https://github.com/octocat/agenda/issues/29",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 30,
+            "node_id": "I_30",
+            "number": 30,
+            "html_url": "https://github.com/octocat/agenda/issues/30"
+          },
+          {
+            "title": "[S1][S] Entregar item 9 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t9 -->\n\n## Objetivo\nPermitir operação 9 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 9\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 9\n\n## Dependências\n- https://github.com/octocat/agenda/issues/30",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 31,
+            "node_id": "I_31",
+            "number": 31,
+            "html_url": "https://github.com/octocat/agenda/issues/31"
+          },
+          {
+            "title": "[S1][M] Entregar item 10 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t10 -->\n\n## Objetivo\nPermitir operação 10 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 10\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 10\n\n## Dependências\n- https://github.com/octocat/agenda/issues/31",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 32,
+            "node_id": "I_32",
+            "number": 32,
+            "html_url": "https://github.com/octocat/agenda/issues/32"
+          },
+          {
+            "title": "[S2][S] Entregar item 11 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t11 -->\n\n## Objetivo\nPermitir operação 11 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 11\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 11\n\n## Dependências\n- https://github.com/octocat/agenda/issues/32",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 33,
+            "node_id": "I_33",
+            "number": 33,
+            "html_url": "https://github.com/octocat/agenda/issues/33"
+          },
+          {
+            "title": "[S2][M] Entregar item 12 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t12 -->\n\n## Objetivo\nPermitir operação 12 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 12\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 12\n\n## Dependências\n- https://github.com/octocat/agenda/issues/33",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 34,
+            "node_id": "I_34",
+            "number": 34,
+            "html_url": "https://github.com/octocat/agenda/issues/34"
+          },
+          {
+            "title": "[S2][S] Entregar item 13 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t13 -->\n\n## Objetivo\nPermitir operação 13 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 13\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 13\n\n## Dependências\n- https://github.com/octocat/agenda/issues/34",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 35,
+            "node_id": "I_35",
+            "number": 35,
+            "html_url": "https://github.com/octocat/agenda/issues/35"
+          },
+          {
+            "title": "[S2][M] Entregar item 14 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t14 -->\n\n## Objetivo\nPermitir operação 14 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 14\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 14\n\n## Dependências\n- https://github.com/octocat/agenda/issues/35",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 36,
+            "node_id": "I_36",
+            "number": 36,
+            "html_url": "https://github.com/octocat/agenda/issues/36"
+          },
+          {
+            "title": "[S2][S] Entregar item 15 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t15 -->\n\n## Objetivo\nPermitir operação 15 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 15\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 15\n\n## Dependências\n- https://github.com/octocat/agenda/issues/36",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 37,
+            "node_id": "I_37",
+            "number": 37,
+            "html_url": "https://github.com/octocat/agenda/issues/37"
+          },
+          {
+            "title": "[S2][M] Entregar item 16 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t16 -->\n\n## Objetivo\nPermitir operação 16 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 16\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 16\n\n## Dependências\n- https://github.com/octocat/agenda/issues/37",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 38,
+            "node_id": "I_38",
+            "number": 38,
+            "html_url": "https://github.com/octocat/agenda/issues/38"
+          },
+          {
+            "title": "[S2][S] Entregar item 17 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t17 -->\n\n## Objetivo\nPermitir operação 17 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 17\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 17\n\n## Dependências\n- https://github.com/octocat/agenda/issues/38",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 39,
+            "node_id": "I_39",
+            "number": 39,
+            "html_url": "https://github.com/octocat/agenda/issues/39"
+          },
+          {
+            "title": "[S2][M] Entregar item 18 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t18 -->\n\n## Objetivo\nPermitir operação 18 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 18\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 18\n\n## Dependências\n- https://github.com/octocat/agenda/issues/39",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 40,
+            "node_id": "I_40",
+            "number": 40,
+            "html_url": "https://github.com/octocat/agenda/issues/40"
+          },
+          {
+            "title": "[S2][S] Entregar item 19 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t19 -->\n\n## Objetivo\nPermitir operação 19 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 19\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 19\n\n## Dependências\n- https://github.com/octocat/agenda/issues/40",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 41,
+            "node_id": "I_41",
+            "number": 41,
+            "html_url": "https://github.com/octocat/agenda/issues/41"
+          },
+          {
+            "title": "[S2][M] Entregar item 20 da agenda",
+            "body": "<!-- ghpo:comparison-sprints-20:t20 -->\n\n## Objetivo\nPermitir operação 20 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 20\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 20\n\n## Dependências\n- https://github.com/octocat/agenda/issues/41",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 42,
+            "node_id": "I_42",
+            "number": 42,
+            "html_url": "https://github.com/octocat/agenda/issues/42"
+          }
+        ],
+        "labels": [
+          {
+            "name": "exemplo"
+          }
+        ]
+      }
+    }
+  },
+  "itemList": [
+    {
+      "id": "43",
+      "content": {
+        "id": "I_23"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "44",
+      "content": {
+        "id": "I_24"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "45",
+      "content": {
+        "id": "I_25"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "46",
+      "content": {
+        "id": "I_26"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "47",
+      "content": {
+        "id": "I_27"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "48",
+      "content": {
+        "id": "I_28"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "49",
+      "content": {
+        "id": "I_29"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "50",
+      "content": {
+        "id": "I_30"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "51",
+      "content": {
+        "id": "I_31"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "52",
+      "content": {
+        "id": "I_32"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "21"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "53",
+      "content": {
+        "id": "I_33"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "54",
+      "content": {
+        "id": "I_34"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "55",
+      "content": {
+        "id": "I_35"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "56",
+      "content": {
+        "id": "I_36"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "57",
+      "content": {
+        "id": "I_37"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "58",
+      "content": {
+        "id": "I_38"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "59",
+      "content": {
+        "id": "I_39"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "60",
+      "content": {
+        "id": "I_40"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "61",
+      "content": {
+        "id": "I_41"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "11"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "15"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "62",
+      "content": {
+        "id": "I_42"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "4"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "19"
+          },
+          {
+            "field": {
+              "name": "Sprint"
+            },
+            "iterationId": "22"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    }
+  ],
+  "deps": [
+    [
+      "/repos/octocat/agenda/issues/24/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][S] Entregar item 1 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t1 -->\n\n## Objetivo\nPermitir operação 1 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 1\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 1\n\n## Dependências\n- Nenhuma",
+          "type": {
+            "name": "Task"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 23,
+          "node_id": "I_23",
+          "number": 23,
+          "html_url": "https://github.com/octocat/agenda/issues/23"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/25/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][M] Entregar item 2 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t2 -->\n\n## Objetivo\nPermitir operação 2 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 2\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 2\n\n## Dependências\n- https://github.com/octocat/agenda/issues/23",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 24,
+          "node_id": "I_24",
+          "number": 24,
+          "html_url": "https://github.com/octocat/agenda/issues/24"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/26/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][S] Entregar item 3 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t3 -->\n\n## Objetivo\nPermitir operação 3 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 3\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 3\n\n## Dependências\n- https://github.com/octocat/agenda/issues/24",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 25,
+          "node_id": "I_25",
+          "number": 25,
+          "html_url": "https://github.com/octocat/agenda/issues/25"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/27/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][M] Entregar item 4 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t4 -->\n\n## Objetivo\nPermitir operação 4 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 4\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 4\n\n## Dependências\n- https://github.com/octocat/agenda/issues/25",
+          "type": {
+            "name": "Task"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 26,
+          "node_id": "I_26",
+          "number": 26,
+          "html_url": "https://github.com/octocat/agenda/issues/26"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/28/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][S] Entregar item 5 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t5 -->\n\n## Objetivo\nPermitir operação 5 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 5\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 5\n\n## Dependências\n- https://github.com/octocat/agenda/issues/26",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 27,
+          "node_id": "I_27",
+          "number": 27,
+          "html_url": "https://github.com/octocat/agenda/issues/27"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/29/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][M] Entregar item 6 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t6 -->\n\n## Objetivo\nPermitir operação 6 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 6\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 6\n\n## Dependências\n- https://github.com/octocat/agenda/issues/27",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 28,
+          "node_id": "I_28",
+          "number": 28,
+          "html_url": "https://github.com/octocat/agenda/issues/28"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/30/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][S] Entregar item 7 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t7 -->\n\n## Objetivo\nPermitir operação 7 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 7\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 7\n\n## Dependências\n- https://github.com/octocat/agenda/issues/28",
+          "type": {
+            "name": "Task"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 29,
+          "node_id": "I_29",
+          "number": 29,
+          "html_url": "https://github.com/octocat/agenda/issues/29"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/31/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][M] Entregar item 8 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t8 -->\n\n## Objetivo\nPermitir operação 8 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 8\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 8\n\n## Dependências\n- https://github.com/octocat/agenda/issues/29",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 30,
+          "node_id": "I_30",
+          "number": 30,
+          "html_url": "https://github.com/octocat/agenda/issues/30"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/32/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][S] Entregar item 9 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t9 -->\n\n## Objetivo\nPermitir operação 9 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 9\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 9\n\n## Dependências\n- https://github.com/octocat/agenda/issues/30",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 31,
+          "node_id": "I_31",
+          "number": 31,
+          "html_url": "https://github.com/octocat/agenda/issues/31"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/33/dependencies/blocked_by",
+      [
+        {
+          "title": "[S1][M] Entregar item 10 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t10 -->\n\n## Objetivo\nPermitir operação 10 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S1 (2026-12-07 a 2026-12-20)\n\n## Tarefas\n- [ ] Implementar comportamento do item 10\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 10\n\n## Dependências\n- https://github.com/octocat/agenda/issues/31",
+          "type": {
+            "name": "Task"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 32,
+          "node_id": "I_32",
+          "number": 32,
+          "html_url": "https://github.com/octocat/agenda/issues/32"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/34/dependencies/blocked_by",
+      [
+        {
+          "title": "[S2][S] Entregar item 11 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t11 -->\n\n## Objetivo\nPermitir operação 11 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 11\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 11\n\n## Dependências\n- https://github.com/octocat/agenda/issues/32",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 33,
+          "node_id": "I_33",
+          "number": 33,
+          "html_url": "https://github.com/octocat/agenda/issues/33"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/35/dependencies/blocked_by",
+      [
+        {
+          "title": "[S2][M] Entregar item 12 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t12 -->\n\n## Objetivo\nPermitir operação 12 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 12\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 12\n\n## Dependências\n- https://github.com/octocat/agenda/issues/33",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 34,
+          "node_id": "I_34",
+          "number": 34,
+          "html_url": "https://github.com/octocat/agenda/issues/34"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/36/dependencies/blocked_by",
+      [
+        {
+          "title": "[S2][S] Entregar item 13 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t13 -->\n\n## Objetivo\nPermitir operação 13 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 13\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 13\n\n## Dependências\n- https://github.com/octocat/agenda/issues/34",
+          "type": {
+            "name": "Task"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 35,
+          "node_id": "I_35",
+          "number": 35,
+          "html_url": "https://github.com/octocat/agenda/issues/35"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/37/dependencies/blocked_by",
+      [
+        {
+          "title": "[S2][M] Entregar item 14 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t14 -->\n\n## Objetivo\nPermitir operação 14 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 14\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 14\n\n## Dependências\n- https://github.com/octocat/agenda/issues/35",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 36,
+          "node_id": "I_36",
+          "number": 36,
+          "html_url": "https://github.com/octocat/agenda/issues/36"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/38/dependencies/blocked_by",
+      [
+        {
+          "title": "[S2][S] Entregar item 15 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t15 -->\n\n## Objetivo\nPermitir operação 15 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 15\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 15\n\n## Dependências\n- https://github.com/octocat/agenda/issues/36",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 37,
+          "node_id": "I_37",
+          "number": 37,
+          "html_url": "https://github.com/octocat/agenda/issues/37"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/39/dependencies/blocked_by",
+      [
+        {
+          "title": "[S2][M] Entregar item 16 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t16 -->\n\n## Objetivo\nPermitir operação 16 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 16\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 16\n\n## Dependências\n- https://github.com/octocat/agenda/issues/37",
+          "type": {
+            "name": "Task"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 38,
+          "node_id": "I_38",
+          "number": 38,
+          "html_url": "https://github.com/octocat/agenda/issues/38"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/40/dependencies/blocked_by",
+      [
+        {
+          "title": "[S2][S] Entregar item 17 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t17 -->\n\n## Objetivo\nPermitir operação 17 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 17\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 17\n\n## Dependências\n- https://github.com/octocat/agenda/issues/38",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 39,
+          "node_id": "I_39",
+          "number": 39,
+          "html_url": "https://github.com/octocat/agenda/issues/39"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/41/dependencies/blocked_by",
+      [
+        {
+          "title": "[S2][M] Entregar item 18 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t18 -->\n\n## Objetivo\nPermitir operação 18 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 18\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 18\n\n## Dependências\n- https://github.com/octocat/agenda/issues/39",
+          "type": {
+            "name": "Feature"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 40,
+          "node_id": "I_40",
+          "number": 40,
+          "html_url": "https://github.com/octocat/agenda/issues/40"
+        }
+      ]
+    ],
+    [
+      "/repos/octocat/agenda/issues/42/dependencies/blocked_by",
+      [
+        {
+          "title": "[S2][S] Entregar item 19 da agenda",
+          "body": "<!-- ghpo:comparison-sprints-20:t19 -->\n\n## Objetivo\nPermitir operação 19 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n- Sprint: S2 (2026-12-21 a 2027-01-03)\n\n## Tarefas\n- [ ] Implementar comportamento do item 19\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 19\n\n## Dependências\n- https://github.com/octocat/agenda/issues/40",
+          "type": {
+            "name": "Task"
+          },
+          "labels": [
+            {
+              "name": "exemplo"
+            }
+          ],
+          "id": 41,
+          "node_id": "I_41",
+          "number": 41,
+          "html_url": "https://github.com/octocat/agenda/issues/41"
+        }
+      ]
+    ]
+  ],
+  "writes": [
+    "project",
+    "field",
+    "field",
+    "field",
+    "field",
+    "field",
+    "POST /repos/octocat/agenda/labels",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "POST /repos/octocat/agenda/issues",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "PATCH /repos/octocat/agenda/issues/24",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/24/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/25",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/25/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/26",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/26/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/27",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/27/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/28",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/28/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/29",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/29/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/30",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/30/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/31",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/31/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/32",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/32/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/33",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/33/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/34",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/34/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/35",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/35/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/36",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/36/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/37",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/37/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/38",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/38/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/39",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/39/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/40",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/40/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/41",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/41/dependencies/blocked_by",
+    "PATCH /repos/octocat/agenda/issues/42",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues/42/dependencies/blocked_by",
+    "view",
+    "view",
+    "view",
+    "view"
+  ]
+}

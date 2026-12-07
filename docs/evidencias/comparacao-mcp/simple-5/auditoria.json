@@ -1,0 +1,200 @@
+{
+  "kind": "mcp-simulated-creation",
+  "count": 5,
+  "profile": "simple",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "codex-cli 0.174.0",
+  "completeQualityPassed": true,
+  "manualTokens": 560822,
+  "toolTokens": 366436,
+  "reductionPercent": 34.660908452236185,
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "manualTokens": 124761,
+      "toolTokens": 122454,
+      "reductionPercent": 1.8491355471661808
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "manualTokens": 179295,
+      "toolTokens": 122281,
+      "reductionPercent": 31.798990490532365
+    },
+    {
+      "pair": 2,
+      "valid": true,
+      "manualTokens": 256766,
+      "toolTokens": 121701,
+      "reductionPercent": 52.60236947259372
+    }
+  ],
+  "samples": [
+    {
+      "pair": 0,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 123587,
+        "cached_input_tokens": 104320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1174,
+        "reasoning_output_tokens": 63
+      },
+      "totalTokens": 124761,
+      "elapsedMs": 29862,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "98476729bf352620963effaa09ce81db9f5a05e0fc3436e0c6cc585b72b7369f"
+    },
+    {
+      "pair": 0,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 122167,
+        "cached_input_tokens": 96512,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 287,
+        "reasoning_output_tokens": 77
+      },
+      "totalTokens": 122454,
+      "elapsedMs": 13264,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "eda9d7dd8bd426f76a28e4fae0ab7309a2a0e25bf981d6ac05662106880189d6"
+    },
+    {
+      "pair": 1,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 122047,
+        "cached_input_tokens": 119808,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 234,
+        "reasoning_output_tokens": 30
+      },
+      "totalTokens": 122281,
+      "elapsedMs": 13941,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "57344f3e7cb9f8062b54fef7de1cef34bd7405e79a962faa49a8358cdaa4e3c9"
+    },
+    {
+      "pair": 1,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 177063,
+        "cached_input_tokens": 172544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2232,
+        "reasoning_output_tokens": 140
+      },
+      "totalTokens": 179295,
+      "elapsedMs": 49831,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [
+        {
+          "name": "result_check",
+          "error": "Título divergente: t1"
+        }
+      ],
+      "includedUsage": true,
+      "eventsSha256": "fe03c24355233a81010f573dd214c0e3e99c0423275cccdaf3e8bcde88ab0215"
+    },
+    {
+      "pair": 2,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 254560,
+        "cached_input_tokens": 225920,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2206,
+        "reasoning_output_tokens": 272
+      },
+      "totalTokens": 256766,
+      "elapsedMs": 55212,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "github_import_batch",
+        "github_import_batch",
+        "result_check",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [
+        {
+          "name": "result_check",
+          "error": "Título divergente: t1"
+        },
+        {
+          "name": "github_import_batch",
+          "error": "Conteúdo obrigatório."
+        },
+        {
+          "name": "result_check",
+          "error": "Tipo divergente: t1"
+        }
+      ],
+      "includedUsage": true,
+      "eventsSha256": "81f12d1f8fe1d015b046ae01bc5aadf9479cec2a14f4f6cd1b70ac22c269cff5"
+    },
+    {
+      "pair": 2,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 121475,
+        "cached_input_tokens": 72576,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 226,
+        "reasoning_output_tokens": 8
+      },
+      "totalTokens": 121701,
+      "elapsedMs": 13520,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "5502feac70106d326696106688633ab63252be99ac5524b71f3b39e85c44ad87"
+    }
+  ]
+}

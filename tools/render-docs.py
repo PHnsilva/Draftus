@@ -23,7 +23,7 @@ def paragraph(text):
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'\1 (\2)', text)
     return Paragraph(escape(text).replace('**', '').replace('`', ''), styles['BodyPT'])
 
-def build(sources, output):
+def build(sources, output, include_diagram=True, document_date='07/12/2026'):
     flow, buffer, code, table = [], [], None, []
     def flush_table():
         if not table:
@@ -77,15 +77,16 @@ def build(sources, output):
                 buffer.append(line)
         flush()
         flush_table()
-    flow.append(Paragraph('Arquitetura atual', styles['Heading2']))
-    diagram = root/'docs/diagramas/proposta.png'
-    width, height = ImageReader(str(diagram)).getSize()
-    flow.append(Image(str(diagram), width=510, height=510*height/width))
-    flow.append(paragraph('Abra o PNG original em docs/diagramas/proposta.png para ampliar os detalhes.'))
+    if include_diagram:
+        flow.append(Paragraph('Arquitetura atual', styles['Heading2']))
+        diagram = root/'docs/diagramas/proposta.png'
+        width, height = ImageReader(str(diagram)).getSize()
+        flow.append(Image(str(diagram), width=510, height=510*height/width))
+        flow.append(paragraph('Abra o PNG original em docs/diagramas/proposta.png para ampliar os detalhes.'))
     def footer(canvas, doc):
         canvas.saveState()
         canvas.setFont('Helvetica', 8)
-        canvas.drawString(42, 24, 'gh-project-organizer | 06/12/2026 | MVP em validação')
+        canvas.drawString(42, 24, f'gh-project-organizer | {document_date} | MVP em validação')
         canvas.drawRightString(A4[0]-42, 24, str(doc.page))
         canvas.restoreState()
     SimpleDocTemplate(str(root/output), pagesize=A4, rightMargin=42, leftMargin=42,
@@ -93,3 +94,6 @@ def build(sources, output):
 
 build(['docs/escopo-mvp.md'], 'docs/escopo-mvp.pdf')
 build(['docs/uso.md', 'docs/capacidades.md', 'docs/validacao.md'], 'docs/manual.pdf')
+comparison = root/'docs/comparacao-tokens.md'
+if comparison.exists():
+    build(['docs/comparacao-tokens.md'], 'docs/comparacao-tokens.pdf', include_diagram=False)

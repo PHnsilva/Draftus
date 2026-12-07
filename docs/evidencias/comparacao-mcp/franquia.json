@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-06",
+  "ordinaryUsageAllowed": true,
+  "primaryUsedPercent": 87,
+  "secondaryUsedPercent": 29,
+  "hasAdditionalCredits": false,
+  "unlimitedCredits": false,
+  "balance": "0",
+  "automaticStopThreshold": 85,
+  "accountIdentifiersOmitted": true
+}
