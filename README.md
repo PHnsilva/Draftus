@@ -1,4 +1,7 @@
 # Draftus
+
+> **Licença:** [Licença Proprietária de Consulta (LPC) 1.0](LICENSE). A licença permite somente a consulta visual; qualquer outro uso requer autorização prévia por escrito, sujeito aos termos da plataforma e a permissões anteriores.
+
 Ferramenta para organizar GitHub Projects entre repositórios e organizações.
 
 Repositório: [PHnsilva/Draftus](https://github.com/PHnsilva/Draftus), privado.
