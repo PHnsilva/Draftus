@@ -86,6 +86,14 @@ export async function sync(
   const state = await api.snapshot(plan, account),
     t = api.transport;
   const fm = plan.fieldNames;
+  const plannedFieldNames = new Set(plan.fields.map((field) => field.name));
+  const projectChanged =
+    Boolean(journal.projectResetRequired) ||
+    (state.project
+      ? Boolean(journal.projectId && journal.projectId !== state.project.id)
+      : Object.keys(journal.values).some((key) =>
+          plannedFieldNames.has(key.slice(key.lastIndexOf(":") + 1)),
+        ));
   if (plan.target.ownerType === "user")
     assert(
       plan.target.owner.toLowerCase() === account.toLowerCase(),
@@ -259,7 +267,9 @@ export async function sync(
         journal.values[key] === undefined
       )
         journal.values[key] = current;
-      const baseline = journal.values[key];
+      const baseline = projectChanged && !f?.isIssueField
+        ? undefined
+        : journal.values[key];
       if (baseline)
         assert(
           same(current, baseline) || same(current, desired),
@@ -271,13 +281,26 @@ export async function sync(
   }
   let project = state.project;
   if (!project) {
-    project = (await write("project:create", () =>
-      api.createProject(plan, state.owner.node_id),
-    )) ?? { id: "pending:project", number: 0 };
+    project =
+      (await write("project:create", async () => {
+        const created = await api.createProject(plan, state.owner.node_id);
+        if (apply && projectChanged) {
+          journal.projectResetRequired = true;
+          await save(journal);
+        }
+        return created;
+      })) ?? { id: "pending:project", number: 0 };
     if (apply) {
       const refreshed = await api.snapshot(plan, account);
       state.fields = refreshed.fields;
       state.views = refreshed.views;
+    }
+  }
+  if (apply && project.id) {
+    if (projectChanged) journal.projectResetRequired = true;
+    if (journal.projectId !== project.id || projectChanged) {
+      journal.projectId = project.id;
+      await save(journal);
     }
   }
   const fields = [...state.fields];
@@ -334,6 +357,19 @@ export async function sync(
         if (updated) Object.assign(f, updated);
       }
     }
+  }
+  if (apply && project.id) {
+    if (projectChanged) {
+      const projectFieldNames = new Set(
+        fields.filter((field) => !field.isIssueField).map((field) => field.name),
+      );
+      for (const key of Object.keys(journal.values))
+        if (projectFieldNames.has(key.slice(key.lastIndexOf(":") + 1)))
+          delete journal.values[key];
+    }
+    journal.projectId = project.id;
+    delete journal.projectResetRequired;
+    await save(journal);
   }
   // Rótulos existentes são preservados; somente os que faltam são criados.
   for (const repo of plan.target.repositories) {
@@ -486,7 +522,10 @@ export async function sync(
       const raw = item.fieldValues?.nodes?.find((v) => v.field?.name === name);
       const current = currentValue(raw, f);
       const valueKey = `${i.key}:${name}`,
-        baseline = journal.values[valueKey];
+        baseline =
+          projectChanged && !f.isIssueField
+            ? undefined
+            : journal.values[valueKey];
       if (baseline)
         assert(
           same(current, baseline) || same(current, desired),

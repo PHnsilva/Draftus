@@ -32,6 +32,33 @@ test("preview não grava; aplicação e segunda aplicação são idempotentes", 
   assert.equal(api.writes.length, before);
   assert.ok(second.pending.some((p) => p.resource === "Roadmap"));
 });
+test("recria o Project sem comparar campos vazios com baselines do Project removido", async () => {
+  const { plan, api, options } = setup();
+  await sync(plan, api, options);
+  const originalProject = options.journal.projectId;
+  assert.ok(originalProject);
+
+  // Simula remoção do Project mantendo as issues e um journal da versão anterior.
+  delete options.journal.projectId;
+  api.state.project = null;
+  api.state.fields = [];
+  api.state.views = [];
+  api.itemList = [];
+
+  const createField = api.createField.bind(api);
+  api.createField = async () => {
+    throw Object.assign(new Error("validação de campo"), { status: 422 });
+  };
+  await assert.rejects(sync(plan, api, options), /validação de campo/);
+  assert.equal(options.journal.projectResetRequired, true);
+  api.createField = createField;
+
+  await assert.doesNotReject(sync(plan, api, options));
+  assert.notEqual(options.journal.projectId, originalProject);
+  assert.equal(options.journal.projectResetRequired, undefined);
+  assert.equal(api.state.repos["octocat/agenda"].issues.length, plan.issues.length);
+  assert.equal((await sync(plan, api, options)).actions, 0);
+});
 test("mantém conteúdo humano e rejeita conflito antes de escrever", async () => {
   const { plan, api, options } = setup();
   await sync(plan, api, options);
