@@ -2,6 +2,7 @@ import { FIELD_FRAGMENT } from "../src/github.js";
 export class FakeGitHub {
   constructor(plan) {
     this.n = 0;
+    this.projectNumber = 0;
     this.writes = [];
     this.fieldFragment = FIELD_FRAGMENT;
     this.state = {
@@ -40,10 +41,11 @@ export class FakeGitHub {
   }
   async createProject() {
     this.writes.push("project");
+    this.projectNumber++;
     this.state.project = {
-      id: "PVT_1",
-      number: 1,
-      url: "https://github.com/users/octocat/projects/1",
+      id: `PVT_${this.projectNumber}`,
+      number: this.projectNumber,
+      url: `https://github.com/users/octocat/projects/${this.projectNumber}`,
     };
     this.state.fields.push(
       { id: this.id(), databaseId: this.n, name: "Title", dataType: "TITLE" },

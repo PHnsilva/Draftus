@@ -23,7 +23,7 @@ escrita em organização ainda não foi executada.
 | Quatro views do exemplo | Perfil por sprints oferece Kanban, Sprints, Roadmap e Por funcionalidade quando aplicável. |
 | Views preexistentes | Reutiliza por nome e relata diferenças; não sobrescreve configurações humanas. |
 | Workflows internos | Não edita nem cria workflows; template é caminho candidato, ainda sem prova remota. |
-| Reexecução | Reusa marcadores e campos, preserva status humano; zero mutações confirmado em simulação e no GitHub real. |
+| Reexecução | Reusa marcadores e campos, preserva status humano; ao recriar um Project, invalida as baselines dos seus campos sem duplicar issues; zero mutações confirmado em simulação e no GitHub real. |
 | Adoção de issues | Número explícito, preserveContent e --adopt-existing; acrescenta marcador e preserva título/texto original. |
 | Falha e conflitos | Journal local, lock, conferência de baseline e parada quando o resultado de uma mutação é incerto. |
 
