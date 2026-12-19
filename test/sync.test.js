@@ -255,6 +255,20 @@ test("informa conflitos de identidade em lote antes de qualquer escrita", async 
   assert.deepEqual(api.writes, []);
 });
 
+test("preserva escopo no prefixo e normaliza somente marcadores de planejamento", async () => {
+  const input = structuredClone(source);
+  input.issues = [{ key: "mata", title: "[Mata] Validar navegação" }];
+  input.profile = "simple"; input.views = ["Backlog"];
+  const plan = compile(input), api = new FakeGitHub(plan);
+  api.state.repos["octocat/agenda"].issues.push({ id: 900, node_id: "I_existing", number: 900,
+    title: "[M][Casa] Validar navegação", body: "Critérios da Casa", state: "open", labels: [] });
+  const options = { account: "octocat", apply: true };
+  await sync(plan, api, options);
+  assert.equal(api.state.repos["octocat/agenda"].issues.length, 2);
+  const other = compile({ ...input, namespace: "novo", issues: [{ key: "mata", title: "[S1][P1][M][Mata] Validar navegação" }] });
+  await assert.rejects(sync(other, api, options), /Possível duplicação/);
+});
+
 test("adoção explícita vincula a issue fechada original uma vez e preserva conteúdo e estado", async () => {
   const input = structuredClone(source);
   input.issues = [{ key: "original", title: "Título humano", number: 900, preserveContent: true }];

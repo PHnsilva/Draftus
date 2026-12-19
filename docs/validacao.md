@@ -2,7 +2,7 @@
 
 ## Verificação funcional
 
-Em 19/12/2026, `node --test test/*.test.js` aprovou 71 testes. A cobertura inclui
+Em 19/12/2026, `node --test test/*.test.js` aprovou 72 testes. A cobertura inclui
 perfis, calendário, conteúdo, dependências, paginação, autenticação/transporte,
 preservação de IDs, views, CLI, MCP, modo de tipos por rótulo, milestones, datas
 de Roadmap, métricas de fluxo e reexecução idempotente. O teste unitário usa GitHub
