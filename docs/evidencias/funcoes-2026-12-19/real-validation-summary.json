@@ -1,0 +1,8 @@
+{
+  "tool": "project_reconcile",
+  "transport": "MCP stdio",
+  "issues": 125,
+  "projects": 22,
+  "actions": 0,
+  "limitations": "Reexecução de vínculos existentes. A correção inicial foi feita pelo script de manutenção. Dados corporativos e pessoais permanecem em work/."
+}

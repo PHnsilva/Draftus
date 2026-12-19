@@ -11,8 +11,8 @@ test("MCP mantém schema curto e passa arquivo ao núcleo sem regenerar conteúd
   };
   const context = { root, run, initialized: true };
   const list = await dispatch({ method: "tools/list" }, context);
-  assert.equal(list.tools.length, 3);
-  assert.ok(JSON.stringify(list).length < 7500);
+  assert.equal(list.tools.length, 4);
+  assert.ok(JSON.stringify(list).length < 9500);
   const result = await dispatch(
     {
       method: "tools/call",

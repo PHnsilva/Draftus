@@ -1,0 +1,358 @@
+[
+  {
+    "tool": "github_batch",
+    "status": "failed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "26",
+            "10",
+            "{\"singleSelectOptionId\":\"12\"}"
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "26",
+            "15",
+            "{\"singleSelectOptionId\":\"16\"}"
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "27",
+            "10",
+            "{\"singleSelectOptionId\":\"12\"}"
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "27",
+            "15",
+            "{\"singleSelectOptionId\":\"16\"}"
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "28",
+            "10",
+            "{\"singleSelectOptionId\":\"12\"}"
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "28",
+            "15",
+            "{\"singleSelectOptionId\":\"16\"}"
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "29",
+            "10",
+            "{\"singleSelectOptionId\":\"12\"}"
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "29",
+            "15",
+            "{\"singleSelectOptionId\":\"16\"}"
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "30",
+            "10",
+            "{\"singleSelectOptionId\":\"12\"}"
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "30",
+            "15",
+            "{\"singleSelectOptionId\":\"16\"}"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "setValue exige um objeto value com singleSelectOptionId, iterationId, date ou number."
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  },
+  {
+    "tool": "github_batch",
+    "status": "failed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"26\",\"f\":\"10\",\"v\":\"12\"}}"
+          ]
+        },
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"26\",\"f\":\"15\",\"v\":\"16\"}}"
+          ]
+        },
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"27\",\"f\":\"10\",\"v\":\"12\"}}"
+          ]
+        },
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"27\",\"f\":\"15\",\"v\":\"16\"}}"
+          ]
+        },
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"28\",\"f\":\"10\",\"v\":\"12\"}}"
+          ]
+        },
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"28\",\"f\":\"15\",\"v\":\"16\"}}"
+          ]
+        },
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"29\",\"f\":\"10\",\"v\":\"12\"}}"
+          ]
+        },
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"29\",\"f\":\"15\",\"v\":\"16\"}}"
+          ]
+        },
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"30\",\"f\":\"10\",\"v\":\"12\"}}"
+          ]
+        },
+        {
+          "method": "request",
+          "args": [
+            "POST",
+            "/graphql",
+            "{\"query\":\"mutation($p:ID!,$i:ID!,$f:ID!,$v:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$v}}){projectV2Item{id}}}\",\"variables\":{\"p\":\"PVT_1\",\"i\":\"30\",\"f\":\"15\",\"v\":\"16\"}}"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Somente dependências nativas são autorizadas."
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  },
+  {
+    "tool": "github_batch",
+    "status": "completed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "26",
+            "10",
+            {
+              "singleSelectOptionId": "12"
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"actions\":1}"
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  },
+  {
+    "tool": "github_batch",
+    "status": "completed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "26",
+            "15",
+            {
+              "singleSelectOptionId": "16"
+            }
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "27",
+            "10",
+            {
+              "singleSelectOptionId": "12"
+            }
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "27",
+            "15",
+            {
+              "singleSelectOptionId": "16"
+            }
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "28",
+            "10",
+            {
+              "singleSelectOptionId": "12"
+            }
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "28",
+            "15",
+            {
+              "singleSelectOptionId": "16"
+            }
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "29",
+            "10",
+            {
+              "singleSelectOptionId": "12"
+            }
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "29",
+            "15",
+            {
+              "singleSelectOptionId": "16"
+            }
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "30",
+            "10",
+            {
+              "singleSelectOptionId": "12"
+            }
+          ]
+        },
+        {
+          "method": "setValue",
+          "args": [
+            "PVT_1",
+            "30",
+            "15",
+            {
+              "singleSelectOptionId": "16"
+            }
+          ]
+        }
+      ]
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"actions\":9}"
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  }
+]

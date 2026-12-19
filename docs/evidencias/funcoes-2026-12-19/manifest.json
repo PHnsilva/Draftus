@@ -1,0 +1,143 @@
+{
+  "series": [
+    {
+      "name": "serie-1",
+      "complete": false,
+      "samples": [
+        {
+          "feature": "link",
+          "route": "manual",
+          "valid": true,
+          "tokens": 52894
+        },
+        {
+          "feature": "link",
+          "route": "tool",
+          "valid": true,
+          "tokens": 52980
+        },
+        {
+          "feature": "field",
+          "route": "tool",
+          "valid": true,
+          "tokens": 53325
+        },
+        {
+          "feature": "field",
+          "route": "manual",
+          "valid": false,
+          "tokens": 53274
+        }
+      ]
+    },
+    {
+      "name": "serie-2",
+      "complete": false,
+      "samples": [
+        {
+          "feature": "link",
+          "route": "manual",
+          "valid": true,
+          "tokens": 52882
+        },
+        {
+          "feature": "link",
+          "route": "tool",
+          "valid": true,
+          "tokens": 89907
+        },
+        {
+          "feature": "field",
+          "route": "tool",
+          "valid": true,
+          "tokens": 108916
+        },
+        {
+          "feature": "field",
+          "route": "manual",
+          "valid": true,
+          "tokens": 109259
+        },
+        {
+          "feature": "dependency",
+          "route": "manual",
+          "valid": false,
+          "tokens": 58784
+        }
+      ]
+    },
+    {
+      "name": "serie-3",
+      "complete": true,
+      "samples": [
+        {
+          "feature": "link",
+          "route": "manual",
+          "valid": true,
+          "tokens": 52901
+        },
+        {
+          "feature": "link",
+          "route": "tool",
+          "valid": true,
+          "tokens": 53039
+        },
+        {
+          "feature": "field",
+          "route": "tool",
+          "valid": true,
+          "tokens": 58872
+        },
+        {
+          "feature": "field",
+          "route": "manual",
+          "valid": true,
+          "tokens": 53279
+        },
+        {
+          "feature": "dependency",
+          "route": "manual",
+          "valid": true,
+          "tokens": 53296
+        },
+        {
+          "feature": "dependency",
+          "route": "tool",
+          "valid": true,
+          "tokens": 53500
+        },
+        {
+          "feature": "view",
+          "route": "tool",
+          "valid": true,
+          "tokens": 53341
+        },
+        {
+          "feature": "view",
+          "route": "manual",
+          "valid": true,
+          "tokens": 53304
+        }
+      ]
+    },
+    {
+      "name": "serie-4",
+      "complete": true,
+      "samples": [
+        {
+          "feature": "field",
+          "route": "manual",
+          "valid": true,
+          "tokens": 53291
+        },
+        {
+          "feature": "field",
+          "route": "tool",
+          "valid": true,
+          "tokens": 53438
+        }
+      ]
+    }
+  ],
+  "scope": "Tokens nativos por funcionalidade; transporte GitHub simulado. Séries anteriores e falhas preservadas."
+}

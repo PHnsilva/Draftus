@@ -1,0 +1,76 @@
+[
+  {
+    "tool": "project_reconcile",
+    "status": "completed",
+    "arguments": {
+      "account": "octocat",
+      "apply": true,
+      "plan": {
+        "version": 1,
+        "namespace": "feature",
+        "target": {
+          "owner": "octocat",
+          "ownerType": "user",
+          "repositories": [
+            "octocat/agenda"
+          ],
+          "projectNumber": 1
+        },
+        "issues": [
+          {
+            "key": "t1",
+            "number": 21,
+            "values": {
+              "Priority": "High",
+              "Tamanho": "S"
+            }
+          },
+          {
+            "key": "t2",
+            "number": 22,
+            "values": {
+              "Priority": "High",
+              "Tamanho": "S"
+            }
+          },
+          {
+            "key": "t3",
+            "number": 23,
+            "values": {
+              "Priority": "High",
+              "Tamanho": "S"
+            }
+          },
+          {
+            "key": "t4",
+            "number": 24,
+            "values": {
+              "Priority": "High",
+              "Tamanho": "S"
+            }
+          },
+          {
+            "key": "t5",
+            "number": 25,
+            "values": {
+              "Priority": "High",
+              "Tamanho": "S"
+            }
+          }
+        ],
+        "views": []
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"issues\":5,\"actions\":10,\"byFeature\":{\"link\":0,\"field\":10,\"dependency\":0,\"view\":0}}"
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "tool": "github_batch",
+    "status": "completed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "setValue",
+          "itemId": "26",
+          "fieldId": "10",
+          "value": {
+            "singleSelectOptionId": "12"
+          }
+        },
+        {
+          "method": "setValue",
+          "itemId": "26",
+          "fieldId": "15",
+          "value": {
+            "singleSelectOptionId": "16"
+          }
+        },
+        {
+          "method": "setValue",
+          "itemId": "27",
+          "fieldId": "10",
+          "value": {
+            "singleSelectOptionId": "12"
+          }
+        },
+        {
+          "method": "setValue",
+          "itemId": "27",
+          "fieldId": "15",
+          "value": {
+            "singleSelectOptionId": "16"
+          }
+        },
+        {
+          "method": "setValue",
+          "itemId": "28",
+          "fieldId": "10",
+          "value": {
+            "singleSelectOptionId": "12"
+          }
+        },
+        {
+          "method": "setValue",
+          "itemId": "28",
+          "fieldId": "15",
+          "value": {
+            "singleSelectOptionId": "16"
+          }
+        },
+        {
+          "method": "setValue",
+          "itemId": "29",
+          "fieldId": "10",
+          "value": {
+            "singleSelectOptionId": "12"
+          }
+        },
+        {
+          "method": "setValue",
+          "itemId": "29",
+          "fieldId": "15",
+          "value": {
+            "singleSelectOptionId": "16"
+          }
+        },
+        {
+          "method": "setValue",
+          "itemId": "30",
+          "fieldId": "10",
+          "value": {
+            "singleSelectOptionId": "12"
+          }
+        },
+        {
+          "method": "setValue",
+          "itemId": "30",
+          "fieldId": "15",
+          "value": {
+            "singleSelectOptionId": "16"
+          }
+        }
+      ]
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"actions\":10}"
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  }
+]

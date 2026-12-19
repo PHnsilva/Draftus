@@ -2,7 +2,7 @@
 
 ## Verificação funcional
 
-Em 19/12/2026, `node --test test/*.test.js` aprovou 72 testes. A cobertura inclui
+Em 19/12/2026, `node --test test/*.test.js` aprovou 83 testes. A cobertura inclui
 perfis, calendário, conteúdo, dependências, paginação, autenticação/transporte,
 preservação de IDs, views, CLI, MCP, modo de tipos por rótulo, milestones, datas
 de Roadmap, métricas de fluxo e reexecução idempotente. O teste unitário usa GitHub
@@ -301,6 +301,11 @@ estão em [Investigação de tokens](investigacao-tokens.md). A meta total de 50
 continua sem comprovação em sessões reais do Codex.
 
 ## Pendências para o aceite
+
+Os pares isolados de vínculos, campos, dependências e views estão em
+[Medição por função](medicao-por-funcao.md). Todos os pares finais passaram na
+verificação funcional e consumiram mais tokens totais com Draftus nessa amostra.
+Esse resultado negativo permanece registrado. A meta de 50% não foi aceita.
 
 A entrega de vínculos e os dois novos pares completos estão em
 [Organização e tokens por etapa](fluxo-completo.md). O agregado dessa rodada

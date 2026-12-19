@@ -103,6 +103,6 @@ if __name__ == '__main__':
     if 'escopo' in selected:
         build(['docs/escopo-mvp.md'], 'docs/escopo-mvp.pdf')
     if 'manual' in selected:
-        build(['docs/uso.md', 'docs/capacidades.md', 'docs/validacao.md', 'docs/investigacao-tokens.md', 'docs/fluxo-completo.md'], 'docs/manual.pdf')
+        build(['docs/uso.md', 'docs/capacidades.md', 'docs/validacao.md', 'docs/investigacao-tokens.md', 'docs/fluxo-completo.md', 'docs/medicao-por-funcao.md'], 'docs/manual.pdf')
     if 'comparacao' in selected and (root/'docs/comparacao-tokens.md').exists():
         build(['docs/comparacao-tokens.md'], 'docs/comparacao-tokens.pdf', include_diagram=False)

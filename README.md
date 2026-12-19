@@ -20,6 +20,7 @@ produção e sem chamadas a modelos dentro da ferramenta.
 - [Testes e medição real do piloto](docs/validacao.md)
 - [Investigação de redução de tokens](docs/investigacao-tokens.md)
 - [Organização, vínculos e tokens por etapa](docs/fluxo-completo.md)
+- [Medição isolada por funcionalidade](docs/medicao-por-funcao.md)
 - [Comparação de tokens com evidências auditáveis](docs/comparacao-tokens.md)
 - [Relatório da comparação em PDF](docs/comparacao-tokens.pdf)
 - [Manual em PDF](docs/manual.pdf)

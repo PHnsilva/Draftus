@@ -1,0 +1,26 @@
+[
+  {
+    "feature": "link",
+    "manual": 52901,
+    "tool": 53039,
+    "reductionPercent": -0.26086463393886206
+  },
+  {
+    "feature": "field",
+    "manual": 53279,
+    "tool": 58872,
+    "reductionPercent": -10.497569398825046
+  },
+  {
+    "feature": "dependency",
+    "manual": 53296,
+    "tool": 53500,
+    "reductionPercent": -0.38276793755629424
+  },
+  {
+    "feature": "view",
+    "manual": 53304,
+    "tool": 53341,
+    "reductionPercent": -0.06941317724749041
+  }
+]
