@@ -154,3 +154,9 @@ As evidências genéricas ficam em [funções](evidencias/funcoes-2026-12-19/).
 `node scripts/audit-features.js` confere estados, classificações e tokens sem modelo
 ou rede. `node scripts/benchmark-features.js --run` inicia uma nova medição somente
 depois de confirmar a franquia. `--feature=field` limita a uma função.
+
+A ampliação para o catálogo inteiro e a explicação reconferida dos 65,18% estão na
+[Matriz de funcionalidades](matriz-funcionalidades.md). Há 25 cenários adicionais
+verificados localmente; suas medições novas de tokens permanecem bloqueadas pela
+reserva de franquia. Não houve otimização de módulos nem mudança nos percentuais
+desta página por causa desses testes funcionais.

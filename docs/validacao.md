@@ -2,13 +2,22 @@
 
 ## Verificação funcional
 
-Em 19/12/2026, `node --test test/*.test.js` aprovou 87 testes. A cobertura inclui
+Em 19/12/2026, `node --test test/*.test.js` aprovou 160 testes. A cobertura inclui
 perfis, calendário, conteúdo, dependências, paginação, autenticação/transporte,
 preservação de IDs, views, CLI, MCP, modo de tipos por rótulo, milestones, datas
 de Roadmap, métricas de fluxo e reexecução idempotente. O teste unitário usa GitHub
 em memória; as provas reais estão descritas abaixo.
 O verificador do benchmark também foi testado com perda de tipo, checklist,
 agrupamento e status: os quatro defeitos foram rejeitados.
+
+A ampliação do catálogo acrescentou 25 cenários de CLI/MCP e verificações dos
+adaptadores, template, retomada após mutação incerta confirmada e lock. O menu
+configure também foi exercitado em terminal interativo. O inventário e os limites
+estão na [Matriz de funcionalidades](matriz-funcionalidades.md). Nesta ampliação,
+nenhuma sessão de modelo foi iniciada: a janela consultada estava em 89%, acima
+da reserva preventiva de 85%. O runner novo confirmou a parada antes do modelo.
+Isso deixa as novas comparações de tokens pendentes, sem alterar os resultados
+históricos nem transformar bytes/tempo/operações locais em tokens do Codex.
 
 Instalação offline por npm em `work/local-install` e execução do comando instalado
 foram verificadas. A descoberta do executável foi ajustada para funcionar com o

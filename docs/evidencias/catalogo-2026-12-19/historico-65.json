@@ -1,0 +1,93 @@
+{
+  "protocol": {
+    "kind": "mcp-simulated-creation",
+    "date": "2026-12-13",
+    "timeZone": "America/Sao_Paulo",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "cliVersion": "codex-cli 0.177.4",
+    "count": 20,
+    "pairs": 1,
+    "profile": "sprints",
+    "inputHash": "a67c88897348cfd4265459fcc2ef0d48342121a5c6f9db951f5352b1aeab840c",
+    "sourceHashes": {
+      "scripts/benchmark-mcp.js": "5a497040f6f821073830f81a49f2cee71d0297ff0d421e9b8b606f1830f92c9f",
+      "scripts/comparison-fixture.js": "01b0009de8637a191b6483b6647e75c716b306d992a0461b955769fdc82557f3",
+      "scripts/comparison-mcp.js": "0eeae9fab67e6b57ed69947ee548e003163a162bdcfad4ac187c8e6ba93f2124",
+      "scripts/benchmark-workflow.js": "f438916bd5e65f34106da677a18fa671905d4b2c3fe27e5a4c3be0fdd98e16ce",
+      "scripts/usage-check.js": "15a419bb73c5cb5e0328915782f7bdcbc69d368d7a5ccacd8c7a85dc13248bc1",
+      "src/core.js": "15d0b7816a261984b9be071a76421ff728c1172f13b3f384cb877f6e0a14f3d2",
+      "src/sync.js": "5f323ea7852b0b8b33bb16ee28cacb17be30f029ca9678d0839ddd425208382f",
+      "test/fake-github.js": "763e9b2ebea02ac234fb37a15c9ad6171691a985233ac7f7961eeb6e52281a3e"
+    },
+    "environmentIsolation": "Codex CLI --ignore-user-config; credentials remain available; only the synthetic benchmark MCP is configured.",
+    "quality": "Títulos, objetivos, checklists, tipos, rótulos, prioridade, tamanho, Status, áreas, sprints/períodos, dependências/URLs, campos, views e agrupamentos; verificador externo ao modelo.",
+    "routes": {
+      "manual": "scenario_read, github_import_batch e result_check; o modelo recebe fatos e padrão e gera payload expandido",
+      "tool": "Apenas project_organize; resultado final validado pelo verificador independente após a sessão"
+    },
+    "limits": [
+      "GitHub em memória; sem latência, autorização ou erros reais da API.",
+      "Criação inicial apenas, com configuração factual já preparada igualmente para as duas rotas.",
+      "O modelo não prepara a configuração do projeto; essa etapa fica fora desta amostra.",
+      "A rota Draftus não recebe feedback do verificador independente durante a sessão; uma saída inválida reprova o par.",
+      "Rota manual usa importador genérico em lote; não mede scripts arbitrários via shell, indisponível neste ambiente.",
+      "Não comprova a meta original nem generaliza para todo modelo, método ou tipo de projeto."
+    ],
+    "order": [
+      [
+        "tool",
+        "manual"
+      ]
+    ]
+  },
+  "reverifiedNativeUsage": true,
+  "originalQualityNotRerun": true,
+  "results": [
+    {
+      "route": "tool",
+      "validRecordedOriginally": true,
+      "totalTokens": 48801,
+      "usage": {
+        "input_tokens": 48615,
+        "cached_input_tokens": 47616,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 186,
+        "reasoning_output_tokens": 0
+      },
+      "nativeEventType": "turn.completed",
+      "calls": [
+        "project_organize"
+      ],
+      "errors": []
+    },
+    {
+      "route": "manual",
+      "validRecordedOriginally": true,
+      "totalTokens": 140148,
+      "usage": {
+        "input_tokens": 137825,
+        "cached_input_tokens": 115072,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2323,
+        "reasoning_output_tokens": 193
+      },
+      "nativeEventType": "turn.completed",
+      "calls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "benchmark_reset",
+        "github_import_batch",
+        "result_check"
+      ],
+      "errors": [
+        {
+          "name": "result_check",
+          "error": "Fato ausente: t13; {\"missing\":[],\"extraViews\":[]}"
+        }
+      ]
+    }
+  ],
+  "reductionPercent": 65.17895367754089
+}

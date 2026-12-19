@@ -1,0 +1,290 @@
+{
+  "scope": "CLI local e dispatch MCP de produção; núcleo e journal reais, transporte GitHub em memória. Não mede chamadas remotas reais nem consumo do Codex.",
+  "results": [
+    {
+      "feature": "init",
+      "description": "Criar configuração local por finalidade, sem publicar ou criar recursos remotos",
+      "functionalValid": true,
+      "elapsedMs": 7.87,
+      "simulatedWrites": 0,
+      "outputBytes": 109,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "add",
+      "description": "Adicionar fatos de uma issue à configuração local",
+      "functionalValid": true,
+      "elapsedMs": 7.29,
+      "simulatedWrites": 0,
+      "outputBytes": 27,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "plan",
+      "description": "Compilar configuração em plano local revisável",
+      "functionalValid": true,
+      "elapsedMs": 10.27,
+      "simulatedWrites": 0,
+      "outputBytes": 1167,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "show",
+      "description": "Consultar resumo de um plano existente",
+      "functionalValid": true,
+      "elapsedMs": 2.35,
+      "simulatedWrites": 0,
+      "outputBytes": 1076,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "options",
+      "description": "Consultar perfis, padrões e convenções disponíveis",
+      "functionalValid": true,
+      "elapsedMs": 1.98,
+      "simulatedWrites": 0,
+      "outputBytes": 676,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "help",
+      "description": "Consultar os comandos e opções da CLI",
+      "functionalValid": true,
+      "elapsedMs": 191.84,
+      "simulatedWrites": 0,
+      "outputBytes": 1938,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "kanban",
+      "description": "Organizar um Project novo com perfil Kanban e cinco issues",
+      "functionalValid": true,
+      "elapsedMs": 14.63,
+      "simulatedWrites": 38,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "sprintProfile",
+      "description": "Organizar um Project novo com calendário e quatro views de sprints",
+      "functionalValid": true,
+      "elapsedMs": 9.46,
+      "simulatedWrites": 48,
+      "outputBytes": 226,
+      "pending": [
+        {
+          "resource": "Roadmap",
+          "reason": "Conferir datas e marcadores do Roadmap na interface ou usar template configurado."
+        }
+      ],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "typeLabels",
+      "description": "Organizar cinco issues usando tipos por rótulos",
+      "functionalValid": true,
+      "elapsedMs": 5.08,
+      "simulatedWrites": 39,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "datesWeight",
+      "description": "Aplicar peso, incluindo zero, e datas explícitas de início/entrega",
+      "functionalValid": true,
+      "elapsedMs": 3.78,
+      "simulatedWrites": 18,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "calendarCreate",
+      "description": "Criar calendário de iteração sem alterar conteúdo de issues existentes",
+      "functionalValid": true,
+      "elapsedMs": 3.73,
+      "simulatedWrites": 1,
+      "outputBytes": 110,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "calendarExtend",
+      "description": "Ampliar calendário existente preservando IDs e períodos",
+      "functionalValid": true,
+      "elapsedMs": 4.75,
+      "simulatedWrites": 1,
+      "outputBytes": 110,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "customRules",
+      "description": "Aplicar mapeamentos de impacto/esforço e overrides de uma issue",
+      "functionalValid": true,
+      "elapsedMs": 5.48,
+      "simulatedWrites": 12,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "customFields",
+      "description": "Organizar com nomes locais de campos e status ativos/concluídos próprios",
+      "functionalValid": true,
+      "elapsedMs": 3.07,
+      "simulatedWrites": 37,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "multipleRepos",
+      "description": "Organizar issues de dois repositórios do mesmo owner em um Project",
+      "functionalValid": true,
+      "elapsedMs": 3.42,
+      "simulatedWrites": 38,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "adoption",
+      "description": "Adotar issues existentes por número preservando conteúdo e estado",
+      "functionalValid": true,
+      "elapsedMs": 5.82,
+      "simulatedWrites": 30,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "update",
+      "description": "Alterar título e aceite de uma issue já gerenciada",
+      "functionalValid": true,
+      "elapsedMs": 3.3,
+      "simulatedWrites": 1,
+      "outputBytes": 110,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "repeat",
+      "description": "Reexecutar configuração existente sem alterações nem duplicação",
+      "functionalValid": true,
+      "elapsedMs": 3.88,
+      "simulatedWrites": 0,
+      "outputBytes": 110,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "preview",
+      "description": "Consultar operações pendentes sem escrever no estado remoto",
+      "functionalValid": true,
+      "elapsedMs": 4.62,
+      "simulatedWrites": 0,
+      "outputBytes": 110,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "recreate",
+      "description": "Recriar Project removido reaproveitando as issues existentes",
+      "functionalValid": true,
+      "elapsedMs": 4.13,
+      "simulatedWrites": 31,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "markdown",
+      "description": "Importar backlog Markdown já existente e organizar os recursos nativos",
+      "functionalValid": true,
+      "elapsedMs": 15.77,
+      "simulatedWrites": 37,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "templates",
+      "description": "Expandir common/templates/chains e aplicar conteúdo e dependências nativas",
+      "functionalValid": true,
+      "elapsedMs": 15.13,
+      "simulatedWrites": 41,
+      "outputBytes": 111,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "nativePriority",
+      "description": "Preencher Priority nativo da issue preservando outros campos globais",
+      "functionalValid": true,
+      "elapsedMs": 5.24,
+      "simulatedWrites": 5,
+      "outputBytes": 110,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "roadmap",
+      "description": "Criar layout Roadmap, campos de datas e valores explícitos",
+      "functionalValid": true,
+      "elapsedMs": 8.09,
+      "simulatedWrites": 56,
+      "outputBytes": 226,
+      "pending": [
+        {
+          "resource": "Roadmap",
+          "reason": "Conferir datas e marcadores do Roadmap na interface ou usar template configurado."
+        }
+      ],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    },
+    {
+      "feature": "metrics",
+      "description": "Consultar throughput, ciclo, lead, envelhecimento e cobertura sob demanda",
+      "functionalValid": true,
+      "elapsedMs": 17.79,
+      "simulatedWrites": 0,
+      "outputBytes": 780,
+      "pending": [],
+      "codexTokens": null,
+      "tokenStatus": "Não medido: nenhuma chamada a modelo"
+    }
+  ]
+}

@@ -1,8 +1,12 @@
 # Cobertura do MVP e limites
 
-Estado em 19/12/2026: 87 testes locais aprovados; escrita e releitura reais em
+Estado em 19/12/2026: 160 testes locais aprovados; escrita e releitura reais em
 Project pessoal e em Project privado sintético de organização. A prova de
 organização, limpeza e limites está detalhada em `validacao.md`.
+
+O inventário de comandos, funcionalidades, cobertura e medições pendentes está em
+[Matriz de funcionalidades](matriz-funcionalidades.md). A ampliação de testes não
+representa novas medições de tokens nem novas escritas reais no GitHub.
 
 | Recurso da referência | Comportamento desta versão |
 | --- | --- |
