@@ -1,0 +1,6 @@
+[
+  "Vou consultar o contrato do MCP benchmark e a configuração fornecida, depois preparar as alterações com verificação do estado existente.",
+  "Prévia concluída (`mode=preview`), sem alterações.\n\n- Roadmap agrupado por Sprint.\n- 8 campos planejados, incluindo as duas datas.\n- 5 issues com valores explícitos e pesos de 0 a 4.\n- Período planejado de 07/12 a 18/12/2026.\n\n**Pendente** A seleção avançada dos campos de data no Roadmap depende de configuração adicional na interface.",
+  "Vou criar o projeto e aplicar os campos, a visualização e os itens previstos, usando somente o MCP benchmark.",
+  "Correção aplicada e verificada no benchmark sintético.\n\n- [Project criado](https://github.com/users/octocat/projects/1).\n- Roadmap configurado com agrupamento por Sprint.\n- 8 campos configurados, incluindo datas e Peso.\n- 5 issues criadas e vinculadas, com valores explícitos.\n\n**Pendente** Configuração avançada dos campos de data no Roadmap."
+]

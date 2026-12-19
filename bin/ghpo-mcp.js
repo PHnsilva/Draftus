@@ -8,6 +8,9 @@ import { assert } from "../src/core.js";
 import { compactPlanLocation, withCompactPlan } from "../src/compact-plan.js";
 import { parseBacklogMarkdown } from "../src/backlog-markdown.js";
 import { readFile, stat } from "node:fs/promises";
+import { reconcile } from "../src/reconcile.js";
+import { GitHub } from "../src/github.js";
+import { withLock, readJson } from "../src/files.js";
 
 const strings = { type: "array", items: { type: "string" } };
 const issueInput = {
@@ -57,6 +60,20 @@ const planInput = {
   required: ["namespace", "target"],
 };
 const tools = [
+  {
+    name: "project_reconcile",
+    description: "Reconcilia issues existentes. Envie account, target e numbers para vincular; values é compartilhado. Para dependências use issues com key, number e dependsOn. views aceita presets. apply=true aplica; padrão é prévia.",
+    inputSchema: { type: "object", properties: {
+      account: { type: "string" }, configPath: { type: "string" },
+        target: planInput.properties.target, numbers: { type: "array", items: { type: "integer" } }, values: { type: "object" },
+        issues: { type: "array", items: { type: "object", properties: {
+          key: { type: "string" }, number: { type: "integer" }, repo: { type: "string" },
+          values: { type: "object" }, dependsOn: strings,
+        }, required: ["key", "number"] } }, views: strings,
+      apply: { type: "boolean" },
+    }, required: ["account"], additionalProperties: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  },
   {
     name: "project_plan",
     description:
@@ -176,7 +193,7 @@ async function within(root, path) {
 }
 export async function dispatch(
   message,
-  { root, run = main, initialized = false, catalog = "full" } = {},
+  { root, run = main, initialized = false, catalog = "full", api } = {},
 ) {
   if (message.method === "initialize")
     return {
@@ -205,6 +222,19 @@ export async function dispatch(
     assert(typeof args.adoptExisting === "boolean", "adoptExisting deve ser booleano.");
   if (args.response !== undefined)
     assert(["compact", "full"].includes(args.response), "response deve ser compact ou full.");
+  if (name === "project_reconcile") {
+    assert((args.target !== undefined) !== (args.configPath !== undefined), "Informe target ou configPath.");
+    const execute = async (plan) => {
+      const value = await reconcile(plan, api ?? new GitHub(), { account: args.account, apply: !!args.apply });
+      return { content: [{ type: "text", text: JSON.stringify(value) }] };
+    };
+    if (args.target !== undefined) {
+      const { account, apply, ...plan } = args;
+      return withLock(await within(root, ".draftus/reconcile"), () => execute(plan));
+    }
+    const config = await within(root, args.configPath);
+    return withLock(config + ".reconcile", async () => execute(await readJson(config)));
+  }
   const compact = name === "project_organize" && args.planId !== undefined;
   if (name === "project_organize") {
     assert((args.configPath !== undefined) !== compact,

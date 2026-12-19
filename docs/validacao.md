@@ -2,13 +2,22 @@
 
 ## Verificação funcional
 
-Em 19/12/2026, `node --test test/*.test.js` aprovou 72 testes. A cobertura inclui
+Em 19/12/2026, `node --test test/*.test.js` aprovou 197 testes. A cobertura inclui
 perfis, calendário, conteúdo, dependências, paginação, autenticação/transporte,
 preservação de IDs, views, CLI, MCP, modo de tipos por rótulo, milestones, datas
 de Roadmap, métricas de fluxo e reexecução idempotente. O teste unitário usa GitHub
 em memória; as provas reais estão descritas abaixo.
 O verificador do benchmark também foi testado com perda de tipo, checklist,
 agrupamento e status: os quatro defeitos foram rejeitados.
+
+A ampliação do catálogo acrescentou 25 cenários de CLI/MCP e verificações dos
+adaptadores, template, retomada após mutação incerta confirmada e lock. O menu
+configure também foi exercitado em terminal interativo. O inventário e os limites
+estão na [Matriz de funcionalidades](matriz-funcionalidades.md). Nesta ampliação,
+nenhuma sessão de modelo foi iniciada: a janela consultada estava em 89%, acima
+da reserva preventiva de 85%. O runner novo confirmou a parada antes do modelo.
+Isso deixa as novas comparações de tokens pendentes, sem alterar os resultados
+históricos nem transformar bytes/tempo/operações locais em tokens do Codex.
 
 Instalação offline por npm em `work/local-install` e execução do comando instalado
 foram verificadas. A descoberta do executável foi ajustada para funcionar com o
@@ -302,6 +311,19 @@ continua sem comprovação em sessões reais do Codex.
 
 ## Pendências para o aceite
 
+Os pares isolados de vínculos, campos, dependências e views estão em
+[Medição por função](medicao-por-funcao.md). Todos os pares finais passaram na
+verificação funcional e consumiram mais tokens totais com Draftus nessa amostra.
+Esse resultado negativo permanece registrado. A meta de 50% não foi aceita.
+
+A ampliação mediu criação completa com vínculos/campos, rótulos, milestones e mudança
+de sprint. Criação aumentou 0,65%, rótulos 0,56%, e mudança de sprint economizou 0,18%.
+Milestones por arquivo aumentou 36,19%; o par de envio direto aumentou 35,89% e incluiu
+uma chamada rejeitada e corrigida. Ambos os caminhos atingiram o estado final correto.
+Os aumentos de milestones têm causas diferentes e não medem o custo intrínseco do
+algoritmo. Dez novas sessões, 618.471 tokens, GitHub simulado e uma amostra por rota
+e caminho: diagnóstico com preservação de resultados negativos, sem aceite geral.
+
 A entrega de vínculos e os dois novos pares completos estão em
 [Organização e tokens por etapa](fluxo-completo.md). O agregado dessa rodada
 economizou 10,46%, com GitHub simulado. A prova real de vínculo e limpeza foi
@@ -335,3 +357,6 @@ selecionar um executável local do Codex; não muda a instalação global. O pil
 uma sessão por rota contendo criação, manutenção e reexecução; ainda não separa os
 tokens por fase nem mede o esforço de produzir a configuração inicial. Não substitui
 a matriz completa de aceite. Os scripts gerados na rota manual podem ser reutilizados.
+
+
+Retomada do catálogo: [medição completa](medicao-catalogo.md), 29 pares válidos, um cenário sem qualidade equivalente e seis consumos absolutos. 80 sessões com 8.097.977 tokens conhecidos; uma interrupção sem consumo recuperável. Transporte GitHub emulado. Sem aceite da meta geral nem otimização do produto.

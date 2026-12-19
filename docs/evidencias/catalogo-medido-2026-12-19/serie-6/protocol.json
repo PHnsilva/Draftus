@@ -1,0 +1,48 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cli": "codex-cli 0.179.0-alpha.5.1",
+  "features": [
+    "creation",
+    "labels",
+    "milestones",
+    "sprints",
+    "linkExisting",
+    "projectFields",
+    "nativeDependencies",
+    "viewsPresets"
+  ],
+  "absoluteOnly": [
+    "init",
+    "add",
+    "plan",
+    "show",
+    "options",
+    "help"
+  ],
+  "manualOnly": [],
+  "maxRepairTurns": 1,
+  "sources": {
+    "scripts/benchmark-catalogue.js": "2f813eafd07e661032c114b102fa822eb18054168ce0ce21dc622d88dba59cda",
+    "scripts/catalogue-mcp.js": "fa2c16243d333cc61415378023591f28d08891e77c3b59ba938ecc0b681d2e55",
+    "scripts/catalogue-fixture.js": "33263f0a53469ec3191bcec6731932ed5a7b14f4d9757839bc58dd14fd9e1a19",
+    "scripts/catalogue-session.js": "6cbf026e1ed86eef3115d5fc3c2bfb1cc51b4695f3eab812d4be7513c5841538",
+    "scripts/catalogue-observations.js": "15416529b29ed10743cc00cb07885fac776d94fae8dc17034629468ba2be0298",
+    "scripts/template-fixture.js": "6f02343eb7de930f43368b7089ff9ed8a1cfd4cc1a5d2466eb3573ca34a23a75",
+    "scripts/operation-fixture.js": "7e8135487da283973b7922104772bd5b05e7bd884d4996c99d8abdd9b99b53f0",
+    "scripts/feature-fixture.js": "40d9af90aec17525d2b1b59355d7f142b9554a7d82584178e6768a3a1f8920c3",
+    "scripts/comparison-fixture.js": "4aec7c237736db22682dfdfbf6d2f95ba909ffc0c748a9146274cf2a3c17985c",
+    "src/metrics.js": "4d95e4914b941853192211c33a6d5b0573fb9fa36cff21b0eab07802cfed1850",
+    "bin/ghpo.js": "1b390339c95f1a11a6ec438af81fbfc8036917c6e5a46c145e3b56e9928dc551",
+    "src/backlog-markdown.js": "bcc6366e63af25ea96cb8aa6e9beeba759d2dd6ca83cc796cc857454ad758603",
+    "scripts/usage-check.js": "15a419bb73c5cb5e0328915782f7bdcbc69d368d7a5ccacd8c7a85dc13248bc1",
+    "src/compact-plan.js": "56524643b9e382e1465365c09be4d59eb751d7aa5fcb3d19c7cf3aaf9e5f9480",
+    "src/sync.js": "ab22b1e46628fd21a5073124bfa5d142a88cc5c3d891303a7a8588a581a00833",
+    "src/reconcile.js": "25fca6594a5fb8de97f97d755444032bef09585a86df172c4fdd848024f0d8ac",
+    "bin/ghpo-mcp.js": "47c4ff0864af731a9c257bf26e6e739d01d9c51fd0239b4b2f9b7e021050e145",
+    "src/core.js": "15d0b7816a261984b9be071a76421ff728c1172f13b3f384cb877f6e0a14f3d2",
+    "src/github.js": "fa0d961318010baab50948f9cb4b7ff9bab4631b20033265d09a317cff228657",
+    "test/fake-github.js": "bba4a8411b5c5d83f3d251274142c3579c201b5cca4e045e45c5eb1cb1c07333"
+  },
+  "scope": "Catálogo ampliado. Comandos locais init/add/plan/show/options/help: apenas consumo absoluto do Codex, sem percentual comparativo. Demais casos: um par por funcionalidade, ordem alternada, configuração factual já salva igualmente acessível às duas rotas; preparação prévia dessa configuração fora do recorte. Argumentos, código manual, aplicação, correções e resposta dentro da sessão. Sem aceite geral. GitHub simulado; comparação manual usa JavaScript genérico com APIs sintéticas, sem compilador ou regras Draftus."
+}

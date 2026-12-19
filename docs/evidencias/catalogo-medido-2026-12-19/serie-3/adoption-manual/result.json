@@ -1,0 +1,239 @@
+{
+  "issues": [
+    {
+      "number": 21,
+      "title": "Registro humano 1",
+      "body": "<!-- ghpo:comparison-simple-5:t1 -->\n\nAnotações preservadas 1",
+      "state": "closed",
+      "type": {
+        "name": "Task"
+      }
+    },
+    {
+      "number": 22,
+      "title": "Registro humano 2",
+      "body": "<!-- ghpo:comparison-simple-5:t2 -->\n\nAnotações preservadas 2",
+      "state": "open",
+      "type": {
+        "name": "Feature"
+      }
+    },
+    {
+      "number": 23,
+      "title": "Registro humano 3",
+      "body": "<!-- ghpo:comparison-simple-5:t3 -->\n\nAnotações preservadas 3",
+      "state": "closed",
+      "type": {
+        "name": "Feature"
+      }
+    },
+    {
+      "number": 24,
+      "title": "Registro humano 4",
+      "body": "<!-- ghpo:comparison-simple-5:t4 -->\n\nAnotações preservadas 4",
+      "state": "open",
+      "type": {
+        "name": "Task"
+      }
+    },
+    {
+      "number": 25,
+      "title": "Registro humano 5",
+      "body": "<!-- ghpo:comparison-simple-5:t5 -->\n\nAnotações preservadas 5",
+      "state": "closed",
+      "type": {
+        "name": "Feature"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "32",
+      "content": {
+        "id": "I_21"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "9"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "33",
+      "content": {
+        "id": "I_22"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "13"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "17"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "34",
+      "content": {
+        "id": "I_23"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "9"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "35",
+      "content": {
+        "id": "I_24"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "13"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "17"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "36",
+      "content": {
+        "id": "I_25"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "9"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    }
+  ],
+  "views": [
+    "Backlog"
+  ]
+}

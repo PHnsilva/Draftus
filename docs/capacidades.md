@@ -1,8 +1,12 @@
 # Cobertura do MVP e limites
 
-Estado em 19/12/2026: 72 testes locais aprovados; escrita e releitura reais em
+Estado em 19/12/2026: 197 testes locais aprovados; escrita e releitura reais em
 Project pessoal e em Project privado sintético de organização. A prova de
 organização, limpeza e limites está detalhada em `validacao.md`.
+
+O inventário de comandos, funcionalidades, cobertura e medições pendentes está em
+[Matriz de funcionalidades](matriz-funcionalidades.md). A ampliação de testes não
+representa novas medições de tokens nem novas escritas reais no GitHub.
 
 | Recurso da referência | Comportamento desta versão |
 | --- | --- |
@@ -26,6 +30,7 @@ organização, limpeza e limites está detalhada em `validacao.md`.
 | Workflows internos | Não cria nem edita workflows. A cópia por target.templateId preserva os workflows configurados do template, exceto auto-add; a integração precisa conferir o template escolhido. |
 | Métricas de fluxo | metrics/project_metrics consultam, sob demanda, eventos de status do Project e retornam um resumo JSON compacto de throughput, ciclo, lead e WIP. A consulta real leu transições no Project sintético. A organização normal não gera relatório nem arquivo. Históricos truncados ou sem evento que sustente Status ativo/concluído ficam marcados como incompletos. |
 | Reexecução | Reusa marcadores e campos, preserva status humano; ao recriar um Project, invalida as baselines dos seus campos sem duplicar issues; zero mutações confirmado em simulação e no GitHub real. |
+| Reconciliação de existentes | reconcile/project_reconcile vinculam issues por número, preenchem valores declarados de campos existentes, adicionam dependências e criam views por presets. Não reescrevem título/corpo/rótulos nem fecham issues. O Project precisa existir e a prévia é padrão. |
 | Adoção de issues | Número explícito, preserveContent e --adopt-existing; acrescenta marcador e preserva título/texto original. |
 | Falha e conflitos | Journal local, lock, conferência de baseline e parada quando o resultado de uma mutação é incerto. |
 
@@ -53,3 +58,6 @@ Fontes oficiais consultadas em 06/12/2026:
 - [Tipos pessoais](https://docs.github.com/en/rest/users/issue-types)
 - [Campos pessoais](https://docs.github.com/en/rest/users/issue-fields)
 - [GitHub CLI e autenticação](https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli)
+
+
+Retomada do catálogo: [medição completa](medicao-catalogo.md), 29 pares válidos, um cenário sem qualidade equivalente e seis consumos absolutos. 80 sessões com 8.097.977 tokens conhecidos; uma interrupção sem consumo recuperável. Transporte GitHub emulado. Sem aceite da meta geral nem otimização do produto.

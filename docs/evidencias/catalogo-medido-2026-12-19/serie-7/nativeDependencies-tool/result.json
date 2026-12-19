@@ -1,0 +1,12 @@
+{
+  "mode": "applied",
+  "project": "https://github.com/users/octocat/projects/1",
+  "issues": 5,
+  "actions": 4,
+  "byFeature": {
+    "link": 0,
+    "field": 0,
+    "dependency": 4,
+    "view": 0
+  }
+}

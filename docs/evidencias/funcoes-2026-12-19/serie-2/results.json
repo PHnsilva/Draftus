@@ -1,0 +1,82 @@
+[
+  {
+    "feature": "link",
+    "route": "manual",
+    "valid": true,
+    "usage": {
+      "totalTokens": 52882,
+      "inputTokens": 52721,
+      "cachedInputTokens": 48809,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 161,
+      "reasoningOutputTokens": 14
+    },
+    "tokens": 52882,
+    "calls": 1,
+    "elapsedMs": 10210
+  },
+  {
+    "feature": "link",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 89907,
+      "inputTokens": 89390,
+      "cachedInputTokens": 71024,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 517,
+      "reasoningOutputTokens": 159
+    },
+    "tokens": 89907,
+    "calls": 2,
+    "elapsedMs": 22277
+  },
+  {
+    "feature": "field",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 108916,
+      "inputTokens": 108210,
+      "cachedInputTokens": 89637,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 706,
+      "reasoningOutputTokens": 238
+    },
+    "tokens": 108916,
+    "calls": 4,
+    "elapsedMs": 25499
+  },
+  {
+    "feature": "field",
+    "route": "manual",
+    "valid": true,
+    "usage": {
+      "totalTokens": 109259,
+      "inputTokens": 108456,
+      "cachedInputTokens": 89811,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 803,
+      "reasoningOutputTokens": 304
+    },
+    "tokens": 109259,
+    "calls": 4,
+    "elapsedMs": 27987
+  },
+  {
+    "feature": "dependency",
+    "route": "manual",
+    "valid": false,
+    "error": "Cannot read properties of null (reading 'id')",
+    "usage": {
+      "totalTokens": 58784,
+      "inputTokens": 58555,
+      "cachedInputTokens": 38838,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 229,
+      "reasoningOutputTokens": 43
+    },
+    "tokens": 58784,
+    "elapsedMs": 14641
+  }
+]

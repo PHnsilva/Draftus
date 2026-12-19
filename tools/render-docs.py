@@ -97,12 +97,17 @@ def build(sources, output, include_diagram=True, document_date=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Gerar PDFs de documentação.')
-    parser.add_argument('documents', nargs='*', choices=['escopo', 'manual', 'comparacao'])
+    parser.add_argument('documents', nargs='*', choices=['escopo', 'manual', 'comparacao', 'matriz', 'catalogo'])
     args = parser.parse_args()
     selected = args.documents or ['escopo', 'manual', 'comparacao']
     if 'escopo' in selected:
         build(['docs/escopo-mvp.md'], 'docs/escopo-mvp.pdf')
     if 'manual' in selected:
-        build(['docs/uso.md', 'docs/capacidades.md', 'docs/validacao.md', 'docs/investigacao-tokens.md', 'docs/fluxo-completo.md'], 'docs/manual.pdf')
+        build(['docs/uso.md', 'docs/capacidades.md', 'docs/validacao.md', 'docs/investigacao-tokens.md', 'docs/fluxo-completo.md', 'docs/medicao-por-funcao.md', 'docs/matriz-funcionalidades.md', 'docs/medicao-catalogo.md'], 'docs/manual.pdf')
     if 'comparacao' in selected and (root/'docs/comparacao-tokens.md').exists():
         build(['docs/comparacao-tokens.md'], 'docs/comparacao-tokens.pdf', include_diagram=False)
+    if 'matriz' in selected:
+        build(['docs/matriz-funcionalidades.md'], 'docs/matriz-funcionalidades.pdf', include_diagram=False)
+
+    if 'catalogo' in selected:
+        build(['docs/medicao-catalogo.md'], 'docs/medicao-catalogo.pdf', include_diagram=False)

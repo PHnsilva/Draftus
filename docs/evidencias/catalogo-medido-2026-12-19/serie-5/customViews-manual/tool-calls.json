@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const {project,fields}=s.state; const visible=['Title','Status','Type','Priority','Sprint','Tamanho','Funcionalidade']; for (const spec of [{name:'Bloqueadas',layout:'TABLE_LAYOUT',filter:'is:open is:blocked',group:'Sprint',visible},{name:'Trabalho real',layout:'TABLE_LAYOUT',filter:'is:open -label:exemplo',group:'Status',visible}]) { await api.createView(null,project,spec,fields); } const after=await api.snapshot(); return {views:after.state.views};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"views\":[{\"id\":\"35\",\"name\":\"Bloqueadas\",\"layout\":\"TABLE_LAYOUT\",\"filter\":\"is:open is:blocked\",\"groupByFields\":{\"nodes\":[{\"id\":\"21\",\"name\":\"Sprint\"}]},\"verticalGroupByFields\":{\"nodes\":[]},\"visibleFields\":[{\"id\":\"1\",\"name\":\"Title\"},{\"id\":\"4\",\"name\":\"Status\"},{\"id\":\"2\",\"name\":\"Type\"},{\"id\":\"10\",\"name\":\"Priority\"},{\"id\":\"21\",\"name\":\"Sprint\"},{\"id\":\"15\",\"name\":\"Tamanho\"},{\"id\":\"19\",\"name\":\"Funcionalidade\"}]},{\"id\":\"36\",\"name\":\"Trabalho real\",\"layout\":\"TABLE_LAYOUT\",\"filter\":\"is:open -label:exemplo\",\"groupByFields\":{\"nodes\":[{\"id\":\"4\",\"name\":\"Status\"}]},\"verticalGroupByFields\":{\"nodes\":[]},\"visibleFields\":[{\"id\":\"1\",\"name\":\"Title\"},{\"id\":\"4\",\"name\":\"Status\"},{\"id\":\"2\",\"name\":\"Type\"},{\"id\":\"10\",\"name\":\"Priority\"},{\"id\":\"21\",\"name\":\"Sprint\"},{\"id\":\"15\",\"name\":\"Tamanho\"},{\"id\":\"19\",\"name\":\"Funcionalidade\"}]}]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); return {writes:s.writes,issueCounts:Object.fromEntries(Object.entries(s.state.repos).map(([k,v])=>[k,v.issues.length])),fields:s.state.fields.length,items:s.itemList.length};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"writes\":[\"view\",\"view\"],\"issueCounts\":{\"octocat/agenda\":5},\"fields\":8,\"items\":5}"
+      }
+    ],
+    "error": null
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "plan": "<case>\\plan.json",
+  "digest": "fee8a482f6cfed819d3db0391b33ba5a32eed9e3d18aa7e90c3ba122fe7ca0b4",
+  "profile": "simple",
+  "typeMode": "native",
+  "issues": 5,
+  "dependencies": 0,
+  "milestones": 0,
+  "sprints": 0,
+  "fields": [
+    "Status",
+    "Priority",
+    "Tamanho",
+    "Funcionalidade"
+  ],
+  "views": [
+    "Backlog"
+  ],
+  "warnings": [],
+  "limitations": [
+    "Tipos nativos existentes são reutilizados; o modo por rótulos type:* dispensa tipos globais e exibe Labels nas views.",
+    "Milestones são criados ou reutilizados por repositório e associados às issues declaradas; a API não define os marcadores do Roadmap.",
+    "Roadmap recebe campos de data quando selecionado. Datas não são inferidas; um template configurado preserva sua seleção de datas, marcadores e workflows.",
+    "Workflows internos não são criados/editados por esta versão; projetos copiados preservam workflows configurados, exceto auto-add.",
+    "Métricas de fluxo são consultadas somente quando solicitadas e retornam um resumo compacto; não são geradas em cada organização.",
+    "Relação de bloqueio representa dependência e não impede tecnicamente iniciar ou fechar uma issue."
+  ]
+}

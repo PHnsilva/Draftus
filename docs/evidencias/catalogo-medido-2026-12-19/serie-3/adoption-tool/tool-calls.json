@@ -1,0 +1,20 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact",
+      "apply": true,
+      "adoptExisting": true
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":30,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  }
+]

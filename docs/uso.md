@@ -185,8 +185,8 @@ erro e preserva o estado de retomada, sem repetição agressiva ou automática.
 
 ## MCP para agentes
 
-O servidor stdio `node bin/ghpo-mcp.js RAIZ_AUTORIZADA` expõe três ferramentas:
-`project_plan`, `project_organize` e `project_metrics`. A organização em lote aplica
+O servidor stdio `node bin/ghpo-mcp.js RAIZ_AUTORIZADA` expõe quatro ferramentas
+`project_plan`, `project_organize`, `project_reconcile` e `project_metrics`. A organização em lote aplica
 com `apply: true` apenas quando as mudanças estiverem autorizadas; por padrão,
 consulta diferenças. `project_metrics` é uma leitura explícita sob demanda, sem
 arquivo ou execução automática. Os arquivos devem estar dentro da raiz selecionada;
@@ -303,6 +303,42 @@ planejamento e opções avançadas. Não é necessário alterar a configuração
 do Codex para experimentar o catálogo em uma sessão própria.
 
 ### Issues existentes e vínculos
+
+`project_reconcile` trata vínculos, campos existentes, dependências nativas e views
+sem reescrever títulos, descrições, rótulos ou estado das issues. Para cinco issues
+do mesmo repositório, envie os números uma vez e compartilhe os valores desejados.
+
+```json
+{
+  "account": "octocat",
+  "target": {
+    "owner": "octocat",
+    "ownerType": "user",
+    "repositories": ["octocat/agenda"],
+    "projectNumber": 1
+  },
+  "numbers": [10, 11, 12, 13, 14],
+  "values": { "Priority": "High", "Tamanho": "S" },
+  "apply": true
+}
+```
+
+Sem `apply`, retorna prévia. O Project, as issues, os campos e as opções precisam
+existir. A operação não cria issues, Projects ou definições de campo. Ela rejeita
+issues marcadas como duplicadas e valida as operações antes de começar a escrita.
+Alterações parciais podem permanecer após falha de rede. Releia a prévia e o estado
+remoto antes de repetir, pois não há transação distribuída.
+
+Para dependências ou valores diferentes, use
+`issues: [{"key":"a","number":10},{"key":"b","number":11,"dependsOn":["a"]}]`.
+`values` dentro de uma issue prevalece sobre os valores compartilhados. Dependências
+existentes não são apagadas. `views: ["Backlog","Kanban"]` pode ser usado sozinho
+com `target`, sem selecionar issues. Views divergentes são preservadas e geram erro.
+
+Também é possível enviar `configPath` dentro da raiz autorizada. O arquivo contém
+`target`, `numbers` ou `issues`, `values` e `views`. Na CLI, execute
+`node bin/ghpo.js reconcile CONFIG --account LOGIN` para prévia e acrescente
+`--yes` para aplicar. Os resultados são contagens por funcionalidade.
 
 Para organizar uma issue existente pelo MCP, declare `number`, `repo` quando houver
 mais de um repositório, e `preserveContent: true` na issue. Envie `adoptExisting: true`

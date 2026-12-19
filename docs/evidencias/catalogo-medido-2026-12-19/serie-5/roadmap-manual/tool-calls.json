@@ -1,0 +1,128 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const config=await files.read('config.json'); const state=await api.snapshot(); return {config,state};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"config\":{\"version\":1,\"namespace\":\"comparison-simple-5\",\"target\":{\"owner\":\"octocat\",\"ownerType\":\"user\",\"repositories\":[\"octocat/agenda\"]},\"profile\":\"simple\",\"dependencies\":false,\"areas\":[\"Agenda\"],\"issues\":[{\"key\":\"t1\",\"title\":\"Entregar item 1 da agenda\",\"objective\":\"Permitir operação 1 da agenda\",\"kind\":\"task\",\"impact\":\"high\",\"effort\":\"small\",\"area\":\"Agenda\",\"tasks\":[\"Implementar comportamento do item 1\"],\"acceptance\":[\"Comprovar o resultado do item 1\"],\"labels\":[\"exemplo\"],\"planning\":{\"weight\":0,\"start\":\"2026-12-07\",\"end\":\"2026-12-18\"}},{\"key\":\"t2\",\"title\":\"Entregar item 2 da agenda\",\"objective\":\"Permitir operação 2 da agenda\",\"kind\":\"feature\",\"impact\":\"normal\",\"effort\":\"medium\",\"area\":\"Agenda\",\"tasks\":[\"Implementar comportamento do item 2\"],\"acceptance\":[\"Comprovar o resultado do item 2\"],\"labels\":[\"exemplo\"],\"planning\":{\"weight\":1,\"start\":\"2026-12-07\",\"end\":\"2026-12-18\"}},{\"key\":\"t3\",\"title\":\"Entregar item 3 da agenda\",\"objective\":\"Permitir operação 3 da agenda\",\"kind\":\"feature\",\"impact\":\"high\",\"effort\":\"small\",\"area\":\"Agenda\",\"tasks\":[\"Implementar comportamento do item 3\"],\"acceptance\":[\"Comprovar o resultado do item 3\"],\"labels\":[\"exemplo\"],\"planning\":{\"weight\":2,\"start\":\"2026-12-07\",\"end\":\"2026-12-18\"}},{\"key\":\"t4\",\"title\":\"Entregar item 4 da agenda\",\"objective\":\"Permitir operação 4 da agenda\",\"kind\":\"task\",\"impact\":\"normal\",\"effort\":\"medium\",\"area\":\"Agenda\",\"tasks\":[\"Implementar comportamento do item 4\"],\"acceptance\":[\"Comprovar o resultado do item 4\"],\"labels\":[\"exemplo\"],\"planning\":{\"weight\":3,\"start\":\"2026-12-07\",\"end\":\"2026-12-18\"}},{\"key\":\"t5\",\"title\":\"Entregar item 5 da agenda\",\"objective\":\"Permitir operação 5 da agenda\",\"kind\":\"feature\",\"impact\":\"high\",\"effort\":\"small\",\"area\":\"Agenda\",\"tasks\":[\"Implementar comportamento do item 5\"],\"acceptance\":[\"Comprovar o resultado do item 5\"],\"labels\":[\"exemplo\"],\"planning\":{\"weight\":4,\"start\":\"2026-12-07\",\"end\":\"2026-12-18\"}}],\"sprints\":{\"start\":\"2026-12-07\",\"days\":14,\"count\":2},\"views\":[\"Roadmap\"]},\"state\":{\"n\":0,\"state\":{\"viewer\":\"octocat\",\"owner\":{\"node_id\":\"U_1\"},\"project\":null,\"fields\":[],\"views\":[],\"types\":[{\"name\":\"Task\",\"is_enabled\":true},{\"name\":\"Feature\",\"is_enabled\":true},{\"name\":\"Bug\",\"is_enabled\":true}],\"repos\":{\"octocat/agenda\":{\"meta\":{},\"issues\":[],\"labels\":[],\"milestones\":[]}}},\"itemList\":[],\"deps\":[],\"writes\":[]}}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const c=await files.read('config.json'); const s=await api.snapshot(); const types={task:'Task',feature:'Feature',bug:'Bug'}, priorities={high:'High',normal:'Medium',critical:'Urgent',low:'Low'}, sizes={small:'S',medium:'M',large:'L'}; const calendar=Array.from({length:c.sprints.count},(_,i)=>({name:'S'+(i+1),start:new Date(Date.parse(c.sprints.start)+i*c.sprints.days*86400000).toISOString().slice(0,10),days:c.sprints.days})); const fields=[{name:'Status',dataType:'SINGLE_SELECT',options:['Backlog','Ready','In progress','In review','Done']},{name:'Priority',dataType:'SINGLE_SELECT',options:['Urgent','High','Medium','Low']},{name:'Tamanho',dataType:'SINGLE_SELECT',options:['S','M','L']},{name:'Funcionalidade',dataType:'SINGLE_SELECT',options:c.areas},{name:'Sprint',dataType:'ITERATION',calendar},{name:'Peso',dataType:'NUMBER'},{name:'Início planejado',dataType:'DATE'},{name:'Entrega planejada',dataType:'DATE'}]; const issues=c.issues.map(i=>({title:'['+sizes[i.effort]+'] '+i.title,type:types[i.kind],labels:i.labels,body:['<!-- ghpo:'+c.namespace+':'+i.key+' -->','## Objetivo\\n'+i.objective,'## Planejamento\\nTipo: '+types[i.kind]+'\\nPrioridade: '+priorities[i.impact]+'\\nTamanho: '+sizes[i.effort]+'\\nÁrea: '+i.area+'\\nIntervalo inclusivo: '+i.planning.start+' a '+i.planning.end,'## Tarefas\\n'+i.tasks.map(x=>'- [ ] '+x).join('\\n'),'## Critérios de aceitação\\n'+i.acceptance.map(x=>'- [ ] '+x).join('\\n'),'## Dependências\\nNenhuma.'].join('\\n\\n'),values:{Status:'Backlog',Priority:priorities[i.impact],Tamanho:sizes[i.effort],Funcionalidade:i.area,Peso:i.planning.weight,'Início planejado':i.planning.start,'Entrega planejada':i.planning.end}})); return {mode:'preview',actions:[{createProject:{owner:c.target.owner}},{createFields:fields},{createView:{name:'Roadmap',layout:'ROADMAP_LAYOUT',group:'Sprint',filter:'is:open',visible:['Title','Status','Type','Priority','Sprint','Tamanho','Funcionalidade']}},{createIssuesAndAddToProject:issues}],pending:['Configuração avançada do Roadmap, incluindo seleção dos campos de data na interface, depende de suporte adicional.']};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"preview\",\"actions\":[{\"createProject\":{\"owner\":\"octocat\"}},{\"createFields\":[{\"name\":\"Status\",\"dataType\":\"SINGLE_SELECT\",\"options\":[\"Backlog\",\"Ready\",\"In progress\",\"In review\",\"Done\"]},{\"name\":\"Priority\",\"dataType\":\"SINGLE_SELECT\",\"options\":[\"Urgent\",\"High\",\"Medium\",\"Low\"]},{\"name\":\"Tamanho\",\"dataType\":\"SINGLE_SELECT\",\"options\":[\"S\",\"M\",\"L\"]},{\"name\":\"Funcionalidade\",\"dataType\":\"SINGLE_SELECT\",\"options\":[\"Agenda\"]},{\"name\":\"Sprint\",\"dataType\":\"ITERATION\",\"calendar\":[{\"name\":\"S1\",\"start\":\"2026-12-07\",\"days\":14},{\"name\":\"S2\",\"start\":\"2026-12-21\",\"days\":14}]},{\"name\":\"Peso\",\"dataType\":\"NUMBER\"},{\"name\":\"Início planejado\",\"dataType\":\"DATE\"},{\"name\":\"Entrega planejada\",\"dataType\":\"DATE\"}]},{\"createView\":{\"name\":\"Roadmap\",\"layout\":\"ROADMAP_LAYOUT\",\"group\":\"Sprint\",\"filter\":\"is:open\",\"visible\":[\"Title\",\"Status\",\"Type\",\"Priority\",\"Sprint\",\"Tamanho\",\"Funcionalidade\"]}},{\"createIssuesAndAddToProject\":[{\"title\":\"[S] Entregar item 1 da agenda\",\"type\":\"Task\",\"labels\":[\"exemplo\"],\"body\":\"<!-- ghpo:comparison-simple-5:t1 -->\\n\\n## Objetivo\\nPermitir operação 1 da agenda\\n\\n## Planejamento\\nTipo: Task\\nPrioridade: High\\nTamanho: S\\nÁrea: Agenda\\nIntervalo inclusivo: 2026-12-07 a 2026-12-18\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 1\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 1\\n\\n## Dependências\\nNenhuma.\",\"values\":{\"Status\":\"Backlog\",\"Priority\":\"High\",\"Tamanho\":\"S\",\"Funcionalidade\":\"Agenda\",\"Peso\":0,\"Início planejado\":\"2026-12-07\",\"Entrega planejada\":\"2026-12-18\"}},{\"title\":\"[M] Entregar item 2 da agenda\",\"type\":\"Feature\",\"labels\":[\"exemplo\"],\"body\":\"<!-- ghpo:comparison-simple-5:t2 -->\\n\\n## Objetivo\\nPermitir operação 2 da agenda\\n\\n## Planejamento\\nTipo: Feature\\nPrioridade: Medium\\nTamanho: M\\nÁrea: Agenda\\nIntervalo inclusivo: 2026-12-07 a 2026-12-18\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 2\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 2\\n\\n## Dependências\\nNenhuma.\",\"values\":{\"Status\":\"Backlog\",\"Priority\":\"Medium\",\"Tamanho\":\"M\",\"Funcionalidade\":\"Agenda\",\"Peso\":1,\"Início planejado\":\"2026-12-07\",\"Entrega planejada\":\"2026-12-18\"}},{\"title\":\"[S] Entregar item 3 da agenda\",\"type\":\"Feature\",\"labels\":[\"exemplo\"],\"body\":\"<!-- ghpo:comparison-simple-5:t3 -->\\n\\n## Objetivo\\nPermitir operação 3 da agenda\\n\\n## Planejamento\\nTipo: Feature\\nPrioridade: High\\nTamanho: S\\nÁrea: Agenda\\nIntervalo inclusivo: 2026-12-07 a 2026-12-18\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 3\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 3\\n\\n## Dependências\\nNenhuma.\",\"values\":{\"Status\":\"Backlog\",\"Priority\":\"High\",\"Tamanho\":\"S\",\"Funcionalidade\":\"Agenda\",\"Peso\":2,\"Início planejado\":\"2026-12-07\",\"Entrega planejada\":\"2026-12-18\"}},{\"title\":\"[M] Entregar item 4 da agenda\",\"type\":\"Task\",\"labels\":[\"exemplo\"],\"body\":\"<!-- ghpo:comparison-simple-5:t4 -->\\n\\n## Objetivo\\nPermitir operação 4 da agenda\\n\\n## Planejamento\\nTipo: Task\\nPrioridade: Medium\\nTamanho: M\\nÁrea: Agenda\\nIntervalo inclusivo: 2026-12-07 a 2026-12-18\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 4\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 4\\n\\n## Dependências\\nNenhuma.\",\"values\":{\"Status\":\"Backlog\",\"Priority\":\"Medium\",\"Tamanho\":\"M\",\"Funcionalidade\":\"Agenda\",\"Peso\":3,\"Início planejado\":\"2026-12-07\",\"Entrega planejada\":\"2026-12-18\"}},{\"title\":\"[S] Entregar item 5 da agenda\",\"type\":\"Feature\",\"labels\":[\"exemplo\"],\"body\":\"<!-- ghpo:comparison-simple-5:t5 -->\\n\\n## Objetivo\\nPermitir operação 5 da agenda\\n\\n## Planejamento\\nTipo: Feature\\nPrioridade: High\\nTamanho: S\\nÁrea: Agenda\\nIntervalo inclusivo: 2026-12-07 a 2026-12-18\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 5\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 5\\n\\n## Dependências\\nNenhuma.\",\"values\":{\"Status\":\"Backlog\",\"Priority\":\"High\",\"Tamanho\":\"S\",\"Funcionalidade\":\"Agenda\",\"Peso\":4,\"Início planejado\":\"2026-12-07\",\"Entrega planejada\":\"2026-12-18\"}}]}],\"pending\":[\"Configuração avançada do Roadmap, incluindo seleção dos campos de data na interface, depende de suporte adicional.\"]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "return await api.snapshot();"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"n\":0,\"state\":{\"viewer\":\"octocat\",\"owner\":{\"node_id\":\"U_1\"},\"project\":null,\"fields\":[],\"views\":[],\"types\":[{\"name\":\"Task\",\"is_enabled\":true},{\"name\":\"Feature\",\"is_enabled\":true},{\"name\":\"Bug\",\"is_enabled\":true}],\"repos\":{\"octocat/agenda\":{\"meta\":{},\"issues\":[],\"labels\":[],\"milestones\":[]}}},\"itemList\":[],\"deps\":[],\"writes\":[]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const p=await api.createProject(); return p;"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"id\":\"PVT_1\",\"number\":1,\"url\":\"https://github.com/users/octocat/projects/1\"}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const c=await files.read('config.json'); const s=await api.snapshot(); const p=s.state.project.id; const specs=[{name:'Status',dataType:'SINGLE_SELECT',options:['Backlog','Ready','In progress','In review','Done']},{name:'Priority',dataType:'SINGLE_SELECT',options:['Urgent','High','Medium','Low']},{name:'Tamanho',dataType:'SINGLE_SELECT',options:['S','M','L']},{name:'Funcionalidade',dataType:'SINGLE_SELECT',options:c.areas},{name:'Sprint',dataType:'ITERATION',calendar:Array.from({length:c.sprints.count},(_,i)=>({name:'S'+(i+1),start:new Date(Date.parse(c.sprints.start)+i*c.sprints.days*86400000).toISOString().slice(0,10),days:c.sprints.days}))},{name:'Peso',dataType:'NUMBER'},{name:'Início planejado',dataType:'DATE'},{name:'Entrega planejada',dataType:'DATE'}]; const fields={}; for(const spec of specs){let f=s.state.fields.find(x=>x.name===spec.name); if(!f) f=await api.createField(p,spec); fields[spec.name]=f;} return fields;"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"Status\":{\"id\":\"4\",\"databaseId\":4,\"name\":\"Status\",\"dataType\":\"SINGLE_SELECT\",\"isIssueField\":false,\"options\":[{\"id\":\"5\",\"name\":\"Backlog\",\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"6\",\"name\":\"Ready\",\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"7\",\"name\":\"In progress\",\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"8\",\"name\":\"In review\",\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"9\",\"name\":\"Done\",\"color\":\"GRAY\",\"description\":\"\"}],\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}},\"Priority\":{\"id\":\"10\",\"databaseId\":10,\"name\":\"Priority\",\"dataType\":\"SINGLE_SELECT\",\"isIssueField\":false,\"options\":[{\"id\":\"11\",\"name\":\"Urgent\",\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"12\",\"name\":\"High\",\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"13\",\"name\":\"Medium\",\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"14\",\"name\":\"Low\",\"color\":\"GRAY\",\"description\":\"\"}],\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}},\"Tamanho\":{\"id\":\"15\",\"databaseId\":15,\"name\":\"Tamanho\",\"dataType\":\"SINGLE_SELECT\",\"isIssueField\":false,\"options\":[{\"id\":\"16\",\"name\":\"S\",\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"17\",\"name\":\"M\",\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"18\",\"name\":\"L\",\"color\":\"GRAY\",\"description\":\"\"}],\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}},\"Funcionalidade\":{\"id\":\"19\",\"databaseId\":19,\"name\":\"Funcionalidade\",\"dataType\":\"SINGLE_SELECT\",\"isIssueField\":false,\"options\":[{\"id\":\"20\",\"name\":\"Agenda\",\"color\":\"GRAY\",\"description\":\"\"}],\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}},\"Sprint\":{\"id\":\"21\",\"databaseId\":21,\"name\":\"Sprint\",\"dataType\":\"ITERATION\",\"isIssueField\":false,\"configuration\":{\"duration\":14,\"startDate\":\"2026-12-07\",\"iterations\":[{\"id\":\"22\",\"title\":\"S1\",\"startDate\":\"2026-12-07\",\"duration\":14},{\"id\":\"23\",\"title\":\"S2\",\"startDate\":\"2026-12-21\",\"duration\":14}],\"completedIterations\":[]}},\"Peso\":{\"id\":\"24\",\"databaseId\":24,\"name\":\"Peso\",\"dataType\":\"NUMBER\",\"isIssueField\":false,\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}},\"Início planejado\":{\"id\":\"25\",\"databaseId\":25,\"name\":\"Início planejado\",\"dataType\":\"DATE\",\"isIssueField\":false,\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}},\"Entrega planejada\":{\"id\":\"26\",\"databaseId\":26,\"name\":\"Entrega planejada\",\"dataType\":\"DATE\",\"isIssueField\":false,\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}}}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const c=await files.read('config.json'); const s=await api.snapshot(); const p=s.state.project.id; const f=Object.fromEntries(s.state.fields.map(x=>[x.name,x])); if(!s.state.views.some(v=>v.name==='Roadmap')) await api.createView(null,p,{name:'Roadmap',layout:'ROADMAP_LAYOUT',group:'Sprint',filter:'is:open',visible:['Title','Status','Type','Priority','Sprint','Tamanho','Funcionalidade']},s.state.fields); const result=await api.request('POST','/repos/octocat/agenda/issues',{title:'[S] Entregar item 1 da agenda',body:'<!-- ghpo:'+c.namespace+':t1 -->',type:'Task',labels:['exemplo']}); return result;"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"title\":\"[S] Entregar item 1 da agenda\",\"body\":\"<!-- ghpo:comparison-simple-5:t1 -->\",\"type\":{\"name\":\"Task\"},\"labels\":[{\"name\":\"exemplo\"}],\"id\":28,\"node_id\":\"I_28\",\"number\":28,\"html_url\":\"https://github.com/octocat/agenda/issues/28\"}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "return await api.addItem('PVT_1','I_28');"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"id\":\"29\",\"content\":{\"id\":\"I_28\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const c=await files.read('config.json'); const s=await api.snapshot(); const p=s.state.project.id; const f=Object.fromEntries(s.state.fields.map(x=>[x.name,x])); const types={task:'Task',feature:'Feature',bug:'Bug'}, priorities={high:'High',normal:'Medium',critical:'Urgent',low:'Low'}, sizes={small:'S',medium:'M',large:'L'}; const out=[]; for(const i of c.issues){const title='['+sizes[i.effort]+'] '+i.title; const body=['<!-- ghpo:'+c.namespace+':'+i.key+' -->','## Objetivo\\n'+i.objective,'## Planejamento\\nTipo: '+types[i.kind]+'\\nPrioridade: '+priorities[i.impact]+'\\nTamanho: '+sizes[i.effort]+'\\nÁrea: '+i.area+'\\nIntervalo inclusivo: '+i.planning.start+' a '+i.planning.end,'## Tarefas\\n'+i.tasks.map(x=>'- [ ] '+x).join('\\n'),'## Critérios de aceitação\\n'+i.acceptance.map(x=>'- [ ] '+x).join('\\n'),'## Dependências\\nNenhuma.'].join('\\n\\n'); let issue=s.state.repos['octocat/agenda'].issues.find(x=>x.body?.includes('ghpo:'+c.namespace+':'+i.key+' -->')); if(issue) issue=await api.request('PATCH','/repos/octocat/agenda/issues/'+issue.number,{title,body}); else issue=await api.request('POST','/repos/octocat/agenda/issues',{title,body,type:types[i.kind],labels:i.labels}); const item=i.key==='t1'?{id:'29'}:await api.addItem(p,issue.node_id); const vals={Status:'Backlog',Priority:priorities[i.impact],Tamanho:sizes[i.effort],Funcionalidade:i.area,Peso:i.planning.weight,'Início planejado':i.planning.start,'Entrega planejada':i.planning.end}; for(const [name,v] of Object.entries(vals)){const field=f[name]; const value=field.dataType==='SINGLE_SELECT'?{singleSelectOptionId:field.options.find(o=>o.name===v).id}:field.dataType==='NUMBER'?{number:v}:{date:v}; await api.setValue(p,item.id,field.id,value);} out.push({number:issue.number,item:item.id});} return out;"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "[{\"number\":28,\"item\":\"29\"},{\"number\":30,\"item\":\"31\"},{\"number\":32,\"item\":\"33\"},{\"number\":34,\"item\":\"35\"},{\"number\":36,\"item\":\"37\"}]"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); return {project:s.state.project,fields:s.state.fields.map(f=>({name:f.name,type:f.dataType})),views:s.state.views,issues:s.state.repos['octocat/agenda'].issues.map(i=>({number:i.number,title:i.title,type:i.type})),items:s.itemList};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"project\":{\"id\":\"PVT_1\",\"number\":1,\"url\":\"https://github.com/users/octocat/projects/1\"},\"fields\":[{\"name\":\"Title\",\"type\":\"TITLE\"},{\"name\":\"Type\",\"type\":\"ISSUE_TYPE\"},{\"name\":\"Labels\",\"type\":\"LABELS\"},{\"name\":\"Status\",\"type\":\"SINGLE_SELECT\"},{\"name\":\"Priority\",\"type\":\"SINGLE_SELECT\"},{\"name\":\"Tamanho\",\"type\":\"SINGLE_SELECT\"},{\"name\":\"Funcionalidade\",\"type\":\"SINGLE_SELECT\"},{\"name\":\"Sprint\",\"type\":\"ITERATION\"},{\"name\":\"Peso\",\"type\":\"NUMBER\"},{\"name\":\"Início planejado\",\"type\":\"DATE\"},{\"name\":\"Entrega planejada\",\"type\":\"DATE\"}],\"views\":[{\"id\":\"27\",\"name\":\"Roadmap\",\"layout\":\"ROADMAP_LAYOUT\",\"filter\":\"is:open\",\"groupByFields\":{\"nodes\":[{\"id\":\"21\",\"name\":\"Sprint\"}]},\"verticalGroupByFields\":{\"nodes\":[]},\"visibleFields\":[{\"id\":\"1\",\"name\":\"Title\"},{\"id\":\"4\",\"name\":\"Status\"},{\"id\":\"2\",\"name\":\"Type\"},{\"id\":\"10\",\"name\":\"Priority\"},{\"id\":\"21\",\"name\":\"Sprint\"},{\"id\":\"15\",\"name\":\"Tamanho\"},{\"id\":\"19\",\"name\":\"Funcionalidade\"}]}],\"issues\":[{\"number\":28,\"title\":\"[S] Entregar item 1 da agenda\",\"type\":{\"name\":\"Task\"}},{\"number\":30,\"title\":\"[M] Entregar item 2 da agenda\",\"type\":{\"name\":\"Feature\"}},{\"number\":32,\"title\":\"[S] Entregar item 3 da agenda\",\"type\":{\"name\":\"Feature\"}},{\"number\":34,\"title\":\"[M] Entregar item 4 da agenda\",\"type\":{\"name\":\"Task\"}},{\"number\":36,\"title\":\"[S] Entregar item 5 da agenda\",\"type\":{\"name\":\"Feature\"}}],\"items\":[{\"id\":\"29\",\"content\":{\"id\":\"I_28\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"12\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"16\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"},{\"field\":{\"name\":\"Peso\"},\"number\":0},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"31\",\"content\":{\"id\":\"I_30\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"13\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"17\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"},{\"field\":{\"name\":\"Peso\"},\"number\":1},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"33\",\"content\":{\"id\":\"I_32\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"12\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"16\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"},{\"field\":{\"name\":\"Peso\"},\"number\":2},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"35\",\"content\":{\"id\":\"I_34\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"13\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"17\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"},{\"field\":{\"name\":\"Peso\"},\"number\":3},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"37\",\"content\":{\"id\":\"I_36\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"12\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"16\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"},{\"field\":{\"name\":\"Peso\"},\"number\":4},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}],\"pageInfo\":{\"hasNextPage\":false}}}]}"
+      }
+    ],
+    "error": null
+  }
+]

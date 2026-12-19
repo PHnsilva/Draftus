@@ -1,0 +1,134 @@
+[
+  {
+    "feature": "typeLabels",
+    "valid": true,
+    "manual": 159298,
+    "tool": 53602,
+    "reductionPercent": 66.3511155193411
+  },
+  {
+    "feature": "customFields",
+    "valid": true,
+    "manual": 227441,
+    "tool": 53517,
+    "reductionPercent": 76.4699416551985
+  },
+  {
+    "feature": "multipleRepos",
+    "valid": true,
+    "manual": 140617,
+    "tool": 53608,
+    "reductionPercent": 61.8765867569355
+  },
+  {
+    "feature": "update",
+    "manual": 78894,
+    "tool": null,
+    "reductionPercent": null
+  },
+  {
+    "feature": "repeat",
+    "valid": true,
+    "manual": 59089,
+    "tool": 58612,
+    "reductionPercent": 0.8072568498366905
+  },
+  {
+    "feature": "preview",
+    "valid": true,
+    "manual": 58606,
+    "tool": 58673,
+    "reductionPercent": -0.11432276558713816
+  },
+  {
+    "feature": "recreate",
+    "valid": true,
+    "manual": 180053,
+    "tool": 55778,
+    "reductionPercent": 69.02134371546155
+  },
+  {
+    "feature": "markdown",
+    "valid": true,
+    "manual": 276806,
+    "tool": 53543,
+    "reductionPercent": 80.65684992377334
+  },
+  {
+    "feature": "templates",
+    "valid": false,
+    "manual": 259856,
+    "tool": 54958,
+    "reductionPercent": null
+  },
+  {
+    "feature": "nativePriority",
+    "valid": true,
+    "manual": 59114,
+    "tool": 58953,
+    "reductionPercent": 0.2723551104645283
+  },
+  {
+    "feature": "roadmap",
+    "valid": false,
+    "manual": 241819,
+    "tool": 138143,
+    "reductionPercent": null
+  },
+  {
+    "feature": "kanban",
+    "valid": true,
+    "manual": 141230,
+    "tool": 53364,
+    "reductionPercent": 62.214826878142034
+  },
+  {
+    "feature": "sprintProfile",
+    "valid": false,
+    "manual": 393088,
+    "tool": 72062,
+    "reductionPercent": null
+  },
+  {
+    "feature": "init",
+    "valid": true,
+    "manual": null,
+    "tool": 123664,
+    "reductionPercent": null
+  },
+  {
+    "feature": "add",
+    "valid": true,
+    "manual": null,
+    "tool": 51174,
+    "reductionPercent": null
+  },
+  {
+    "feature": "plan",
+    "valid": true,
+    "manual": null,
+    "tool": 52537,
+    "reductionPercent": null
+  },
+  {
+    "feature": "show",
+    "valid": true,
+    "manual": null,
+    "tool": 52568,
+    "reductionPercent": null
+  },
+  {
+    "feature": "options",
+    "valid": true,
+    "manual": null,
+    "tool": 52465,
+    "reductionPercent": null
+  },
+  {
+    "feature": "help",
+    "valid": true,
+    "manual": null,
+    "tool": 52731,
+    "reductionPercent": null
+  }
+]

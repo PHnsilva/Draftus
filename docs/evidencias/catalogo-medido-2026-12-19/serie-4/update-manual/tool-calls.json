@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const cfg=facts.config; const item=cfg.issues.find(x=>x.key==='t1'); const issue=s.state.repos['octocat/agenda'].issues.find(x=>x.body.includes('<!-- ghpo:'+cfg.namespace+':'+item.key+' -->')); if(!issue) throw Error('Issue ausente'); const title=issue.title.match(/^(\\[[^\\]]+\\]\\s*)/)[1]+item.title; const body=issue.body.replace(/(## Critérios de aceitação\\n\\n)[\\s\\S]*?(?=\\n## |$)/,(_,head)=>head+item.acceptance.map(x=>'- [ ] '+x).join('\\n')); const patch={}; if(title!==issue.title) patch.title=title; if(body!==issue.body) patch.body=body; if(Object.keys(patch).length) await api.request('PATCH','/repos/octocat/agenda/issues/'+issue.number,patch); return {number:issue.number,changed:Object.keys(patch),title};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"number\":21,\"changed\":[\"title\",\"body\"],\"title\":\"[S] Revisar agenda existente\"}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const i=s.state.repos['octocat/agenda'].issues.find(x=>x.number===21); return {title:i.title,acceptance:i.body.split('## Critérios de aceitação')[1]};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"title\":\"[S] Revisar agenda existente\",\"acceptance\":\"\\n\\n- [ ] Comprovar o resultado do item 1\\n- [ ] Preservar dados registrados\"}"
+      }
+    ],
+    "error": null
+  }
+]

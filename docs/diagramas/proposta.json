@@ -31,7 +31,7 @@
       "parent": "local",
       "kind": "container",
       "name": "Compilador e sincronizador",
-      "responsibility": "Aplicam regras, montam issues, sincronizam Projects e consultam fluxo sob demanda.",
+      "responsibility": "Aplicam regras, sincronizam Projects, reconciliam vínculos sem reescrever issues e consultam fluxo sob demanda.",
       "details": "Núcleo determinístico; escrita real validada em Project pessoal e em teste sintético de organização. Roadmap avançado e workflows têm limites de API."
     },
     {

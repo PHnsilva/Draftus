@@ -1,0 +1,9 @@
+{
+  "command": "configure",
+  "surface": "Terminal interativo com TTY",
+  "exitCode": 0,
+  "changedTypeMode": "labels",
+  "preservedIssues": 5,
+  "valid": true,
+  "tokenComparison": null
+}

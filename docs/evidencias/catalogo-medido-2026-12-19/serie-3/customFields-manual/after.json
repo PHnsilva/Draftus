@@ -1,0 +1,62 @@
+{
+  "n": 3,
+  "state": {
+    "viewer": "octocat",
+    "owner": {
+      "node_id": "U_1"
+    },
+    "project": {
+      "id": "PVT_1",
+      "number": 1,
+      "url": "https://github.com/users/octocat/projects/1"
+    },
+    "fields": [
+      {
+        "id": "1",
+        "databaseId": 1,
+        "name": "Title",
+        "dataType": "TITLE"
+      },
+      {
+        "id": "2",
+        "databaseId": 2,
+        "name": "Type",
+        "dataType": "ISSUE_TYPE"
+      },
+      {
+        "id": "3",
+        "databaseId": 3,
+        "name": "Labels",
+        "dataType": "LABELS"
+      }
+    ],
+    "views": [],
+    "types": [
+      {
+        "name": "Task",
+        "is_enabled": true
+      },
+      {
+        "name": "Feature",
+        "is_enabled": true
+      },
+      {
+        "name": "Bug",
+        "is_enabled": true
+      }
+    ],
+    "repos": {
+      "octocat/agenda": {
+        "meta": {},
+        "issues": [],
+        "labels": [],
+        "milestones": []
+      }
+    }
+  },
+  "itemList": [],
+  "deps": [],
+  "writes": [
+    "project"
+  ]
+}

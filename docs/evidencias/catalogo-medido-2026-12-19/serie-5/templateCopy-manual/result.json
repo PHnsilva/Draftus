@@ -1,0 +1,180 @@
+{
+  "project": {
+    "id": "PVT_COPY",
+    "number": 2,
+    "url": "https://github.com/users/octocat/projects/2",
+    "title": "Agenda copiada",
+    "public": false,
+    "readme": "Template genérico de agenda\n<!-- ghpo-project:comparison-simple-5 -->"
+  },
+  "fields": [
+    "Title",
+    "Type",
+    "Labels",
+    "Status",
+    "Priority",
+    "Tamanho",
+    "Funcionalidade"
+  ],
+  "views": [
+    "Backlog"
+  ],
+  "items": [
+    {
+      "content": {
+        "id": "I_21"
+      },
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "36"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "43"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "47"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "51"
+        }
+      ]
+    },
+    {
+      "content": {
+        "id": "I_22"
+      },
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "36"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "44"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "48"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "51"
+        }
+      ]
+    },
+    {
+      "content": {
+        "id": "I_23"
+      },
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "36"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "43"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "47"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "51"
+        }
+      ]
+    },
+    {
+      "content": {
+        "id": "I_24"
+      },
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "36"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "44"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "48"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "51"
+        }
+      ]
+    },
+    {
+      "content": {
+        "id": "I_25"
+      },
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "36"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "43"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "47"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "51"
+        }
+      ]
+    }
+  ],
+  "issueCount": 5
+}

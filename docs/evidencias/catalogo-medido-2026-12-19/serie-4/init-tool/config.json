@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "namespace": "projeto",
+  "target": {
+    "owner": "octocat",
+    "ownerType": "user",
+    "repositories": [
+      "octocat/agenda"
+    ],
+    "projectTitle": "Projeto"
+  },
+  "profile": "simple",
+  "typeMode": "native",
+  "dependencies": false,
+  "areas": [],
+  "issues": []
+}

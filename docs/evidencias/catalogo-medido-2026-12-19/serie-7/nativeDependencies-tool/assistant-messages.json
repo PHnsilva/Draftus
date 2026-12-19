@@ -1,0 +1,4 @@
+[
+  "Vou verificar a operação do MCP benchmark e aplicar apenas as quatro dependências solicitadas, preservando os textos das issues.",
+  "Cadeia nativa aplicada com sucesso.\n\n**#21 → #22 → #23 → #24 → #25**\n\nCada issue bloqueia a seguinte. Foram aplicadas quatro dependências, sem reescrever issues ou alterar outros recursos."
+]

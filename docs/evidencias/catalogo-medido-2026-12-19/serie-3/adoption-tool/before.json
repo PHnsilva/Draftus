@@ -1,0 +1,323 @@
+{
+  "n": 31,
+  "state": {
+    "viewer": "octocat",
+    "owner": {
+      "node_id": "U_1"
+    },
+    "project": {
+      "id": "PVT_1",
+      "number": 1,
+      "url": "https://github.com/users/octocat/projects/1"
+    },
+    "fields": [
+      {
+        "id": "1",
+        "databaseId": 1,
+        "name": "Title",
+        "dataType": "TITLE"
+      },
+      {
+        "id": "2",
+        "databaseId": 2,
+        "name": "Type",
+        "dataType": "ISSUE_TYPE"
+      },
+      {
+        "id": "3",
+        "databaseId": 3,
+        "name": "Labels",
+        "dataType": "LABELS"
+      },
+      {
+        "id": "4",
+        "databaseId": 4,
+        "name": "Status",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "5",
+            "name": "Backlog",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "6",
+            "name": "Ready",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "7",
+            "name": "In progress",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "8",
+            "name": "In review",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "9",
+            "name": "Done",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "10",
+        "databaseId": 10,
+        "name": "Priority",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "11",
+            "name": "Urgent",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "12",
+            "name": "High",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "13",
+            "name": "Medium",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "14",
+            "name": "Low",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "15",
+        "databaseId": 15,
+        "name": "Tamanho",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "16",
+            "name": "S",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "17",
+            "name": "M",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "18",
+            "name": "L",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "19",
+        "databaseId": 19,
+        "name": "Funcionalidade",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "20",
+            "name": "Agenda",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "31",
+        "name": "Backlog",
+        "layout": "TABLE_LAYOUT",
+        "filter": "",
+        "groupByFields": {
+          "nodes": []
+        },
+        "verticalGroupByFields": {
+          "nodes": []
+        },
+        "visibleFields": [
+          {
+            "id": "1",
+            "name": "Title"
+          },
+          {
+            "id": "4",
+            "name": "Status"
+          },
+          {
+            "id": "2",
+            "name": "Type"
+          },
+          {
+            "id": "10",
+            "name": "Priority"
+          },
+          {
+            "id": "15",
+            "name": "Tamanho"
+          },
+          {
+            "id": "19",
+            "name": "Funcionalidade"
+          }
+        ]
+      }
+    ],
+    "types": [
+      {
+        "name": "Task",
+        "is_enabled": true
+      },
+      {
+        "name": "Feature",
+        "is_enabled": true
+      },
+      {
+        "name": "Bug",
+        "is_enabled": true
+      }
+    ],
+    "repos": {
+      "octocat/agenda": {
+        "meta": {},
+        "issues": [
+          {
+            "title": "Registro humano 1",
+            "body": "Anotações preservadas 1",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 21,
+            "node_id": "I_21",
+            "number": 21,
+            "html_url": "https://github.com/octocat/agenda/issues/21",
+            "state": "closed"
+          },
+          {
+            "title": "Registro humano 2",
+            "body": "Anotações preservadas 2",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 22,
+            "node_id": "I_22",
+            "number": 22,
+            "html_url": "https://github.com/octocat/agenda/issues/22",
+            "state": "open"
+          },
+          {
+            "title": "Registro humano 3",
+            "body": "Anotações preservadas 3",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 23,
+            "node_id": "I_23",
+            "number": 23,
+            "html_url": "https://github.com/octocat/agenda/issues/23",
+            "state": "closed"
+          },
+          {
+            "title": "Registro humano 4",
+            "body": "Anotações preservadas 4",
+            "type": {
+              "name": "Task"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 24,
+            "node_id": "I_24",
+            "number": 24,
+            "html_url": "https://github.com/octocat/agenda/issues/24",
+            "state": "open"
+          },
+          {
+            "title": "Registro humano 5",
+            "body": "Anotações preservadas 5",
+            "type": {
+              "name": "Feature"
+            },
+            "labels": [
+              {
+                "name": "exemplo"
+              }
+            ],
+            "id": 25,
+            "node_id": "I_25",
+            "number": 25,
+            "html_url": "https://github.com/octocat/agenda/issues/25",
+            "state": "closed"
+          }
+        ],
+        "labels": [
+          {
+            "name": "exemplo"
+          }
+        ],
+        "milestones": []
+      }
+    }
+  },
+  "itemList": [],
+  "deps": [],
+  "writes": []
+}

@@ -1,0 +1,1 @@
+[{"name":"project_organize","args":{"account":"octocat","planId":"agenda","apply":true,"response":"compact","changes":{"issues":[{"key":"t1","labels":["exemplo","triagem"]},{"key":"t2","labels":["exemplo","triagem"]},{"key":"t3","labels":["exemplo","triagem"]},{"key":"t4","labels":["exemplo","triagem"]},{"key":"t5","labels":["exemplo","triagem"]}]}}}]

@@ -1,0 +1,15 @@
+{
+  "mode": "applied",
+  "project": "https://github.com/users/octocat/projects/1",
+  "actions": 0,
+  "operations": [],
+  "pending": [],
+  "issues": {
+    "t1": "https://github.com/octocat/agenda/issues/27",
+    "t2": "https://github.com/octocat/agenda/issues/28",
+    "t3": "https://github.com/octocat/agenda/issues/29",
+    "t4": "https://github.com/octocat/agenda/issues/30",
+    "t5": "https://github.com/octocat/agenda/issues/31"
+  },
+  "apiCalls": 16
+}

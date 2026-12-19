@@ -1,0 +1,43 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "account": "octocat",
+      "planId": "agenda",
+      "apply": true,
+      "response": "compact",
+      "changes": {
+        "issues": [
+          {
+            "key": "t1",
+            "sprint": "S2"
+          },
+          {
+            "key": "t2",
+            "sprint": "S2"
+          },
+          {
+            "key": "t3",
+            "sprint": "S2"
+          },
+          {
+            "key": "t4",
+            "sprint": "S2"
+          },
+          {
+            "key": "t5",
+            "sprint": "S2"
+          }
+        ]
+      }
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":10,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  }
+]

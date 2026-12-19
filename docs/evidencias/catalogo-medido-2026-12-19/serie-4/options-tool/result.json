@@ -1,0 +1,51 @@
+{
+  "profiles": {
+    "sprints": {
+      "label": "Entregas por sprints",
+      "views": [
+        "Kanban por sprints",
+        "Sprints",
+        "Roadmap",
+        "Por funcionalidade"
+      ],
+      "dependencies": true
+    },
+    "kanban": {
+      "label": "Fluxo contínuo",
+      "views": [
+        "Kanban",
+        "Por funcionalidade"
+      ],
+      "dependencies": false
+    },
+    "simple": {
+      "label": "Backlog simples / projeto curto",
+      "views": [
+        "Backlog"
+      ],
+      "dependencies": false
+    }
+  },
+  "defaults": {
+    "type": "Task",
+    "priority": "Medium",
+    "size": "M"
+  },
+  "rules": {
+    "kind": "Tipo existente",
+    "impact": "Prioridade",
+    "effort": "Tamanho"
+  },
+  "typeModes": {
+    "native": "Usa tipos de issue existentes no GitHub.",
+    "labels": "Usa rótulos type:* sem depender de tipos globais."
+  },
+  "flowDefaults": {
+    "activeStatuses": [
+      "In progress"
+    ],
+    "doneStatuses": [
+      "Done"
+    ]
+  }
+}

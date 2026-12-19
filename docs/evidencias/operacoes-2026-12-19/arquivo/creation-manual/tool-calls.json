@@ -1,0 +1,97 @@
+[
+  {
+    "tool": "github_batch",
+    "status": "completed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "createIssue",
+          "key": "t1",
+          "title": "[S] Entregar item 1 da agenda",
+          "body": "<!-- ghpo:comparison-simple-5:t1 -->\n## Objetivo\nPermitir operação 1 da agenda\n\n## Planejamento\nTipo: Task | Prioridade: High | Tamanho: S; Sprint: Sem sprint | Funcionalidade: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 1\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 1",
+          "type": "Task",
+          "labels": [
+            "exemplo"
+          ],
+          "fields": {
+            "Status": "Backlog",
+            "Priority": "High",
+            "Tamanho": "S",
+            "Funcionalidade": "Agenda"
+          }
+        },
+        {
+          "method": "createIssue",
+          "key": "t2",
+          "title": "[M] Entregar item 2 da agenda",
+          "body": "<!-- ghpo:comparison-simple-5:t2 -->\n## Objetivo\nPermitir operação 2 da agenda\n\n## Planejamento\nTipo: Feature | Prioridade: Medium | Tamanho: M; Sprint: Sem sprint | Funcionalidade: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 2\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 2",
+          "type": "Feature",
+          "labels": [
+            "exemplo"
+          ],
+          "fields": {
+            "Status": "Backlog",
+            "Priority": "Medium",
+            "Tamanho": "M",
+            "Funcionalidade": "Agenda"
+          }
+        },
+        {
+          "method": "createIssue",
+          "key": "t3",
+          "title": "[S] Entregar item 3 da agenda",
+          "body": "<!-- ghpo:comparison-simple-5:t3 -->\n## Objetivo\nPermitir operação 3 da agenda\n\n## Planejamento\nTipo: Feature | Prioridade: High | Tamanho: S; Sprint: Sem sprint | Funcionalidade: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 3\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 3",
+          "type": "Feature",
+          "labels": [
+            "exemplo"
+          ],
+          "fields": {
+            "Status": "Backlog",
+            "Priority": "High",
+            "Tamanho": "S",
+            "Funcionalidade": "Agenda"
+          }
+        },
+        {
+          "method": "createIssue",
+          "key": "t4",
+          "title": "[M] Entregar item 4 da agenda",
+          "body": "<!-- ghpo:comparison-simple-5:t4 -->\n## Objetivo\nPermitir operação 4 da agenda\n\n## Planejamento\nTipo: Task | Prioridade: Medium | Tamanho: M; Sprint: Sem sprint | Funcionalidade: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 4\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 4",
+          "type": "Task",
+          "labels": [
+            "exemplo"
+          ],
+          "fields": {
+            "Status": "Backlog",
+            "Priority": "Medium",
+            "Tamanho": "M",
+            "Funcionalidade": "Agenda"
+          }
+        },
+        {
+          "method": "createIssue",
+          "key": "t5",
+          "title": "[S] Entregar item 5 da agenda",
+          "body": "<!-- ghpo:comparison-simple-5:t5 -->\n## Objetivo\nPermitir operação 5 da agenda\n\n## Planejamento\nTipo: Feature | Prioridade: High | Tamanho: S; Sprint: Sem sprint | Funcionalidade: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 5\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 5",
+          "type": "Feature",
+          "labels": [
+            "exemplo"
+          ],
+          "fields": {
+            "Status": "Backlog",
+            "Priority": "High",
+            "Tamanho": "S",
+            "Funcionalidade": "Agenda"
+          }
+        }
+      ]
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"actions\":5}"
+      }
+    ],
+    "error": null
+  }
+]

@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "namespace": "comparison-simple-5",
+  "target": {
+    "owner": "octocat",
+    "ownerType": "user",
+    "repositories": [
+      "octocat/agenda"
+    ],
+    "projectTitle": "comparison-simple-5"
+  },
+  "profile": "simple",
+  "typeMode": "native",
+  "flow": {
+    "activeStatuses": [
+      "In progress"
+    ],
+    "doneStatuses": [
+      "Done"
+    ]
+  },
+  "dependencies": false,
+  "milestones": [],
+  "fieldNames": {
+    "Status": "Status",
+    "Priority": "Priority",
+    "Tamanho": "Tamanho",
+    "Funcionalidade": "Funcionalidade",
+    "Sprint": "Sprint",
+    "Peso": "Peso",
+    "Início planejado": "Início planejado",
+    "Entrega planejada": "Entrega planejada"
+  },
+  "defaults": {
+    "type": "Task",
+    "priority": "Medium",
+    "size": "M"
+  },
+  "rules": {
+    "typeByKind": {
+      "feature": "Feature",
+      "bug": "Bug",
+      "task": "Task",
+      "test": "Task",
+      "docs": "Task"
+    },
+    "priorityByImpact": {
+      "critical": "Urgent",
+      "high": "High",
+      "normal": "Medium",
+      "low": "Low"
+    },
+    "sizeByEffort": {
+      "small": "S",
+      "medium": "M",
+      "large": "L"
+    }
+  },
+  "calendar": [],
+  "fields": [
+    {
+      "name": "Status",
+      "dataType": "SINGLE_SELECT",
+      "options": [
+        "Backlog",
+        "Ready",
+        "In progress",
+        "In review",
+        "Done"
+      ]
+    },
+    {
+      "name": "Priority",
+      "dataType": "SINGLE_SELECT",
+      "options": [
+        "Urgent",
+        "High",
+        "Medium",
+        "Low"
+      ]
+    },
+    {
+      "name": "Tamanho",
+      "dataType": "SINGLE_SELECT",
+      "options": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "name": "Funcionalidade",
+      "dataType": "SINGLE_SELECT",
+      "options": [
+        "Agenda"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "name": "Backlog",
+      "preset": "Backlog",
+      "layout": "TABLE_LAYOUT",
+      "visible": [
+        "Title",
+        "Status",
+        "Type",
+        "Priority",
+        "Tamanho",
+        "Funcionalidade"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "key": "t1",
+      "repo": "octocat/agenda",
+      "title": "Entregar item 1 da agenda",
+      "objective": "Permitir operação 1 da agenda",
+      "type": "Task",
+      "typeLabel": null,
+      "priority": "High",
+      "size": "S",
+      "area": "Agenda",
+      "sprint": null,
+      "dependsOn": [],
+      "tasks": [
+        "Implementar comportamento do item 1"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 1"
+      ],
+      "refs": [],
+      "labels": [
+        "exemplo"
+      ],
+      "preserveContent": false,
+      "planning": {},
+      "order": 0
+    },
+    {
+      "key": "t2",
+      "repo": "octocat/agenda",
+      "title": "Entregar item 2 da agenda",
+      "objective": "Permitir operação 2 da agenda",
+      "type": "Feature",
+      "typeLabel": null,
+      "priority": "Medium",
+      "size": "M",
+      "area": "Agenda",
+      "sprint": null,
+      "dependsOn": [],
+      "tasks": [
+        "Implementar comportamento do item 2"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 2"
+      ],
+      "refs": [],
+      "labels": [
+        "exemplo"
+      ],
+      "preserveContent": false,
+      "planning": {},
+      "order": 1
+    },
+    {
+      "key": "t3",
+      "repo": "octocat/agenda",
+      "title": "Entregar item 3 da agenda",
+      "objective": "Permitir operação 3 da agenda",
+      "type": "Feature",
+      "typeLabel": null,
+      "priority": "High",
+      "size": "S",
+      "area": "Agenda",
+      "sprint": null,
+      "dependsOn": [],
+      "tasks": [
+        "Implementar comportamento do item 3"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 3"
+      ],
+      "refs": [],
+      "labels": [
+        "exemplo"
+      ],
+      "preserveContent": false,
+      "planning": {},
+      "order": 2
+    },
+    {
+      "key": "t4",
+      "repo": "octocat/agenda",
+      "title": "Entregar item 4 da agenda",
+      "objective": "Permitir operação 4 da agenda",
+      "type": "Task",
+      "typeLabel": null,
+      "priority": "Medium",
+      "size": "M",
+      "area": "Agenda",
+      "sprint": null,
+      "dependsOn": [],
+      "tasks": [
+        "Implementar comportamento do item 4"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 4"
+      ],
+      "refs": [],
+      "labels": [
+        "exemplo"
+      ],
+      "preserveContent": false,
+      "planning": {},
+      "order": 3
+    },
+    {
+      "key": "t5",
+      "repo": "octocat/agenda",
+      "title": "Entregar item 5 da agenda",
+      "objective": "Permitir operação 5 da agenda",
+      "type": "Feature",
+      "typeLabel": null,
+      "priority": "High",
+      "size": "S",
+      "area": "Agenda",
+      "sprint": null,
+      "dependsOn": [],
+      "tasks": [
+        "Implementar comportamento do item 5"
+      ],
+      "acceptance": [
+        "Comprovar o resultado do item 5"
+      ],
+      "refs": [],
+      "labels": [
+        "exemplo"
+      ],
+      "preserveContent": false,
+      "planning": {},
+      "order": 4
+    }
+  ],
+  "ordered": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5"
+  ],
+  "warnings": [],
+  "limitations": [
+    "Tipos nativos existentes são reutilizados; o modo por rótulos type:* dispensa tipos globais e exibe Labels nas views.",
+    "Milestones são criados ou reutilizados por repositório e associados às issues declaradas; a API não define os marcadores do Roadmap.",
+    "Roadmap recebe campos de data quando selecionado. Datas não são inferidas; um template configurado preserva sua seleção de datas, marcadores e workflows.",
+    "Workflows internos não são criados/editados por esta versão; projetos copiados preservam workflows configurados, exceto auto-add.",
+    "Métricas de fluxo são consultadas somente quando solicitadas e retornam um resumo compacto; não são geradas em cada organização.",
+    "Relação de bloqueio representa dependência e não impede tecnicamente iniciar ou fechar uma issue."
+  ],
+  "digest": "fee8a482f6cfed819d3db0391b33ba5a32eed9e3d18aa7e90c3ba122fe7ca0b4"
+}

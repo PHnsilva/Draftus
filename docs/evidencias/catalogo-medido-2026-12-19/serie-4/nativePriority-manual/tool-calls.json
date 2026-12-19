@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const f=s.state.fields.find(x=>x.name==='Priority' && x.isIssueField); const issues=s.state.repos['octocat/agenda'].issues; const map={critical:'Urgent',high:'High',normal:'Medium',low:'Low'}; const results=[]; for(const c of facts.config.issues){const i=issues.find(x=>x.body.includes('<!-- ghpo:'+facts.config.namespace+':'+c.key+' -->')); if(!i||!f?.nativeId) throw Error('Issue ou campo ausente'); const value=map[c.impact]; results.push(await api.request('POST','/repos/octocat/agenda/issues/'+i.number+'/issue-field-values',{issue_field_values:[{field_id:f.nativeId,value}]}));} return results;"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "[[{\"issue_field_id\":999,\"single_select_option\":{\"name\":\"Preservado\"}},{\"issue_field_id\":500,\"single_select_option\":{\"name\":\"High\"}}],[{\"issue_field_id\":999,\"single_select_option\":{\"name\":\"Preservado\"}},{\"issue_field_id\":500,\"single_select_option\":{\"name\":\"Medium\"}}],[{\"issue_field_id\":999,\"single_select_option\":{\"name\":\"Preservado\"}},{\"issue_field_id\":500,\"single_select_option\":{\"name\":\"High\"}}],[{\"issue_field_id\":999,\"single_select_option\":{\"name\":\"Preservado\"}},{\"issue_field_id\":500,\"single_select_option\":{\"name\":\"Medium\"}}],[{\"issue_field_id\":999,\"single_select_option\":{\"name\":\"Preservado\"}},{\"issue_field_id\":500,\"single_select_option\":{\"name\":\"High\"}}]]"
+      }
+    ],
+    "error": null
+  }
+]

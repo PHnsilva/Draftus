@@ -1,0 +1,591 @@
+[
+  {
+    "feature": "typeLabels",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 159298,
+      "inputTokens": 158120,
+      "cachedInputTokens": 147682,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1178,
+      "reasoningOutputTokens": 53
+    },
+    "tokens": 159298,
+    "calls": 6,
+    "elapsedMs": 34953,
+    "failedCalls": 0
+  },
+  {
+    "feature": "typeLabels",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 53602,
+      "inputTokens": 53331,
+      "cachedInputTokens": 48983,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 271,
+      "reasoningOutputTokens": 124
+    },
+    "tokens": 53602,
+    "calls": 1,
+    "elapsedMs": 14559,
+    "failedCalls": 0
+  },
+  {
+    "feature": "customFields",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 53517,
+      "inputTokens": 53316,
+      "cachedInputTokens": 49042,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 201,
+      "reasoningOutputTokens": 19
+    },
+    "tokens": 53517,
+    "calls": 1,
+    "elapsedMs": 11325,
+    "failedCalls": 0
+  },
+  {
+    "feature": "customFields",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 1,
+    "usage": {
+      "totalTokens": 227441,
+      "inputTokens": 224668,
+      "cachedInputTokens": 210583,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2773,
+      "reasoningOutputTokens": 222
+    },
+    "tokens": 227441,
+    "calls": 7,
+    "elapsedMs": 71038,
+    "failedCalls": 1
+  },
+  {
+    "feature": "multipleRepos",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 140617,
+      "inputTokens": 139350,
+      "cachedInputTokens": 116255,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1267,
+      "reasoningOutputTokens": 189
+    },
+    "tokens": 140617,
+    "calls": 5,
+    "elapsedMs": 35929,
+    "failedCalls": 0
+  },
+  {
+    "feature": "multipleRepos",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 53608,
+      "inputTokens": 53417,
+      "cachedInputTokens": 49096,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 191,
+      "reasoningOutputTokens": 43
+    },
+    "tokens": 53608,
+    "calls": 1,
+    "elapsedMs": 13596,
+    "failedCalls": 0
+  },
+  {
+    "feature": "update",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 78894,
+      "inputTokens": 78408,
+      "cachedInputTokens": 72212,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 486,
+      "reasoningOutputTokens": 33
+    },
+    "tokens": 78894,
+    "calls": 2,
+    "elapsedMs": 17540,
+    "failedCalls": 0
+  },
+  {
+    "feature": "repeat",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 59089,
+      "inputTokens": 58550,
+      "cachedInputTokens": 52349,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 539,
+      "reasoningOutputTokens": 13
+    },
+    "tokens": 59089,
+    "calls": 1,
+    "elapsedMs": 15785,
+    "failedCalls": 0
+  },
+  {
+    "feature": "repeat",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 58612,
+      "inputTokens": 58468,
+      "cachedInputTokens": 52495,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 144,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 58612,
+    "calls": 1,
+    "elapsedMs": 8524,
+    "failedCalls": 0
+  },
+  {
+    "feature": "preview",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 58673,
+      "inputTokens": 58503,
+      "cachedInputTokens": 52502,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 170,
+      "reasoningOutputTokens": 18
+    },
+    "tokens": 58673,
+    "calls": 1,
+    "elapsedMs": 12650,
+    "failedCalls": 0
+  },
+  {
+    "feature": "preview",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 58606,
+      "inputTokens": 58329,
+      "cachedInputTokens": 52382,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 277,
+      "reasoningOutputTokens": 49
+    },
+    "tokens": 58606,
+    "calls": 1,
+    "elapsedMs": 12502,
+    "failedCalls": 0
+  },
+  {
+    "feature": "recreate",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 180053,
+      "inputTokens": 178945,
+      "cachedInputTokens": 171174,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1108,
+      "reasoningOutputTokens": 140
+    },
+    "tokens": 180053,
+    "calls": 7,
+    "elapsedMs": 33803,
+    "failedCalls": 0
+  },
+  {
+    "feature": "recreate",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 55778,
+      "inputTokens": 55610,
+      "cachedInputTokens": 50575,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 168,
+      "reasoningOutputTokens": 13
+    },
+    "tokens": 55778,
+    "calls": 1,
+    "elapsedMs": 10777,
+    "failedCalls": 0
+  },
+  {
+    "feature": "markdown",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 53543,
+      "inputTokens": 53320,
+      "cachedInputTokens": 35191,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 223,
+      "reasoningOutputTokens": 22
+    },
+    "tokens": 53543,
+    "calls": 1,
+    "elapsedMs": 11239,
+    "failedCalls": 0
+  },
+  {
+    "feature": "markdown",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 1,
+    "usage": {
+      "totalTokens": 276806,
+      "inputTokens": 274313,
+      "cachedInputTokens": 260615,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2493,
+      "reasoningOutputTokens": 200
+    },
+    "tokens": 276806,
+    "calls": 9,
+    "elapsedMs": 66904,
+    "failedCalls": 1
+  },
+  {
+    "feature": "templates",
+    "route": "manual",
+    "valid": false,
+    "model": "gpt-6-luna",
+    "error": "Fato ausente no corpo: t1",
+    "usage": {
+      "totalTokens": 259856,
+      "inputTokens": 257801,
+      "cachedInputTokens": 242323,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2055,
+      "reasoningOutputTokens": 259
+    },
+    "tokens": 259856,
+    "elapsedMs": 54287,
+    "failedCalls": 0,
+    "calls": 8
+  },
+  {
+    "feature": "templates",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 54958,
+      "inputTokens": 54465,
+      "cachedInputTokens": 49590,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 493,
+      "reasoningOutputTokens": 76
+    },
+    "tokens": 54958,
+    "calls": 1,
+    "elapsedMs": 16020,
+    "failedCalls": 0
+  },
+  {
+    "feature": "nativePriority",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 58953,
+      "inputTokens": 58718,
+      "cachedInputTokens": 52632,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 235,
+      "reasoningOutputTokens": 45
+    },
+    "tokens": 58953,
+    "calls": 1,
+    "elapsedMs": 12134,
+    "failedCalls": 0
+  },
+  {
+    "feature": "nativePriority",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 59114,
+      "inputTokens": 58795,
+      "cachedInputTokens": 52569,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 319,
+      "reasoningOutputTokens": 15
+    },
+    "tokens": 59114,
+    "calls": 1,
+    "elapsedMs": 12570,
+    "failedCalls": 0
+  },
+  {
+    "feature": "roadmap",
+    "route": "manual",
+    "valid": false,
+    "model": "gpt-6-luna",
+    "error": "Cannot read properties of undefined (reading 'some')",
+    "usage": {
+      "totalTokens": 241819,
+      "inputTokens": 239397,
+      "cachedInputTokens": 210318,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2422,
+      "reasoningOutputTokens": 712
+    },
+    "tokens": 241819,
+    "elapsedMs": 61411,
+    "failedCalls": 0,
+    "calls": 8
+  },
+  {
+    "feature": "roadmap",
+    "route": "tool",
+    "valid": false,
+    "model": "gpt-6-luna",
+    "error": "Limitação avançada de Roadmap ocultada.",
+    "usage": {
+      "totalTokens": 138143,
+      "inputTokens": 137402,
+      "cachedInputTokens": 129051,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 741,
+      "reasoningOutputTokens": 257
+    },
+    "tokens": 138143,
+    "elapsedMs": 26007,
+    "failedCalls": 0,
+    "calls": 3
+  },
+  {
+    "feature": "kanban",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 53364,
+      "inputTokens": 53202,
+      "cachedInputTokens": 48967,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 162,
+      "reasoningOutputTokens": 26
+    },
+    "tokens": 53364,
+    "calls": 1,
+    "elapsedMs": 9093,
+    "failedCalls": 0
+  },
+  {
+    "feature": "kanban",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 141230,
+      "inputTokens": 140076,
+      "cachedInputTokens": 129633,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1154,
+      "reasoningOutputTokens": 128
+    },
+    "tokens": 141230,
+    "calls": 5,
+    "elapsedMs": 32924,
+    "failedCalls": 0
+  },
+  {
+    "feature": "sprintProfile",
+    "route": "manual",
+    "valid": false,
+    "model": "gpt-6-luna",
+    "error": "Definição divergente Entrega planejada",
+    "usage": {
+      "totalTokens": 393088,
+      "inputTokens": 390032,
+      "cachedInputTokens": 373657,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 3056,
+      "reasoningOutputTokens": 652
+    },
+    "tokens": 393088,
+    "elapsedMs": 80869,
+    "failedCalls": 0,
+    "calls": 13
+  },
+  {
+    "feature": "sprintProfile",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 72062,
+      "inputTokens": 71773,
+      "cachedInputTokens": 67228,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 289,
+      "reasoningOutputTokens": 58
+    },
+    "tokens": 72062,
+    "calls": 1,
+    "elapsedMs": 13533,
+    "failedCalls": 0
+  },
+  {
+    "feature": "init",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 123664,
+      "inputTokens": 123224,
+      "cachedInputTokens": 118704,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 440,
+      "reasoningOutputTokens": 160
+    },
+    "tokens": 123664,
+    "calls": 5,
+    "elapsedMs": 21192,
+    "failedCalls": 2
+  },
+  {
+    "feature": "add",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 51174,
+      "inputTokens": 51038,
+      "cachedInputTokens": 47719,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 136,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 51174,
+    "calls": 1,
+    "elapsedMs": 10435,
+    "failedCalls": 0
+  },
+  {
+    "feature": "plan",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 52537,
+      "inputTokens": 52370,
+      "cachedInputTokens": 34589,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 167,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 52537,
+    "calls": 1,
+    "elapsedMs": 10975,
+    "failedCalls": 0
+  },
+  {
+    "feature": "show",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 52568,
+      "inputTokens": 52399,
+      "cachedInputTokens": 48447,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 169,
+      "reasoningOutputTokens": 27
+    },
+    "tokens": 52568,
+    "calls": 1,
+    "elapsedMs": 13195,
+    "failedCalls": 0
+  },
+  {
+    "feature": "options",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 52465,
+      "inputTokens": 52236,
+      "cachedInputTokens": 48414,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 229,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 52465,
+    "calls": 1,
+    "elapsedMs": 10849,
+    "failedCalls": 0
+  },
+  {
+    "feature": "help",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 52731,
+      "inputTokens": 52570,
+      "cachedInputTokens": 48412,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 161,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 52731,
+    "calls": 1,
+    "elapsedMs": 10631,
+    "failedCalls": 0
+  }
+]

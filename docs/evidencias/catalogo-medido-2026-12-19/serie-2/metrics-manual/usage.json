@@ -1,0 +1,86 @@
+[
+  {
+    "tokenUsage": {
+      "total": {
+        "totalTokens": 19270,
+        "inputTokens": 19236,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 34,
+        "reasoningOutputTokens": 8
+      },
+      "last": {
+        "totalTokens": 19270,
+        "inputTokens": 19236,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 34,
+        "reasoningOutputTokens": 8
+      },
+      "modelContextWindow": 258400
+    }
+  },
+  {
+    "tokenUsage": {
+      "total": {
+        "totalTokens": 38965,
+        "inputTokens": 38783,
+        "cachedInputTokens": 19233,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 182,
+        "reasoningOutputTokens": 30
+      },
+      "last": {
+        "totalTokens": 19695,
+        "inputTokens": 19547,
+        "cachedInputTokens": 19233,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 148,
+        "reasoningOutputTokens": 22
+      },
+      "modelContextWindow": 258400
+    }
+  },
+  {
+    "tokenUsage": {
+      "total": {
+        "totalTokens": 59804,
+        "inputTokens": 58741,
+        "cachedInputTokens": 38777,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1063,
+        "reasoningOutputTokens": 90
+      },
+      "last": {
+        "totalTokens": 20839,
+        "inputTokens": 19958,
+        "cachedInputTokens": 19544,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 881,
+        "reasoningOutputTokens": 60
+      },
+      "modelContextWindow": 258400
+    }
+  },
+  {
+    "tokenUsage": {
+      "total": {
+        "totalTokens": 81093,
+        "inputTokens": 79775,
+        "cachedInputTokens": 58732,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1318,
+        "reasoningOutputTokens": 90
+      },
+      "last": {
+        "totalTokens": 21289,
+        "inputTokens": 21034,
+        "cachedInputTokens": 19955,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 255,
+        "reasoningOutputTokens": 0
+      },
+      "modelContextWindow": 258400
+    }
+  }
+]

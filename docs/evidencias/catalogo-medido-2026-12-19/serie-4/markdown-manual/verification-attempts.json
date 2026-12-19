@@ -1,0 +1,27 @@
+[
+  {
+    "turn": 0,
+    "valid": false,
+    "error": "Project ausente.",
+    "usage": {
+      "totalTokens": 96950,
+      "inputTokens": 95679,
+      "cachedInputTokens": 88211,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1271,
+      "reasoningOutputTokens": 135
+    }
+  },
+  {
+    "turn": 1,
+    "valid": true,
+    "usage": {
+      "totalTokens": 276806,
+      "inputTokens": 274313,
+      "cachedInputTokens": 260615,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2493,
+      "reasoningOutputTokens": 200
+    }
+  }
+]

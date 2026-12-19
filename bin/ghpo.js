@@ -9,6 +9,7 @@ import { readJson, writeJson, withLock } from "../src/files.js";
 import { GitHub } from "../src/github.js";
 import { sync, emptyJournal } from "../src/sync.js";
 import { summarizeFlow } from "../src/metrics.js";
+import { reconcile } from "../src/reconcile.js";
 
 const HELP = `Draftus (ghpo) - organização local de GitHub Issues e Projects
 
@@ -25,6 +26,8 @@ add CONFIG --key KEY --title TÍTULO [--kind task|feature|bug|docs|test]
 plan CONFIG --out PLAN     Compila tudo localmente; retorna resumo compacto.
 organize CONFIG --account LOGIN [--yes] [--journal JOURNAL] [--full]
   Compila e consulta/aplica em uma chamada, sem reescrever os fatos no chat.
+reconcile CONFIG --account LOGIN [--yes]
+  Vincula issues existentes e aplica apenas campos, dependências e views declarados.
 show PLAN [--full]         Mostra resumo ou plano completo.
 preview PLAN --account LOGIN [--journal JOURNAL]    Consulta diferenças remotas.
 apply PLAN --account LOGIN --yes [--journal JOURNAL] [--ack-uncertain] [--adopt-existing]
@@ -221,6 +224,7 @@ export async function main(args = process.argv.slice(2)) {
     ],
     options: [],
     metrics: ["account"],
+    reconcile: ["account", "yes"],
     help: [],
   };
   if (
@@ -256,6 +260,8 @@ export async function main(args = process.argv.slice(2)) {
     };
   assert(p.length === 1, "Informe exatamente um arquivo.");
   const path = resolve(p[0]);
+  if (command === "reconcile") return withLock(path + ".reconcile", async () =>
+    reconcile(await readJson(path), new GitHub(), { account: f.account, apply: !!f.yes }));
   if (command === "init") {
     let config;
     if (!f.repo) config = await wizardConfig();

@@ -1,0 +1,34 @@
+[
+  {
+    "feature": "milestones",
+    "route": "manual",
+    "valid": true,
+    "usage": {
+      "totalTokens": 58053,
+      "inputTokens": 57849,
+      "cachedInputTokens": 49889,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 204,
+      "reasoningOutputTokens": 9
+    },
+    "tokens": 58053,
+    "calls": 1,
+    "elapsedMs": 14216
+  },
+  {
+    "feature": "milestones",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 78886,
+      "inputTokens": 78516,
+      "cachedInputTokens": 58443,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 370,
+      "reasoningOutputTokens": 38
+    },
+    "tokens": 78886,
+    "calls": 2,
+    "elapsedMs": 16826
+  }
+]

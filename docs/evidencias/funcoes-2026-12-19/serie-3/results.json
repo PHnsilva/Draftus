@@ -1,0 +1,130 @@
+[
+  {
+    "feature": "link",
+    "route": "manual",
+    "valid": true,
+    "usage": {
+      "totalTokens": 52901,
+      "inputTokens": 52726,
+      "cachedInputTokens": 48804,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 175,
+      "reasoningOutputTokens": 8
+    },
+    "tokens": 52901,
+    "calls": 1,
+    "elapsedMs": 11284
+  },
+  {
+    "feature": "link",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 53039,
+      "inputTokens": 52855,
+      "cachedInputTokens": 35031,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 184,
+      "reasoningOutputTokens": 9
+    },
+    "tokens": 53039,
+    "calls": 1,
+    "elapsedMs": 12029
+  },
+  {
+    "feature": "field",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 58872,
+      "inputTokens": 58690,
+      "cachedInputTokens": 50438,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 182,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 58872,
+    "calls": 1,
+    "elapsedMs": 11391
+  },
+  {
+    "feature": "field",
+    "route": "manual",
+    "valid": true,
+    "usage": {
+      "totalTokens": 53279,
+      "inputTokens": 53099,
+      "cachedInputTokens": 35214,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 180,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 53279,
+    "calls": 1,
+    "elapsedMs": 11779
+  },
+  {
+    "feature": "dependency",
+    "route": "manual",
+    "valid": true,
+    "usage": {
+      "totalTokens": 53296,
+      "inputTokens": 53079,
+      "cachedInputTokens": 49016,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 217,
+      "reasoningOutputTokens": 33
+    },
+    "tokens": 53296,
+    "calls": 1,
+    "elapsedMs": 11162
+  },
+  {
+    "feature": "dependency",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 53500,
+      "inputTokens": 53250,
+      "cachedInputTokens": 49078,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 250,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 53500,
+    "calls": 1,
+    "elapsedMs": 11707
+  },
+  {
+    "feature": "view",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 53341,
+      "inputTokens": 53127,
+      "cachedInputTokens": 49015,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 214,
+      "reasoningOutputTokens": 45
+    },
+    "tokens": 53341,
+    "calls": 1,
+    "elapsedMs": 11131
+  },
+  {
+    "feature": "view",
+    "route": "manual",
+    "valid": true,
+    "usage": {
+      "totalTokens": 53304,
+      "inputTokens": 53040,
+      "cachedInputTokens": 35149,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 264,
+      "reasoningOutputTokens": 12
+    },
+    "tokens": 53304,
+    "calls": 1,
+    "elapsedMs": 12229
+  }
+]

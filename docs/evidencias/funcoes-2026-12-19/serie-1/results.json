@@ -1,0 +1,66 @@
+[
+  {
+    "feature": "link",
+    "route": "manual",
+    "valid": true,
+    "usage": {
+      "totalTokens": 52894,
+      "inputTokens": 52699,
+      "cachedInputTokens": 34970,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 195,
+      "reasoningOutputTokens": 17
+    },
+    "tokens": 52894,
+    "calls": 1,
+    "elapsedMs": 11237
+  },
+  {
+    "feature": "link",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 52980,
+      "inputTokens": 52768,
+      "cachedInputTokens": 48788,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 212,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 52980,
+    "calls": 1,
+    "elapsedMs": 10589
+  },
+  {
+    "feature": "field",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 53325,
+      "inputTokens": 53115,
+      "cachedInputTokens": 35190,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 210,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 53325,
+    "calls": 1,
+    "elapsedMs": 10205
+  },
+  {
+    "feature": "field",
+    "route": "manual",
+    "valid": false,
+    "error": "Campo incorreto.",
+    "usage": {
+      "totalTokens": 53274,
+      "inputTokens": 53060,
+      "cachedInputTokens": 35195,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 214,
+      "reasoningOutputTokens": 21
+    },
+    "tokens": 53274,
+    "elapsedMs": 10928
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "tool": "draftus_cli",
+    "status": "completed",
+    "arguments": {
+      "args": [
+        "help"
+      ]
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "\"Draftus (ghpo) - organização local de GitHub Issues e Projects\\n\\ninit CONFIG --repo OWNER/REPO --owner-type user|organization --profile sprints|kanban|simple\\n  [--start YYYY-MM-DD --days 14 --count 6 --dependencies true|false --areas A,B]\\n  [--type-mode native|labels --active-statuses A,B --done-statuses C]\\n  Sem --repo, abre configuração guiada. Não escreve no GitHub.\\nconfigure CONFIG           Ajusta finalidade e preferências por menu.\\nadd CONFIG --key KEY --title TÍTULO [--kind task|feature|bug|docs|test]\\n  [--impact critical|high|normal|low --effort small|medium|large]\\n  [--sprint S1 --area ÁREA --depends KEY,KEY --milestone KEY --repo OWNER/REPO]\\n  [--objective TEXTO --task TEXTO --accept TEXTO --ref TEXTO --label NOME]\\n  --task, --accept, --ref e --label podem se repetir. Sem --title, abre menu.\\nplan CONFIG --out PLAN     Compila tudo localmente; retorna resumo compacto.\\norganize CONFIG --account LOGIN [--yes] [--journal JOURNAL] [--full]\\n  Compila e consulta/aplica em uma chamada, sem reescrever os fatos no chat.\\nreconcile CONFIG --account LOGIN [--yes]\\n  Vincula issues existentes e aplica apenas campos, dependências e views declarados.\\nshow PLAN [--full]         Mostra resumo ou plano completo.\\npreview PLAN --account LOGIN [--journal JOURNAL]    Consulta diferenças remotas.\\napply PLAN --account LOGIN --yes [--journal JOURNAL] [--ack-uncertain] [--adopt-existing]\\n  Aplica o plano autorizado. --ack-uncertain só após conferir mutação incerta.\\n  --adopt-existing exige number e preserveContent; também vale em organize/preview.\\nmetrics CONFIG --account LOGIN\\n  Consulta métricas de fluxo sob demanda; não cria arquivos nem roda em organize.\\noptions                   Perfis e convenções disponíveis.\\n\\nRequer Node >=24. Gravação GitHub: gh autenticado ou GH_TOKEN da própria pessoa.\\nSem API de IA, servidor, telemetria ou dependências npm. Veja docs/uso.md.\\n\""
+      }
+    ],
+    "error": null
+  }
+]

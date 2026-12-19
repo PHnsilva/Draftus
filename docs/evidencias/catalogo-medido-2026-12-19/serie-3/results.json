@@ -1,0 +1,287 @@
+[
+  {
+    "feature": "calendarCreate",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 78756,
+      "inputTokens": 78303,
+      "cachedInputTokens": 58245,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 453,
+      "reasoningOutputTokens": 43
+    },
+    "tokens": 78756,
+    "calls": 2,
+    "elapsedMs": 18265,
+    "failedCalls": 0
+  },
+  {
+    "feature": "calendarCreate",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 131012,
+      "inputTokens": 130447,
+      "cachedInputTokens": 108214,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 565,
+      "reasoningOutputTokens": 211
+    },
+    "tokens": 131012,
+    "calls": 4,
+    "elapsedMs": 29397,
+    "failedCalls": 1
+  },
+  {
+    "feature": "calendarExtend",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 64463,
+      "inputTokens": 64298,
+      "cachedInputTokens": 42533,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 165,
+      "reasoningOutputTokens": 31
+    },
+    "tokens": 64463,
+    "calls": 1,
+    "elapsedMs": 13735,
+    "failedCalls": 0
+  },
+  {
+    "feature": "calendarExtend",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 64246,
+      "inputTokens": 63910,
+      "cachedInputTokens": 57896,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 336,
+      "reasoningOutputTokens": 24
+    },
+    "tokens": 64246,
+    "calls": 1,
+    "elapsedMs": 17475,
+    "failedCalls": 0
+  },
+  {
+    "feature": "typeLabels",
+    "route": "manual",
+    "valid": false,
+    "model": "gpt-6-luna",
+    "error": "Valor incorreto Status",
+    "usage": {
+      "totalTokens": 268821,
+      "inputTokens": 266650,
+      "cachedInputTokens": 252293,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2171,
+      "reasoningOutputTokens": 348
+    },
+    "tokens": 268821,
+    "elapsedMs": 64716,
+    "failedCalls": 1,
+    "calls": 9
+  },
+  {
+    "feature": "typeLabels",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 53407,
+      "inputTokens": 53225,
+      "cachedInputTokens": 35151,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 182,
+      "reasoningOutputTokens": 34
+    },
+    "tokens": 53407,
+    "calls": 1,
+    "elapsedMs": 12493,
+    "failedCalls": 0
+  },
+  {
+    "feature": "customRules",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 58801,
+      "inputTokens": 58617,
+      "cachedInputTokens": 38748,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 184,
+      "reasoningOutputTokens": 32
+    },
+    "tokens": 58801,
+    "calls": 1,
+    "elapsedMs": 10791,
+    "failedCalls": 0
+  },
+  {
+    "feature": "customRules",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 82433,
+      "inputTokens": 81554,
+      "cachedInputTokens": 60211,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 879,
+      "reasoningOutputTokens": 108
+    },
+    "tokens": 82433,
+    "calls": 2,
+    "elapsedMs": 24801,
+    "failedCalls": 0
+  },
+  {
+    "feature": "customFields",
+    "route": "manual",
+    "valid": false,
+    "model": "gpt-6-luna",
+    "error": "Issues ausentes ou duplicadas.",
+    "usage": {
+      "totalTokens": 147242,
+      "inputTokens": 146137,
+      "cachedInputTokens": 136228,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1105,
+      "reasoningOutputTokens": 160
+    },
+    "tokens": 147242,
+    "elapsedMs": 32568,
+    "failedCalls": 0,
+    "calls": 4
+  },
+  {
+    "feature": "customFields",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 53491,
+      "inputTokens": 53317,
+      "cachedInputTokens": 35221,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 174,
+      "reasoningOutputTokens": 19
+    },
+    "tokens": 53491,
+    "calls": 1,
+    "elapsedMs": 11998,
+    "failedCalls": 0
+  },
+  {
+    "feature": "multipleRepos",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 53569,
+      "inputTokens": 53388,
+      "cachedInputTokens": 49092,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 181,
+      "reasoningOutputTokens": 17
+    },
+    "tokens": 53569,
+    "calls": 1,
+    "elapsedMs": 11953,
+    "failedCalls": 0
+  },
+  {
+    "feature": "multipleRepos",
+    "route": "manual",
+    "valid": false,
+    "model": "gpt-6-luna",
+    "error": "Valor incorreto Status",
+    "usage": {
+      "totalTokens": 305648,
+      "inputTokens": 303514,
+      "cachedInputTokens": 289668,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2134,
+      "reasoningOutputTokens": 506
+    },
+    "tokens": 305648,
+    "elapsedMs": 58789,
+    "failedCalls": 2,
+    "calls": 10
+  },
+  {
+    "feature": "adoption",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 124489,
+      "inputTokens": 123577,
+      "cachedInputTokens": 114912,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 912,
+      "reasoningOutputTokens": 109
+    },
+    "tokens": 124489,
+    "calls": 4,
+    "elapsedMs": 26898,
+    "failedCalls": 0
+  },
+  {
+    "feature": "adoption",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 56274,
+      "inputTokens": 56089,
+      "cachedInputTokens": 50885,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 185,
+      "reasoningOutputTokens": 27
+    },
+    "tokens": 56274,
+    "calls": 1,
+    "elapsedMs": 8454,
+    "failedCalls": 0
+  },
+  {
+    "feature": "update",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "repairTurns": 0,
+    "usage": {
+      "totalTokens": 99058,
+      "inputTokens": 98701,
+      "cachedInputTokens": 92388,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 357,
+      "reasoningOutputTokens": 112
+    },
+    "tokens": 99058,
+    "calls": 3,
+    "elapsedMs": 16006,
+    "failedCalls": 0
+  }
+]
