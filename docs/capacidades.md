@@ -1,6 +1,6 @@
 # Cobertura do MVP e limites
 
-Estado em 19/12/2026: 71 testes locais aprovados; escrita e releitura reais em
+Estado em 19/12/2026: 72 testes locais aprovados; escrita e releitura reais em
 Project pessoal e em Project privado sintético de organização. A prova de
 organização, limpeza e limites está detalhada em `validacao.md`.
 

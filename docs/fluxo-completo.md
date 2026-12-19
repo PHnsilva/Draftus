@@ -16,7 +16,7 @@ com issue aberta é apontado como pendência de workflow ou fechamento explícit
 
 ## Testes
 
-71 testes passaram. Os novos casos cobrem criação indevida com título coincidente,
+72 testes passaram. Os novos casos cobrem criação indevida com título coincidente,
 adoção de issue fechada, preservação do texto e estado, cartão nativo vinculado,
 reexecução sem mutações, listagem incompleta, rascunhos, cartões duplicados e
 divergência de fechamento.
@@ -97,3 +97,8 @@ Os detalhes pessoais ficam em `work/github-link-audit.json`, fora do Git.
 A auditoria é somente leitura. Uma correção de quadros existentes precisa respeitar
 as correlações e a intenção de cada projeto. O programa não fecha nem elimina issues
 com base apenas em similaridade textual.
+
+A revisão posterior dos candidatos confirmou que prefixos de módulos podem
+representar escopos distintos. A comparação agora remove somente prefixos conhecidos
+de sprint, prioridade numérica e tamanho. Prefixos semânticos permanecem no título
+comparado. Os dados históricos da auditoria original continuam preservados.

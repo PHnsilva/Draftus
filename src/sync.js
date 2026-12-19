@@ -236,7 +236,7 @@ export async function sync(
       return selected;
     }
     if (!found) {
-      const normalize = (title) => title.replace(/^(?:\[[^\]]+\]\s*)+/, "").trim().normalize("NFKC").toLocaleLowerCase();
+      const normalize = (title) => title.replace(/^(?:\[(?:S\d+|P\d+|P|S|M|L|XL)\]\s*)+/i, "").trim().normalize("NFKC").toLocaleLowerCase();
       const title = normalize(i.title);
       const candidates = state.repos[i.repo].issues.filter((v) => normalize(v.title) === title);
       assert(!candidates.length,

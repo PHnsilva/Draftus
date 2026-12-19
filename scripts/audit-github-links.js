@@ -28,7 +28,7 @@ const linked = new Set(allItems.filter(i => i.type === "ISSUE").map(i => i.conte
 report.unlinked = report.repositories.flatMap(r => r.issues.filter(i => !linked.has(i.nodeId)).map(i => ({repo:r.repo,...i})));
 report.duplicates = report.projects.flatMap(p => p.items.filter((i,n,a) => i.type === "ISSUE" && a.findIndex(j => j.content?.id === i.content?.id) !== n).map(i => ({project:p.number,item:i.id,issue:i.content?.url})));
 report.drafts = allItems.filter(i => i.type === "DRAFT_ISSUE").map(i => ({project:i.project,id:i.id,title:i.content?.title}));
-const normalize = (s) => s.replace(/^(?:\[[^\]]+\]\s*)+/, "").trim().normalize("NFKC").toLocaleLowerCase();
+const normalize = (s) => s.replace(/^(?:\[(?:S\d+|P\d+|P|S|M|L|XL)\]\s*)+/i, "").trim().normalize("NFKC").toLocaleLowerCase();
 report.possibleDuplicateIssues = report.repositories.flatMap(r => {
   const groups = new Map();
   for (const i of r.issues) { const k = normalize(i.title); groups.set(k, [...(groups.get(k) ?? []), i]); }
