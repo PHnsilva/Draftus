@@ -1,0 +1,1 @@
+[{"name":"github_batch","args":{"operations":[{"method":"editIssue","number":21,"labels":["exemplo","triagem"]},{"method":"editIssue","number":22,"labels":["exemplo","triagem"]},{"method":"editIssue","number":23,"labels":["exemplo","triagem"]},{"method":"editIssue","number":24,"labels":["exemplo","triagem"]},{"method":"editIssue","number":25,"labels":["exemplo","triagem"]}]}}]

@@ -1,8 +1,10 @@
 # Medição de tokens por funcionalidade
 
-Em 19/12/2026, foram comparadas quatro funcionalidades isoladas da reconciliação.
-**Nenhuma demonstrou redução total de tokens nos pares finais.** A hipótese de
-economia geral continua sem comprovação. O benefício funcional foi validado.
+Em 19/12/2026, foram comparadas oito funcionalidades: quatro da reconciliação e
+quatro de organização. **Não há economia relevante e consistente comprovada nesta
+matriz.** A mudança de sprint teve economia pontual de 0,18%; as demais operações
+tiveram aumentos. O benefício funcional foi validado. Os ganhos de outros estudos
+continuam limitados aos cenários, modelos e versões em que foram medidos.
 
 ## Método
 
@@ -18,7 +20,7 @@ código. Não houve desconto de cache nem soma duplicada de raciocínio. Os cen�
 preexistentes são preparados deterministicamente, sem tokens de modelo. Descoberta
 de escopo e auditoria anterior da conta não estão incluídas.
 
-## Resultados finais
+## Reconciliação: resultados finais
 
 | Função | Pares | Codex manual | Draftus | Aumento com Draftus |
 | --- | ---: | ---: | ---: | ---: |
@@ -38,6 +40,67 @@ externo. O verificador confere o efeito pedido, preservação de conteúdo e met
 das issues, campos não solicitados, identidade dos cartões e ausência de duplicações
 ou operações de outras funcionalidades. Trata-se de diagnóstico com amostra pequena,
 sem aceite estatístico ou garantia para outros volumes, modelos e contextos.
+
+## Ampliação: criação, rótulos, milestones e sprints
+
+Foi executado um par para cada nova tarefa, com cinco issues, mesmo modelo/esforço
+e versão do cliente da reconciliação. O controle usa um adaptador genérico em lote
+que recebe conteúdo e metadados explícitos; ele também pode resolver IDs e criar
+cartões com os campos declarados, sem regras do Draftus. O outro caminho usa o
+`dispatch` de produção de `project_organize`, com núcleo e journal reais e transporte
+GitHub em memória. Não se trata de medição de rede ou escrita real no GitHub.
+
+| Função/caminho | Codex manual | Draftus | Resultado de tokens totais |
+| --- | ---: | ---: | --- |
+| Criar cinco issues completas, vínculos e campos | 54.663 | 55.020 | Aumento de 0,65% |
+| Acrescentar rótulo preservando os existentes | 57.822 | 58.148 | Aumento de 0,56% |
+| Milestone por arquivo completo + aplicação | 58.028 | 79.030 | Aumento de 36,19% |
+| Milestone direto no plano, com correção de chamada | 58.053 | 78.886 | Aumento de 35,89% |
+| Mudar sprint no campo nativo, título e corpo | 59.464 | 59.357 | Economia de 0,18% |
+
+Criação inclui objetivo, planejamento, checklists, tipo nativo, rótulo, vínculo e
+valores de Status, Priority, Tamanho e Funcionalidade. Os campos e a view Backlog
+já existem nas duas rotas; criação de Project e definição de campos/views não são
+parte dessa tarefa. Na mudança de sprint, o calendário de duas quinzenas e as views
+já existem, e as cinco issues mudam de S1 para S2. Isso não mede planejamento de
+calendário do zero. Nos demais cenários, o mesmo plano inicial já existe para ambas
+as rotas. Preparar esse estado preexistente não usa modelo e fica fora da medição;
+preparar os argumentos pedidos, aplicar e responder ocorre dentro de cada sessão.
+
+O caminho de milestones por arquivo exige duas chamadas: gravar o JSON completo e
+aplicar. A configuração compacta já suporta milestones, mas a descrição/schema do
+catálogo não apresenta essas propriedades, embora aceite propriedades adicionais.
+Um segundo par conferiu o envio direto: a primeira chamada do agente foi rejeitada
+por `preserveContent` sem número de issue; a seguinte acrescentou números e concluiu.
+O consumo da tentativa rejeitada está incluído. Os dois aumentos de aproximadamente
+36% têm causas observadas diferentes: chamada extra de preparação e correção de
+argumentos. Não demonstram que o algoritmo de milestone tenha esse custo intrínseco,
+nem medem um envio direto bem-sucedido na primeira tentativa. O teste local confirmou
+que esse envio sem `preserveContent` funciona; não foi feita outra repetição com modelo.
+
+As dez sessões adicionais consumiram **618.471 tokens da franquia**, sem créditos
+extras ou cobrança adicional. Todas atingiram o estado final esperado; uma teve
+uma chamada rejeitada e corrigida. Não foram excluídos resultados negativos. A soma
+com as 19 sessões anteriores de reconciliação é 1.788.953 tokens; essa soma contabiliza
+o gasto dos experimentos e não serve para estimar a economia de um fluxo de usuário.
+
+A suíte passou com 87 testes. Antes das chamadas ao modelo, os contratos de ambas
+as rotas foram exercitados nos quatro cenários; em milestones, também no envio
+direto. O verificador externo confere conteúdo específico, checklists, tipo, campos,
+vínculos nativos, ausência de duplicação, preservação dos recursos fora da tarefa e
+data/associação de milestone. Testes deliberadamente retiram cartões/conteúdo e
+duplicam issues para confirmar a rejeição. Essa qualidade final não significa que
+todas as chamadas intermediárias tenham sido corretas.
+
+Evidências em [operações](evidencias/operacoes-2026-12-19/), com fontes congeladas,
+prompts, estado anterior/posterior, chamadas inclusive a rejeitada e notificações
+nativas de consumo. Os eventos completos com contexto local ficam apenas em `work/`.
+Para auditar sem modelo/rede:
+
+```powershell
+node scripts/audit-operations.js
+node scripts/audit-operations.js docs/evidencias/operacoes-2026-12-19/direto
+```
 
 ## Melhorias aplicadas e tentativas anteriores
 
@@ -77,9 +140,15 @@ A prioridade de investigação é o contexto necessário para manutenção, com 
 das diferenças introduzidas pelo cliente. Compactar dados e remover chamadas erradas
 melhorou a interface, mas não resolveu o consumo total neste teste. Uma nova rodada
 com modelo deve ter uma hipótese verificável antes de ampliar a matriz.
-Criação de conteúdo, rótulos, milestones, sprints, datas e métricas ainda não foram
-medidos isoladamente por esse protocolo. Seus testes funcionais e medições anteriores
-não devem ser apresentados como uma medição isolada atual.
+As próximas melhorias candidatas são tornar milestones explícitos no catálogo MCP
+e orientar a edição de metadados de um plano gerenciado sem ativar adoção de issues.
+Nenhuma foi implementada no produto nesta ampliação, que alterou só testes e
+documentação. A diferença abaixo de 1% nas demais tarefas é pequena e tem apenas
+um par; não permite ordenar algoritmos por eficiência. A variação de campos entre
+repetições reforça essa limitação. Datas/peso, métricas, criação inicial de calendário,
+adoção, conflitos e descoberta de issues/Projects continuam sem medição isolada aqui.
+Os cenários novos não incluem manutenção e reexecução da própria tarefa nem descoberta
+de escopo; o estudo anterior em `fluxo-completo.md` trata de outras condições.
 
 As evidências genéricas ficam em [funções](evidencias/funcoes-2026-12-19/).
 `node scripts/audit-features.js` confere estados, classificações e tokens sem modelo

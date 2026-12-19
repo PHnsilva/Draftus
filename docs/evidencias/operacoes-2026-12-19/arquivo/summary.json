@@ -1,0 +1,26 @@
+[
+  {
+    "feature": "creation",
+    "manual": 54663,
+    "tool": 55020,
+    "reductionPercent": -0.6530925854782987
+  },
+  {
+    "feature": "labels",
+    "manual": 57822,
+    "tool": 58148,
+    "reductionPercent": -0.5637992459617491
+  },
+  {
+    "feature": "milestones",
+    "manual": 58028,
+    "tool": 79030,
+    "reductionPercent": -36.192872406424485
+  },
+  {
+    "feature": "sprints",
+    "manual": 59464,
+    "tool": 59357,
+    "reductionPercent": 0.1799408045203843
+  }
+]

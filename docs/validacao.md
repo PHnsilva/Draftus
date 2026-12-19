@@ -2,7 +2,7 @@
 
 ## Verificação funcional
 
-Em 19/12/2026, `node --test test/*.test.js` aprovou 83 testes. A cobertura inclui
+Em 19/12/2026, `node --test test/*.test.js` aprovou 87 testes. A cobertura inclui
 perfis, calendário, conteúdo, dependências, paginação, autenticação/transporte,
 preservação de IDs, views, CLI, MCP, modo de tipos por rótulo, milestones, datas
 de Roadmap, métricas de fluxo e reexecução idempotente. O teste unitário usa GitHub
@@ -306,6 +306,14 @@ Os pares isolados de vínculos, campos, dependências e views estão em
 [Medição por função](medicao-por-funcao.md). Todos os pares finais passaram na
 verificação funcional e consumiram mais tokens totais com Draftus nessa amostra.
 Esse resultado negativo permanece registrado. A meta de 50% não foi aceita.
+
+A ampliação mediu criação completa com vínculos/campos, rótulos, milestones e mudança
+de sprint. Criação aumentou 0,65%, rótulos 0,56%, e mudança de sprint economizou 0,18%.
+Milestones por arquivo aumentou 36,19%; o par de envio direto aumentou 35,89% e incluiu
+uma chamada rejeitada e corrigida. Ambos os caminhos atingiram o estado final correto.
+Os aumentos de milestones têm causas diferentes e não medem o custo intrínseco do
+algoritmo. Dez novas sessões, 618.471 tokens, GitHub simulado e uma amostra por rota
+e caminho: diagnóstico com preservação de resultados negativos, sem aceite geral.
 
 A entrega de vínculos e os dois novos pares completos estão em
 [Organização e tokens por etapa](fluxo-completo.md). O agregado dessa rodada

@@ -1,0 +1,57 @@
+[
+  {
+    "tool": "github_batch",
+    "status": "completed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "editIssue",
+          "number": 21,
+          "labels": [
+            "exemplo",
+            "triagem"
+          ]
+        },
+        {
+          "method": "editIssue",
+          "number": 22,
+          "labels": [
+            "exemplo",
+            "triagem"
+          ]
+        },
+        {
+          "method": "editIssue",
+          "number": 23,
+          "labels": [
+            "exemplo",
+            "triagem"
+          ]
+        },
+        {
+          "method": "editIssue",
+          "number": 24,
+          "labels": [
+            "exemplo",
+            "triagem"
+          ]
+        },
+        {
+          "method": "editIssue",
+          "number": 25,
+          "labels": [
+            "exemplo",
+            "triagem"
+          ]
+        }
+      ]
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"actions\":5}"
+      }
+    ],
+    "error": null
+  }
+]
