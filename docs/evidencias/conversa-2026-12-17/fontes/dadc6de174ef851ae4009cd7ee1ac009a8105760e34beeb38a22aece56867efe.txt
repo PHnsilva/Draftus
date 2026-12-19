@@ -1,0 +1,92 @@
+import { isDeepStrictEqual } from "node:util";
+import { join } from "node:path";
+import { assert, compile } from "./core.js";
+import { readJson, writeJson, withLock } from "./files.js";
+
+const editable = new Set([
+  "profile", "dependencies", "sprints", "areas", "typeMode", "defaults",
+  "rules", "flow", "milestones", "views", "fieldNames",
+]);
+const sharedFields = new Set([
+  "kind", "impact", "effort", "type", "priority", "size", "area", "sprint", "labels", "refs",
+]);
+function object(value, name) {
+  assert(value && typeof value === "object" && !Array.isArray(value), `${name}: objeto esperado.`);
+}
+function sharedValues(value = {}) {
+  object(value, "common");
+  for (const key of Object.keys(value))
+    assert(sharedFields.has(key), `common.${key}: campo não permitido.`);
+  return value;
+}
+export function expandCompactPlan(plan) {
+  object(plan, "plan");
+  const { common, ...config } = structuredClone(plan);
+  const defaults = sharedValues(common);
+  assert(Array.isArray(config.issues), "issues: lista esperada.");
+  return { version: 1, ...config,
+    issues: config.issues.map((issue) => {
+      object(issue, "issue");
+      return { ...defaults, ...issue };
+    }),
+  };
+}
+export function changePlan(config, changes) {
+  object(changes, "changes");
+  for (const key of Object.keys(changes))
+    assert(key === "issues" || key === "common" || editable.has(key), `changes.${key}: campo não editável.`);
+  const next = structuredClone(config);
+  const defaults = sharedValues(changes.common);
+  for (const key of editable)
+    if (Object.hasOwn(changes, key)) next[key] = structuredClone(changes[key]);
+  if (Object.hasOwn(changes, "issues")) {
+    assert(Array.isArray(changes.issues), "changes.issues: lista esperada.");
+    const seen = new Set();
+    for (const patch of changes.issues) {
+      object(patch, "issue");
+      assert(typeof patch.key === "string" && !seen.has(patch.key), "Chave ausente ou duplicada em changes.");
+      seen.add(patch.key);
+      const index = next.issues.findIndex((issue) => issue.key === patch.key);
+      if (index < 0) next.issues.push({ ...structuredClone(defaults), ...structuredClone(patch) });
+      else next.issues[index] = { ...next.issues[index], ...structuredClone(patch) };
+    }
+  }
+  compile(next);
+  return next;
+}
+
+// O arquivo interno permite referenciar o mesmo plano nas próximas chamadas.
+// O chamador valida a fronteira de caminhos antes de entrar aqui.
+export async function withCompactPlan({ path, plan, changes }, run) {
+  return withLock(path, async () => {
+    let stored;
+    try {
+      stored = await readJson(path);
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    if (plan !== undefined) {
+      const initial = expandCompactPlan(plan);
+      compile(initial);
+      assert(!stored || isDeepStrictEqual(stored, initial),
+        "Plano já existe. Use planId e changes para alterá-lo.");
+      if (!stored) {
+        stored = initial;
+        await writeJson(path, stored, { exclusive: true });
+      }
+    } else {
+      assert(stored, "Plano local não encontrado. Envie plan na primeira chamada.");
+    }
+    if (changes !== undefined) {
+      const next = changePlan(stored, changes);
+      if (!isDeepStrictEqual(next, stored)) await writeJson(path, next);
+    }
+    return run(path);
+  });
+}
+
+export function compactPlanLocation(root, id) {
+  assert(typeof id === "string" && /^[a-zA-Z][\w-]{0,63}$/.test(id) &&
+    !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(id), "planId inválido.");
+  return join(root, ".draftus", "plans", `${id}.json`);
+}

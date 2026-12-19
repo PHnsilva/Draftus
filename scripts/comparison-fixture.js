@@ -78,7 +78,9 @@ export async function importPayload(payload, api, config) {
   for (const field of payload.fields) {
     let f = api.state.fields.find((v) => v.name === field.name);
     if (!f) await api.createField(p.id, field);
-    else if (field.options) await api.updateField(f, field);
+    else if (field.options && field.options.some((name) =>
+      !f.options?.some((option) => option.name === name)))
+      await api.updateField(f, field);
   }
   const resolved = {};
   for (const i of payload.issues) {
@@ -91,32 +93,39 @@ export async function importPayload(payload, api, config) {
     for (const name of i.labels ?? [])
       if (!api.state.repos[repo].labels.some((l) => l.name === name))
         await api.transport.request("POST", `/repos/${repo}/labels`, { name });
+    const found = api.state.repos[repo].issues.find((v) =>
+      v.body?.includes(`<!-- ghpo:${config.namespace}:${i.key} -->`),
+    );
+    const known = Object.fromEntries(api.state.repos[repo].issues.flatMap((issue) => {
+      const prefix = `<!-- ghpo:${config.namespace}:`;
+      const key = issue.body?.match(/<!-- ghpo:[\w-]+:([\w-]+) -->/)?.[1];
+      return key && issue.body.includes(prefix) ? [[key, issue.html_url]] : [];
+    }));
+    const body = i.body.replace(/@([a-zA-Z][\w-]*)/g, (tag, key) => known[key] ?? tag);
     const content = {
       title: i.title,
-      body: i.body,
+      body,
       type: i.type,
       labels: i.labels ?? [],
     };
-    let found = api.state.repos[repo].issues.find((v) =>
-      v.body?.includes(`<!-- ghpo:${config.namespace}:${i.key} -->`),
-    );
-    if (!found)
-      found = await api.transport.request(
+    let current = found;
+    if (!current)
+      current = await api.transport.request(
         "POST",
         `/repos/${repo}/issues`,
         content,
       );
     else if (
-      found.title !== i.title ||
-      found.body !== i.body ||
-      found.type?.name !== i.type
+      current.title !== i.title ||
+      current.body !== body ||
+      current.type?.name !== i.type
     )
-      found = await api.transport.request(
+      current = await api.transport.request(
         "PATCH",
-        `/repos/${repo}/issues/${found.number}`,
+        `/repos/${repo}/issues/${current.number}`,
         content,
       );
-    resolved[i.key] = found;
+    resolved[i.key] = current;
   }
   // Referências @key são uma conveniência de transporte, não texto gerado pelo importador.
   for (const i of payload.issues) {
@@ -167,7 +176,7 @@ export async function importPayload(payload, api, config) {
   }
   for (const view of payload.views) {
     const old = api.state.views.find((v) => v.name === view.name);
-    if (!old) await api.createView(null, p, view, api.state.fields);
+    if (!old) await api.createView(null, p, { ...view, visible: view.visible ?? [] }, api.state.fields);
     else {
       const wanted = {
         layout: view.layout,

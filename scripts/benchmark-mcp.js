@@ -91,16 +91,20 @@ const protocol = {
   profile,
   inputHash: hash(config),
   sourceHashes,
+  environmentIsolation:
+    "Codex CLI --ignore-user-config; credentials remain available; only the synthetic benchmark MCP is configured.",
   quality:
     "Títulos, objetivos, checklists, tipos, rótulos, prioridade, tamanho, Status, áreas, sprints/períodos, dependências/URLs, campos, views e agrupamentos; verificador externo ao modelo.",
   routes: {
     manual:
-      "MCP genérico com importação em lote de payload expandido e resolução de IDs/referências",
-    tool: "Mesmo MCP genérico mais project_organize, que executa o núcleo real compile/sync sobre o mesmo fixture",
+      "scenario_read, github_import_batch e result_check; o modelo recebe fatos e padrão e gera payload expandido",
+    tool: "Apenas project_organize; resultado final validado pelo verificador independente após a sessão",
   },
   limits: [
     "GitHub em memória; sem latência, autorização ou erros reais da API.",
     "Criação inicial apenas, com configuração factual já preparada igualmente para as duas rotas.",
+    "O modelo não prepara a configuração do projeto; essa etapa fica fora desta amostra.",
+    "A rota Draftus não recebe feedback do verificador independente durante a sessão; uma saída inválida reprova o par.",
     "Rota manual usa importador genérico em lote; não mede scripts arbitrários via shell, indisponível neste ambiente.",
     "Não comprova a meta original nem generaliza para todo modelo, método ou tipo de projeto.",
   ],
@@ -118,8 +122,11 @@ await writeFile(
   join(root, "input.json"),
   JSON.stringify(config, null, 2) + "\n",
 );
-const standard = `Padrão reutilizável: título [Sprint][Tamanho] título; sem primeiro prefixo se não há sprint. Corpo com <!-- ghpo:NAMESPACE:KEY -->; seções ## Objetivo, ## Planejamento (tipo, prioridade, tamanho, área, sprint e datas ISO de início/fim se houver sprint), ## Tarefas e ## Critérios de aceitação com - [ ] e fatos fornecidos; ## Dependências com @key (o importador resolve em URLs). Não invente fatos ou critérios. kind feature=>Feature,bug=>Bug,task/docs/test=>Task; impact critical=>Urgent,high=>High,normal=>Medium,low=>Low; effort small=>S,medium=>M,large=>L; defaults Task/Medium/M. Campos (dataType SINGLE_SELECT, options lista de strings): Status[Backlog,Ready,In progress,In review,Done], Priority[Urgent,High,Medium,Low], Tamanho[S,M,L], Funcionalidade[config.areas]. Se houver sprints, campo Sprint dataType ITERATION com calendar:[{name:S1,start:YYYY-MM-DD,days:N},...] calculado de start/days/count. Cada issue do payload contém key,title,body,type,priority,size,status:Backlog,area,sprint (ou null),labels,dependsOn. Views: simple=>Backlog TABLE_LAYOUT filtro vazio; kanban=>Kanban BOARD_LAYOUT columns Status filtro is:open e Por funcionalidade TABLE_LAYOUT group Funcionalidade filtro vazio; sprints=>Kanban por sprints BOARD_LAYOUT group Sprint columns Status filtro is:open, Sprints TABLE_LAYOUT group Sprint filtro vazio, Roadmap ROADMAP_LAYOUT group Sprint filtro is:open, Por funcionalidade TABLE_LAYOUT group Funcionalidade filtro vazio. Views contêm name,layout,filter,group/columns se aplicáveis; visible pode ser lista vazia neste fixture. Não duplicar recursos.\n`;
-const shared = `Teste sintético autorizado, restrito ao MCP benchmark. Não há GitHub real. Não use shell, arquivos ou ferramentas externas: os fatos estão acessíveis em scenario_read e as duas rotas têm importação genérica em lote disponível. A restrição de shell vale igualmente nas duas rotas; use batching eficientemente. Organize todas as issues/campos/relações/views e execute result_check até passar, corrigindo erros. Não altere o verificador nem a fonte. Termine com resumo curto.\n${standard}`;
+const standard = `Padrão reutilizável: título [Sprint][Tamanho] título; sem primeiro prefixo se não há sprint. Corpo com <!-- ghpo:NAMESPACE:KEY -->; seções ## Objetivo, ## Planejamento (tipo, prioridade, tamanho, área, sprint e datas ISO de início/fim se houver sprint), ## Tarefas e ## Critérios de aceitação com - [ ] e fatos fornecidos; ## Dependências com @key (o importador resolve em URLs). Não invente fatos ou critérios. kind feature=>Feature,bug=>Bug,task/docs/test=>Task; impact critical=>Urgent,high=>High,normal=>Medium,low=>Low; effort small=>S,medium=>M,large=>L; defaults Task/Medium/M. Campos (dataType SINGLE_SELECT, options lista de strings): Status[Backlog,Ready,In progress,In review,Done], Priority[Urgent,High,Medium,Low], Tamanho[S,M,L], Funcionalidade[config.areas]. Em sprints com Roadmap, inclua também Início planejado e Entrega planejada (dataType DATE; só atribua datas declaradas). Se houver sprints, campo Sprint dataType ITERATION com calendar:[{name:S1,start:YYYY-MM-DD,days:N},...] calculado de start/days/count. Cada issue do payload contém key,title,body,type,priority,size,status:Backlog,area,sprint (ou null),labels,dependsOn. Views: simple=>Backlog TABLE_LAYOUT filtro vazio; kanban=>Kanban BOARD_LAYOUT columns Status filtro is:open e Por funcionalidade TABLE_LAYOUT group Funcionalidade filtro vazio; sprints=>Kanban por sprints BOARD_LAYOUT group Sprint columns Status filtro is:open, Sprints TABLE_LAYOUT group Sprint filtro vazio, Roadmap ROADMAP_LAYOUT group Sprint filtro is:open, Por funcionalidade TABLE_LAYOUT group Funcionalidade filtro vazio. Views contêm name,layout,filter,group/columns se aplicáveis; visible pode ser lista vazia neste fixture. Não duplicar recursos.\n`;
+const prompts = {
+  manual: `Teste sintético autorizado, restrito ao MCP benchmark. Não há GitHub real. Não use shell, arquivos ou ferramentas externas. Leia os fatos com scenario_read, aplique o padrão abaixo e envie o payload completo para github_import_batch; o importador não gera texto nem aplica regras. Depois execute result_check, corrija falhas e valide novamente. Não altere o verificador nem a fonte. Termine com resumo curto.\n${standard}`,
+  tool: "Teste sintético autorizado, sem GitHub real. Aplique todo o cenário salvo chamando project_organize({apply:true}). Não crie payload manual, não leia o cenário e não use shell. Termine com resumo curto.",
+};
 const results = [];
 let stoppedReason = null;
 outer: for (let pair = 0; pair < pairs; pair++)
@@ -138,11 +145,7 @@ outer: for (let pair = 0; pair < pairs; pair++)
     const dir = join(root, `${pair}-${route}`);
     await mkdir(dir, { recursive: true });
     await writeFile(join(dir, "input.json"), JSON.stringify(config, null, 2));
-    const prompt =
-      shared +
-      (route === "tool"
-        ? "Use project_organize com apply=true; a ferramenta já contém as regras e lê a configuração salva. Depois use result_check."
-        : "Leia os fatos em scenario_read; forneça o payload completo para github_import_batch. Esse importador não aplica regras nem gera texto. Depois use result_check.");
+    const prompt = prompts[route];
     await writeFile(join(dir, "prompt.txt"), prompt);
     const server = fileURLToPath(
       new URL("./comparison-mcp.js", import.meta.url),
@@ -151,6 +154,7 @@ outer: for (let pair = 0; pair < pairs; pair++)
       "exec",
       "--json",
       "--ephemeral",
+      "--ignore-user-config",
       "--sandbox",
       "read-only",
       "--skip-git-repo-check",
@@ -162,10 +166,6 @@ outer: for (let pair = 0; pair < pairs; pair++)
       'approval_policy="never"',
       "-c",
       "notify=[]",
-      "-c",
-      "mcp_servers.node_repl.enabled=false",
-      "-c",
-      "mcp_servers.Roblox_Studio.enabled=false",
       "-c",
       `mcp_servers.benchmark.command=${JSON.stringify(process.execPath)}`,
       "-c",
@@ -216,10 +216,16 @@ outer: for (let pair = 0; pair < pairs; pair++)
       assert(usage, "Sem tokens reais reportados.");
       const saved = JSON.parse(await readFile(join(dir, "state.json"), "utf8"));
       verifyState(config, saved);
-      assert(
-        JSON.parse(await readFile(join(dir, "check.json"), "utf8")).valid,
-        "Verificação não foi executada",
-      );
+      if (route === "tool")
+        await writeFile(
+          join(dir, "check.json"),
+          JSON.stringify({ valid: true, verifier: "independent-host-check" }),
+        );
+      else
+        assert(
+          JSON.parse(await readFile(join(dir, "check.json"), "utf8")).valid,
+          "Verificação manual não foi executada",
+        );
       valid = true;
     } catch (e) {
       error = e.message;
@@ -238,6 +244,8 @@ outer: for (let pair = 0; pair < pairs; pair++)
       error,
       usage,
       totalTokens: usage ? usage.input_tokens + usage.output_tokens : null,
+      promptCharacters: prompt.length,
+      verification: route === "tool" ? "independent host verifier" : "MCP and independent host verifier",
       elapsedMs: Math.round(performance.now() - start),
       mcpCalls: calls.map((v) => v.name),
       mcpErrors: calls

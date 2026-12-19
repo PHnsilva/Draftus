@@ -25,12 +25,118 @@ test("preview não grava; aplicação e segunda aplicação são idempotentes", 
   assert.equal(api.writes.length, 0);
   const first = await sync(plan, api, options);
   assert.ok(first.actions > 0);
+  assert.ok(first.pending.some((p) => p.resource === "Roadmap"));
   assert.equal(api.state.repos["octocat/agenda"].issues.length, 4);
   const before = api.writes.length,
     second = await sync(plan, api, options);
   assert.equal(second.actions, 0);
   assert.equal(api.writes.length, before);
-  assert.ok(second.pending.some((p) => p.resource === "Roadmap"));
+  assert.ok(!second.pending.some((p) => p.resource === "Roadmap"));
+});
+test("preview em Project novo projeta opções do Status padrão sem gravá-las", async () => {
+  const { plan, api, options } = setup();
+  api.state.project = {
+    id: "PVT_existing",
+    number: 26,
+    url: "https://github.com/users/octocat/projects/26",
+  };
+  const originalOptions = [
+    { id: "todo", name: "Todo" },
+    { id: "progress", name: "In Progress" },
+    { id: "done", name: "Done" },
+  ];
+  api.state.fields.push({
+    id: "status",
+    databaseId: 4,
+    name: "Status",
+    dataType: "SINGLE_SELECT",
+    isIssueField: false,
+    options: structuredClone(originalOptions),
+  });
+
+  const preview = await sync(plan, api, { account: "octocat" });
+
+  assert.ok(preview.operations.includes("field:extend:Status"));
+  assert.ok(preview.actions > 0);
+  assert.deepEqual(api.writes, []);
+  assert.deepEqual(api.state.fields[0].options, originalOptions);
+
+  const first = await sync(plan, api, options);
+  assert.ok(first.actions > 0);
+  const statusOptions = api.state.fields.find((field) => field.name === "Status")
+    .options;
+  assert.equal(
+    statusOptions.filter((option) => option.name.toLowerCase() === "in progress")
+      .length,
+    1,
+  );
+  assert.equal((await sync(plan, api, options)).actions, 0);
+});
+test("milestone é criado uma vez, associado à issue e reaproveitado na reexecução", async () => {
+  const config = structuredClone(source);
+  config.milestones = [
+    {
+      key: "mvp",
+      title: "MVP",
+      description: "Entrega inicial",
+      dueOn: "2027-01-30",
+    },
+  ];
+  config.issues[0].milestone = "mvp";
+  const plan = compile(config),
+    api = new FakeGitHub(plan),
+    journal = emptyJournal(plan, "octocat"),
+    options = { account: "octocat", apply: true, journal };
+  const first = await sync(plan, api, options);
+  assert.ok(first.operations.includes("milestone:create:octocat/agenda:mvp"));
+  assert.equal(api.state.repos["octocat/agenda"].milestones.length, 1);
+  assert.equal(
+    api.state.repos["octocat/agenda"].issues[0].milestone.number,
+    1,
+  );
+  assert.equal((await sync(plan, api, options)).actions, 0);
+});
+test("modo por rótulos evita gravar tipo nativo e é idempotente", async () => {
+  const config = structuredClone(source);
+  config.typeMode = "labels";
+  const plan = compile(config),
+    api = new FakeGitHub(plan),
+    journal = emptyJournal(plan, "octocat"),
+    options = { account: "octocat", apply: true, journal };
+  await sync(plan, api, options);
+  const issues = api.state.repos["octocat/agenda"].issues;
+  assert.ok(issues.every((issue) => !Object.hasOwn(issue, "type")));
+  assert.ok(
+    issues.every((issue) =>
+      issue.labels.some((label) => label.name.startsWith("type:")),
+    ),
+  );
+  assert.ok(
+    api.state.views
+      .filter((view) => view.layout !== "ROADMAP_LAYOUT")
+      .every((view) => view.visibleFields.some((field) => field.name === "Labels")),
+  );
+  assert.equal((await sync(plan, api, options)).actions, 0);
+});
+test("milestone com metadados divergentes é conflito antes de qualquer escrita", async () => {
+  const config = structuredClone(source);
+  config.milestones = [
+    { key: "release", title: "Entrega", dueOn: "2027-01-30" },
+  ];
+  const plan = compile(config),
+    api = new FakeGitHub(plan);
+  api.state.repos["octocat/agenda"].milestones.push({
+    number: 7,
+    title: "Entrega",
+    description: "",
+    due_on: "2027-02-01T00:00:00Z",
+    state: "open",
+  });
+  await assert.rejects(
+    sync(plan, api, { account: "octocat", apply: true }),
+    /outra data/,
+  );
+  assert.equal(api.writes.length, 0);
 });
 test("recria o Project sem comparar campos vazios com baselines do Project removido", async () => {
   const { plan, api, options } = setup();
@@ -128,6 +234,85 @@ test("não reverte status de item existente", async () => {
     field.options.find((v) => v.name === "Done").id;
   const result = await sync(plan, api, options);
   assert.equal(result.actions, 0);
+});
+
+test("impede recriação de issue aberta ou fechada com mesmo título sem identidade explícita", async () => {
+  for (const state of ["open", "closed"]) {
+    const { plan, api, options } = setup();
+    api.state.repos["octocat/agenda"].issues.push({ id: 900, node_id: "I_existing", number: 900,
+      title: plan.issues[0].title, body: "Conteúdo humano", state, labels: [] });
+    await assert.rejects(sync(plan, api, options), /Possível duplicação/);
+    assert.deepEqual(api.writes, []);
+  }
+});
+
+test("informa conflitos de identidade em lote antes de qualquer escrita", async () => {
+  const { plan, api, options } = setup();
+  api.state.repos["octocat/agenda"].issues = plan.issues.slice(0, 2).map((i, n) => ({
+    id: 900 + n, node_id: `I_${900+n}`, number: 900+n, title: i.title, body: "Existente", labels: [],
+  }));
+  await assert.rejects(sync(plan, api, options), error => error.message.includes("#900") && error.message.includes("#901"));
+  assert.deepEqual(api.writes, []);
+});
+
+test("adoção explícita vincula a issue fechada original uma vez e preserva conteúdo e estado", async () => {
+  const input = structuredClone(source);
+  input.issues = [{ key: "original", title: "Título humano", number: 900, preserveContent: true }];
+  input.profile = "simple"; input.views = ["Backlog"];
+  const plan = compile(input), api = new FakeGitHub(plan), journal = emptyJournal(plan, "octocat");
+  api.state.repos["octocat/agenda"].issues.push({ id: 900, node_id: "I_existing", number: 900,
+    title: "Título humano", body: "Conteúdo humano", state: "closed", labels: [], type: { name: "Task" } });
+  const opts = { account: "octocat", apply: true, journal, adoptExisting: true };
+  await sync(plan, api, opts);
+  assert.equal(api.state.repos["octocat/agenda"].issues.length, 1);
+  assert.equal(api.itemList[0].content.id, "I_existing");
+  assert.equal(api.state.repos["octocat/agenda"].issues[0].state, "closed");
+  assert.ok(api.state.repos["octocat/agenda"].issues[0].body.includes("Conteúdo humano"));
+  const status = api.state.fields.find((f) => f.name === "Status");
+  assert.equal(api.itemList[0].fieldValues.nodes.find((v) => v.field.name === "Status").optionId,
+    status.options.find((o) => o.name === "Done").id);
+  assert.equal((await sync(plan, api, opts)).actions, 0);
+});
+
+test("impede cartões duplicados e rascunho com título correspondente antes de escrever", async () => {
+  const { plan, api, options } = setup();
+  await sync(plan, api, options);
+  api.itemList.push(structuredClone(api.itemList[0]));
+  const before = api.writes.length;
+  await assert.rejects(sync(plan, api, options), /cartões duplicados/);
+  assert.equal(api.writes.length, before);
+  api.itemList = [{ id: "draft", type: "DRAFT_ISSUE", content: { id: "D_1", title: plan.issues[0].title }, fieldValues: { nodes: [] } }];
+  api.state.repos["octocat/agenda"].issues = [];
+  await assert.rejects(sync(plan, api, { ...options, journal: emptyJournal(plan, "octocat") }), /Rascunho correspondente/);
+  assert.equal(api.writes.length, before);
+});
+
+test("identidade salva recupera issue ausente na listagem sem criar duplicata", async () => {
+  const { plan, api, options } = setup();
+  await sync(plan, api, options);
+  const original = api.snapshot.bind(api);
+  api.snapshot = async () => {
+    const snapshot = await original();
+    snapshot.repos["octocat/agenda"].issues = [];
+    return snapshot;
+  };
+  const before = api.writes.length;
+  assert.equal((await sync(plan, api, options)).actions, 0);
+  assert.equal(api.writes.length, before);
+  assert.equal(api.state.repos["octocat/agenda"].issues.length, 4);
+});
+
+test("cartão Done com issue aberta gera pendência sem fechamento implícito", async () => {
+  const { plan, api, options } = setup();
+  await sync(plan, api, options);
+  const issue = api.state.repos["octocat/agenda"].issues[0];
+  issue.state = "open";
+  const status = api.state.fields.find(f => f.name === "Status");
+  api.itemList.find(i => i.content.id === issue.node_id).fieldValues.nodes.find(v => v.field.name === "Status").optionId = status.options.find(o => o.name === "Done").id;
+  const r = await sync(plan, api, options);
+  assert.equal(r.actions, 0);
+  assert.ok(r.pending.some(p => p.reason.includes("issue nativa aberta")));
+  assert.equal(issue.state, "open");
 });
 test("preenche Priority nativo sem alterar definição global nem outros valores", async () => {
   const { plan, api, options } = setup();

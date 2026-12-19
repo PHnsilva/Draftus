@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-17",
+  "series": [
+    {
+      "name": "simples",
+      "samples": [
+        {
+          "pair": 0,
+          "route": "manual",
+          "totalTokens": 83145,
+          "elapsedMs": 40050
+        },
+        {
+          "pair": 0,
+          "route": "tool",
+          "totalTokens": 82568,
+          "elapsedMs": 40236
+        },
+        {
+          "pair": 1,
+          "route": "tool",
+          "totalTokens": 82524,
+          "elapsedMs": 26732
+        },
+        {
+          "pair": 1,
+          "route": "manual",
+          "totalTokens": 82966,
+          "elapsedMs": 24522
+        }
+      ]
+    },
+    {
+      "name": "sprints",
+      "samples": [
+        {
+          "pair": 0,
+          "route": "manual",
+          "totalTokens": 85093,
+          "elapsedMs": 27004
+        },
+        {
+          "pair": 0,
+          "route": "tool",
+          "totalTokens": 82930,
+          "elapsedMs": 19002
+        },
+        {
+          "pair": 1,
+          "route": "tool",
+          "totalTokens": 82979,
+          "elapsedMs": 92622
+        },
+        {
+          "pair": 1,
+          "route": "manual",
+          "totalTokens": 85042,
+          "elapsedMs": 42011
+        }
+      ]
+    }
+  ],
+  "previous": [
+    {
+      "folder": "simple-5-1797540968556",
+      "qualityPassed": false,
+      "results": [
+        {
+          "pair": 0,
+          "route": "manual",
+          "valid": false,
+          "error": "ENOENT: no such file or directory, open 'work/benchmark-conversation/simple-5-1797540968556/0-manual/initial.state.json'",
+          "totalTokens": 69465
+        }
+      ]
+    },
+    {
+      "folder": "simple-5-1797541111672",
+      "qualityPassed": false,
+      "results": [
+        {
+          "pair": 0,
+          "route": "manual",
+          "valid": false,
+          "error": "ENOENT: no such file or directory, open 'work/benchmark-conversation/simple-5-1797541111672/0-manual/initial.state.json'",
+          "totalTokens": 190470
+        }
+      ]
+    },
+    {
+      "folder": "simple-5-1797541346205",
+      "qualityPassed": true,
+      "results": [
+        {
+          "pair": 0,
+          "route": "manual",
+          "valid": true,
+          "error": null,
+          "totalTokens": 83088
+        },
+        {
+          "pair": 0,
+          "route": "tool",
+          "valid": true,
+          "error": null,
+          "totalTokens": 81904
+        },
+        {
+          "pair": 1,
+          "route": "tool",
+          "valid": true,
+          "error": null,
+          "totalTokens": 117321
+        },
+        {
+          "pair": 1,
+          "route": "manual",
+          "valid": true,
+          "error": null,
+          "totalTokens": 83263
+        }
+      ]
+    },
+    {
+      "folder": "sprints-5-1797541974282",
+      "qualityPassed": false,
+      "results": [
+        {
+          "pair": 0,
+          "route": "manual",
+          "valid": false,
+          "error": "Data inicial ausente do texto",
+          "totalTokens": 84770
+        }
+      ]
+    }
+  ]
+}

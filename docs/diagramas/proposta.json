@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Draftus - MVP local em validação",
   "environment": "Computador do usuário",
-  "summary": "CLI e MCP implementados. Integração real no Project pessoal autorizado validada. Meta de 50% de economia ainda não comprovada.",
+  "summary": "CLI e MCP implementados. Escrita em organização, milestones e métricas de fluxo validadas em teste sintético. Meta de 50% de economia ainda não comprovada.",
   "nodes": [
     {
       "id": "local",
@@ -23,7 +23,7 @@
       "parent": "local",
       "kind": "system",
       "name": "CLI e servidor MCP",
-      "responsibility": "Recebem o caminho da configuração e retornam resumos compactos.",
+      "responsibility": "Recebem planos, backlog Markdown ou configuração e retornam resumos.",
       "details": "Implementados; sem publicação ou configuração global do agente."
     },
     {
@@ -31,15 +31,15 @@
       "parent": "local",
       "kind": "container",
       "name": "Compilador e sincronizador",
-      "responsibility": "Aplicam regras, montam conteúdo e executam operações autorizadas.",
-      "details": "Núcleo determinístico; testes locais e prova real no Project autorizado."
+      "responsibility": "Aplicam regras, montam issues, sincronizam Projects e consultam fluxo sob demanda.",
+      "details": "Núcleo determinístico; escrita real validada em Project pessoal e em teste sintético de organização. Roadmap avançado e workflows têm limites de API."
     },
     {
       "id": "config",
       "parent": "local",
       "kind": "container",
       "name": "Configuração, plano e journal",
-      "responsibility": "Preservam fatos, regras do projeto, IDs e baselines locais."
+      "responsibility": "Preservam planos, identidade das issues, regras, IDs e baselines locais."
     },
     {
       "id": "auth",
@@ -54,14 +54,14 @@
     {
       "id": "github",
       "name": "GitHub Issues e Projects",
-      "responsibility": "Mantém issues, campos, sprints, relações e views do alvo autorizado."
+      "responsibility": "Mantém issues, milestones, campos, sprints, relações, views e eventos de status do alvo autorizado."
     }
   ],
   "relationships": [
     {
       "from": "pessoa",
       "to": "tool",
-      "label": "Caminho dos fatos e autorização"
+      "label": "Fatos, plano compacto e autorização"
     },
     {
       "from": "tool",
@@ -81,7 +81,7 @@
     {
       "from": "auth",
       "to": "github",
-      "label": "REST e GraphQL; integração pessoal validada"
+      "label": "REST e GraphQL; escrita e métricas testadas em organização"
     }
   ]
 }

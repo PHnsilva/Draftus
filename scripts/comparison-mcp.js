@@ -107,6 +107,11 @@ if (route === "tool")
       additionalProperties: false,
     },
   });
+if (route === "tool") {
+  const toolRouteTools = new Set(["project_organize"]);
+  for (let i = defs.length - 1; i >= 0; i--)
+    if (!toolRouteTools.has(defs[i].name)) defs.splice(i, 1);
+}
 for (const d of defs)
   d.annotations = {
     readOnlyHint: ![
@@ -142,6 +147,8 @@ for await (const line of createInterface({
     else if (m.method === "ping") result = {};
     else if (m.method === "tools/call") {
       const { name, arguments: a = {} } = m.params;
+      if (!defs.some((d) => d.name === name))
+        throw Error("Ferramenta não disponível nesta rota.");
       let value;
       if (name === "scenario_read") value = config;
       else if (name === "benchmark_reset") {
@@ -193,6 +200,7 @@ for await (const line of createInterface({
                 missing: missing.slice(0, 8),
                 extraViews,
                 ...(extraViews.length
+                  && route === "manual"
                   ? {
                       recovery:
                         "Use benchmark_reset para refazer a importação sem views indevidas.",
