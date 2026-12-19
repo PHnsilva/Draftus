@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const issues=s.state.repos[\"octocat/agenda\"].issues; const results=[]; for(const i of issues.filter(i=>[21,22,23,24,25].includes(i.number))){const labels=[...new Set([...i.labels.map(l=>l.name),\"triagem\"])]; await api.request(\"PATCH\",\"/repos/octocat/agenda/issues/\"+i.number,{labels}); results.push(i.number);} const after=await api.snapshot(); return {patched:results,issues:after.state.repos[\"octocat/agenda\"].issues.filter(i=>results.includes(i.number)).map(i=>({number:i.number,labels:i.labels.map(l=>l.name)}))};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"patched\":[21,22,23,24,25],\"issues\":[{\"number\":21,\"labels\":[\"exemplo\",\"triagem\"]},{\"number\":22,\"labels\":[\"exemplo\",\"triagem\"]},{\"number\":23,\"labels\":[\"exemplo\",\"triagem\"]},{\"number\":24,\"labels\":[\"exemplo\",\"triagem\"]},{\"number\":25,\"labels\":[\"exemplo\",\"triagem\"]}]}"
+      }
+    ],
+    "error": null
+  }
+]

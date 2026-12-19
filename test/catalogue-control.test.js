@@ -13,7 +13,28 @@ for(const feature of Object.keys(catalogue).filter(f=>!absolute.has(f)))test(`co
   const root=await mkdtemp(join(tmpdir(),"draftus-catalogue-control-"));
   try{
     const s=await catalogueSession(root,feature),f=s.fixture,p=compile(f.desired);
-    if(feature==="metrics") {
+    if(f.reconcile){
+      await s.control(`
+        const input=${JSON.stringify(f.input)},feature=${JSON.stringify(feature)},state=api.snapshot(),project=state.state.project,all=state.state.repos['octocat/agenda'].issues;
+        if(feature==='linkExisting')for(const i of input.issues)await api.addItem(project.id,all.find(v=>v.number===i.number).node_id);
+        if(feature==='projectFields')for(const item of state.itemList)for(const [name,value]of [['Priority','High'],['Tamanho','S']]){const field=state.state.fields.find(f=>f.name===name);await api.setValue(project.id,item.id,field.id,{singleSelectOptionId:field.options.find(o=>o.name===value).id});}
+        if(feature==='nativeDependencies')for(let n=1;n<input.issues.length;n++)await api.request('POST','/repos/octocat/agenda/issues/'+all[n].number+'/dependencies/blocked_by',{issue_id:all[n-1].id});
+        if(feature==='viewsPresets')for(const spec of [{name:'Backlog',layout:'TABLE_LAYOUT'},{name:'Kanban',layout:'BOARD_LAYOUT',filter:'is:open',columns:'Status'}])await api.createView(null,project,{...spec,visible:['Title','Status','Labels','Priority','Tamanho']},state.state.fields);
+        return {mode:'applied'};
+      `);
+    }else if(feature==="milestones"){
+      await s.control("const m=await api.createMilestone('octocat/agenda',{title:'Entrega inicial',description:'Agenda utilizável',dueOn:'2027-01-15'});for(const i of api.snapshot().state.repos['octocat/agenda'].issues)await api.request('PATCH','/repos/octocat/agenda/issues/'+i.number,{milestone:m.number});return {mode:'applied'};");
+    }else if(feature==="unschedule") {
+      await s.control(`
+        const s=api.snapshot(),field=s.state.fields.find(f=>f.name==='Sprint');
+        for(const issue of s.state.repos['octocat/agenda'].issues){
+          const item=s.itemList.find(i=>i.content.id===issue.node_id);
+          await api.clearValue(s.state.project.id,item.id,field.id);
+          await api.request('PATCH','/repos/octocat/agenda/issues/'+issue.number,{title:issue.title.replace(/^\\[S1\\]/,''),body:issue.body.replace(/^Sprint:.*$/m,'Sprint: Sem sprint | Funcionalidade: Agenda'),milestone:null});
+        }
+        return {mode:'applied',pending:[]};
+      `);
+    } else if(feature==="metrics") {
       await s.control(`
         const data=api.history(), events=data.histories.flatMap(h=>h.events),done=events.filter(e=>e.status==='Done');
         const median=xs=>{xs.sort((a,b)=>a-b);return xs.length%2?xs[(xs.length-1)/2]:(xs[xs.length/2-1]+xs[xs.length/2])/2;};
@@ -24,6 +45,12 @@ for(const feature of Object.keys(catalogue).filter(f=>!absolute.has(f)))test(`co
       `);
     } else if(feature==="preview")await s.control("return {mode:'preview',actions:2};");
     else {
+      if(feature==="templateCopy")await s.control(`
+        const copied=await api.request('POST','/graphql',{query:'mutation($input:CopyProjectV2Input!){copyProjectV2(input:$input){projectV2{id number url public readme}}}',variables:{input:{ownerId:'U_1',projectId:'PVT_TEMPLATE',title:facts.config.target.projectTitle,includeDraftIssues:false}}});
+        const p=copied.copyProjectV2.projectV2;
+        await api.request('POST','/graphql',{query:'mutation($input:UpdateProjectV2Input!){updateProjectV2(input:$input){projectV2{id}}}',variables:{input:{projectId:p.id,public:false,readme:p.readme+'\\n<!-- ghpo-project:'+facts.config.namespace+' -->'}}});
+        return {mode:'applied',pending:[]};
+      `);
       const existing=Object.values(f.before.state.repos).flatMap(r=>r.issues),resolved=Object.fromEntries(p.issues.filter(i=>i.preserveContent).map(i=>[i.key,existing.find(v=>v.number===i.number)]));
       const spec={fields:p.fields,views:p.views,issues:p.issues.map(i=>({key:i.key,repo:i.repo,number:i.number,...renderIssue(p,i,resolved),type:p.typeMode==="native"?i.type:null,labels:i.labels,dependsOn:i.dependsOn,
         values:{[p.fieldNames.Status]:i.preserveContent&&resolved[i.key].state==="closed"?"Done":"Backlog",[p.fieldNames.Priority]:i.priority,[p.fieldNames.Tamanho]:i.size,[p.fieldNames.Funcionalidade]:i.area,[p.fieldNames.Sprint]:i.sprint,[p.fieldNames.Peso]:i.planning.weight,[p.fieldNames["Início planejado"]]:i.planning.start,[p.fieldNames["Entrega planejada"]]:i.planning.end}}))};

@@ -1,0 +1,4 @@
+[
+  "Vou localizar o MCP benchmark e criar somente as duas views na simulação.",
+  "Criadas e verificadas as duas views `TABLE_LAYOUT`.\n\n| View | Filtro | Agrupamento |\n|---|---|---|\n| Bloqueadas | `is:open is:blocked` | Sprint |\n| Trabalho real | `is:open -label:exemplo` | Status |\n\nAmbas têm os sete campos visíveis solicitados. As 5 issues e os 8 campos existentes foram preservados. Apenas as duas views foram criadas."
+]

@@ -32,10 +32,11 @@ export async function catalogueSession(root,feature) {
       const actual=[...args.args];if(!["options","help"].includes(actual[0]))actual[1]=within(actual[1]);
       result=actual[0]==="help"?execFileSync(process.execPath,[fileURLToPath(new URL("../bin/ghpo.js",import.meta.url)),"--help"],{encoding:"utf8",windowsHide:true}):await main(actual);return result;
     }
-    const response=await dispatch({method:"tools/call",params:{name,arguments:args}},{root,initialized:true,run});
+    const response=await dispatch({method:"tools/call",params:{name,arguments:args}},{root,initialized:true,run,api:f.api});
     result=JSON.parse(response.content[0].text);return result;
   };
   const defaultCall=()=>{
+    if(f.reconcile)return ["project_reconcile",{account:"octocat",apply:true,target:f.input.target,...(feature==="viewsPresets"?{views:f.input.views}:feature==="nativeDependencies"?{issues:f.input.issues}:{numbers:f.input.issues.map(i=>i.number),...(feature==="projectFields"?{values:{Priority:"High",Tamanho:"S"}}:{})})}];
     if(feature==="options"||feature==="help")return ["draftus_cli",{args:[feature]}];
     if(feature==="init")return ["draftus_cli",{args:["init","config.json","--repo","octocat/agenda","--owner-type","user","--profile","simple"]}];
     if(feature==="add")return ["draftus_cli",{args:["add","config.json","--key","nova","--title","Registrar evento","--accept","Persistir registro"]}];
@@ -51,8 +52,15 @@ export async function catalogueSession(root,feature) {
   // compilador, renderizador, presets ou funções de organização do produto.
   // O código usado nos testes é local e controlado; não é um recurso de produção.
   const api={snapshot:()=>structuredClone(serialize(f.api)),history:()=>structuredClone(f.flowData)};
-  for(const name of ["createProject","createField","updateField","createView","addItem","setValue","clearValue"])
+  for(const name of ["createProject","createField","updateField","createView","createMilestone","addItem","setValue","clearValue"])
     api[name]=(...args)=>f.api[name](...args);
+  const fieldSpec=spec=>{
+    assert(spec&&typeof spec==="object","spec deve ser objeto.");
+    assert(spec.options===undefined||Array.isArray(spec.options)&&spec.options.every(n=>typeof n==="string"),"options deve ser lista de nomes em strings: ['Backlog','Done']; não objetos GraphQL.");
+    assert(spec.calendar===undefined||Array.isArray(spec.calendar)&&spec.calendar.every(s=>typeof s.name==="string"&&typeof s.start==="string"&&Number.isInteger(s.days)),"calendar exige objetos {name,start,days}.");
+  };
+  api.createField=(projectId,spec)=>{fieldSpec(spec);assert(typeof spec.name==="string"&&["SINGLE_SELECT","ITERATION","DATE","NUMBER"].includes(spec.dataType),"Campo exige name e dataType válidos.");return f.api.createField(projectId,spec);};
+  api.updateField=(field,spec)=>{fieldSpec(spec);return f.api.updateField(field,spec);};
   api.request=(...args)=>f.api.transport.request(...args);
   const files={read:name=>readJson(within(name)),write:(name,value)=>writeJson(within(name),value),text:name=>readFile(within(name),"utf8")};
   const hash=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");

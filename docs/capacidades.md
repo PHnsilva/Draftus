@@ -1,6 +1,6 @@
 # Cobertura do MVP e limites
 
-Estado em 19/12/2026: 160 testes locais aprovados; escrita e releitura reais em
+Estado em 19/12/2026: 197 testes locais aprovados; escrita e releitura reais em
 Project pessoal e em Project privado sintético de organização. A prova de
 organização, limpeza e limites está detalhada em `validacao.md`.
 
@@ -58,3 +58,6 @@ Fontes oficiais consultadas em 06/12/2026:
 - [Tipos pessoais](https://docs.github.com/en/rest/users/issue-types)
 - [Campos pessoais](https://docs.github.com/en/rest/users/issue-fields)
 - [GitHub CLI e autenticação](https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli)
+
+
+Retomada do catálogo: [medição completa](medicao-catalogo.md), 29 pares válidos, um cenário sem qualidade equivalente e seis consumos absolutos. 80 sessões com 8.097.977 tokens conhecidos; uma interrupção sem consumo recuperável. Transporte GitHub emulado. Sem aceite da meta geral nem otimização do produto.

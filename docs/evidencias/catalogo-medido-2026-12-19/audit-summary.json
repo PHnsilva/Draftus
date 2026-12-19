@@ -1,0 +1,211 @@
+{
+  "valid": 70,
+  "invalid": 10,
+  "totalTokens": 8097977,
+  "failedCalls": 15,
+  "comparisons": [
+    {
+      "series": "serie-2",
+      "feature": "metrics",
+      "manual": 81093,
+      "tool": 57896,
+      "reductionPercent": 28.605428335368032
+    },
+    {
+      "series": "serie-2",
+      "feature": "datesWeight",
+      "manual": 79790,
+      "tool": 100738,
+      "reductionPercent": -26.253916530893594
+    },
+    {
+      "series": "serie-3",
+      "feature": "calendarCreate",
+      "manual": 78756,
+      "tool": 131012,
+      "reductionPercent": -66.35177002387121
+    },
+    {
+      "series": "serie-3",
+      "feature": "calendarExtend",
+      "manual": 64246,
+      "tool": 64463,
+      "reductionPercent": -0.3377642187840424
+    },
+    {
+      "series": "serie-3",
+      "feature": "customRules",
+      "manual": 82433,
+      "tool": 58801,
+      "reductionPercent": 28.668130481724553
+    },
+    {
+      "series": "serie-3",
+      "feature": "adoption",
+      "manual": 124489,
+      "tool": 56274,
+      "reductionPercent": 54.79600607282571
+    },
+    {
+      "series": "serie-4",
+      "feature": "typeLabels",
+      "manual": 159298,
+      "tool": 53602,
+      "reductionPercent": 66.3511155193411
+    },
+    {
+      "series": "serie-4",
+      "feature": "customFields",
+      "manual": 227441,
+      "tool": 53517,
+      "reductionPercent": 76.4699416551985
+    },
+    {
+      "series": "serie-4",
+      "feature": "multipleRepos",
+      "manual": 140617,
+      "tool": 53608,
+      "reductionPercent": 61.8765867569355
+    },
+    {
+      "series": "serie-4",
+      "feature": "repeat",
+      "manual": 59089,
+      "tool": 58612,
+      "reductionPercent": 0.8072568498366905
+    },
+    {
+      "series": "serie-4",
+      "feature": "preview",
+      "manual": 58606,
+      "tool": 58673,
+      "reductionPercent": -0.11432276558713816
+    },
+    {
+      "series": "serie-4",
+      "feature": "recreate",
+      "manual": 180053,
+      "tool": 55778,
+      "reductionPercent": 69.02134371546155
+    },
+    {
+      "series": "serie-4",
+      "feature": "markdown",
+      "manual": 276806,
+      "tool": 53543,
+      "reductionPercent": 80.65684992377334
+    },
+    {
+      "series": "serie-4",
+      "feature": "nativePriority",
+      "manual": 59114,
+      "tool": 58953,
+      "reductionPercent": 0.2723551104645283
+    },
+    {
+      "series": "serie-4",
+      "feature": "kanban",
+      "manual": 141230,
+      "tool": 53364,
+      "reductionPercent": 62.214826878142034
+    },
+    {
+      "series": "serie-5",
+      "feature": "templates",
+      "manual": 80468,
+      "tool": 92812,
+      "reductionPercent": -15.340259482030127
+    },
+    {
+      "series": "serie-5",
+      "feature": "roadmap",
+      "manual": 285295,
+      "tool": 59417,
+      "reductionPercent": 79.17348709230797
+    },
+    {
+      "series": "serie-5",
+      "feature": "sprintProfile",
+      "manual": 286414,
+      "tool": 72458,
+      "reductionPercent": 74.7016556453246
+    },
+    {
+      "series": "serie-5",
+      "feature": "templateCopy",
+      "manual": 205021,
+      "tool": 55881,
+      "reductionPercent": 72.74376771160027
+    },
+    {
+      "series": "serie-5",
+      "feature": "customViews",
+      "manual": 79691,
+      "tool": 59040,
+      "reductionPercent": 25.913842215557594
+    },
+    {
+      "series": "serie-5",
+      "feature": "unschedule",
+      "manual": 61921,
+      "tool": 61367,
+      "reductionPercent": 0.8946883932753003
+    },
+    {
+      "series": "serie-6",
+      "feature": "creation",
+      "manual": 165518,
+      "tool": 81651,
+      "reductionPercent": 50.669413598521004
+    },
+    {
+      "series": "serie-7",
+      "feature": "milestones",
+      "manual": 58789,
+      "tool": 58906,
+      "reductionPercent": -0.19901682287501998
+    },
+    {
+      "series": "serie-7",
+      "feature": "sprints",
+      "manual": 61779,
+      "tool": 60940,
+      "reductionPercent": 1.3580666569546263
+    },
+    {
+      "series": "serie-7",
+      "feature": "projectFields",
+      "manual": 59193,
+      "tool": 58214,
+      "reductionPercent": 1.6539117801091296
+    },
+    {
+      "series": "serie-7",
+      "feature": "nativeDependencies",
+      "manual": 81596,
+      "tool": 58715,
+      "reductionPercent": 28.04181577528311
+    },
+    {
+      "series": "serie-7",
+      "feature": "viewsPresets",
+      "manual": 59067,
+      "tool": 58215,
+      "reductionPercent": 1.44242978312763
+    },
+    {
+      "series": "serie-3 + serie-4",
+      "feature": "update",
+      "manual": 78894,
+      "tool": 99058,
+      "reductionPercent": -25.558344107283194
+    },
+    {
+      "series": "serie-6 + serie-7",
+      "feature": "labels",
+      "manual": 64267,
+      "tool": 58950,
+      "reductionPercent": 8.273297337669405
+    }
+  ]
+}

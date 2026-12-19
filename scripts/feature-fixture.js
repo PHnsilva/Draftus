@@ -22,7 +22,7 @@ export async function featureFixture(feature) {
   api.writes = []; api.transport.calls = 0;
   return { api, input, before: serialize(api) };
 }
-export async function verifyFeature(feature, input, before, after) {
+export function verifyFeature(feature, input, before, after) {
   assert(isDeepStrictEqual(before.state.repos, after.state.repos), "Conteúdo ou metadados da issue foram alterados.");
   assert(isDeepStrictEqual(before.state.fields, after.state.fields), "Definição de campo foi alterada.");
   assert(isDeepStrictEqual(before.state.project, after.state.project), "Project alterado fora da tarefa.");

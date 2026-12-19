@@ -1,0 +1,416 @@
+{
+  "project": {
+    "id": "PVT_1",
+    "number": 1,
+    "url": "https://github.com/users/octocat/projects/1"
+  },
+  "fields": [
+    {
+      "name": "Title",
+      "type": "TITLE"
+    },
+    {
+      "name": "Type",
+      "type": "ISSUE_TYPE"
+    },
+    {
+      "name": "Labels",
+      "type": "LABELS"
+    },
+    {
+      "name": "Status",
+      "type": "SINGLE_SELECT"
+    },
+    {
+      "name": "Priority",
+      "type": "SINGLE_SELECT"
+    },
+    {
+      "name": "Tamanho",
+      "type": "SINGLE_SELECT"
+    },
+    {
+      "name": "Funcionalidade",
+      "type": "SINGLE_SELECT"
+    },
+    {
+      "name": "Sprint",
+      "type": "ITERATION"
+    },
+    {
+      "name": "Peso",
+      "type": "NUMBER"
+    },
+    {
+      "name": "Início planejado",
+      "type": "DATE"
+    },
+    {
+      "name": "Entrega planejada",
+      "type": "DATE"
+    }
+  ],
+  "views": [
+    {
+      "id": "27",
+      "name": "Roadmap",
+      "layout": "ROADMAP_LAYOUT",
+      "filter": "is:open",
+      "groupByFields": {
+        "nodes": [
+          {
+            "id": "21",
+            "name": "Sprint"
+          }
+        ]
+      },
+      "verticalGroupByFields": {
+        "nodes": []
+      },
+      "visibleFields": [
+        {
+          "id": "1",
+          "name": "Title"
+        },
+        {
+          "id": "4",
+          "name": "Status"
+        },
+        {
+          "id": "2",
+          "name": "Type"
+        },
+        {
+          "id": "10",
+          "name": "Priority"
+        },
+        {
+          "id": "21",
+          "name": "Sprint"
+        },
+        {
+          "id": "15",
+          "name": "Tamanho"
+        },
+        {
+          "id": "19",
+          "name": "Funcionalidade"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "number": 28,
+      "title": "[S] Entregar item 1 da agenda",
+      "type": {
+        "name": "Task"
+      }
+    },
+    {
+      "number": 30,
+      "title": "[M] Entregar item 2 da agenda",
+      "type": {
+        "name": "Feature"
+      }
+    },
+    {
+      "number": 32,
+      "title": "[S] Entregar item 3 da agenda",
+      "type": {
+        "name": "Feature"
+      }
+    },
+    {
+      "number": 34,
+      "title": "[M] Entregar item 4 da agenda",
+      "type": {
+        "name": "Task"
+      }
+    },
+    {
+      "number": 36,
+      "title": "[S] Entregar item 5 da agenda",
+      "type": {
+        "name": "Feature"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "29",
+      "content": {
+        "id": "I_28"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          },
+          {
+            "field": {
+              "name": "Peso"
+            },
+            "number": 0
+          },
+          {
+            "field": {
+              "name": "Início planejado"
+            },
+            "date": "2026-12-07"
+          },
+          {
+            "field": {
+              "name": "Entrega planejada"
+            },
+            "date": "2026-12-18"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "31",
+      "content": {
+        "id": "I_30"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "13"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "17"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          },
+          {
+            "field": {
+              "name": "Peso"
+            },
+            "number": 1
+          },
+          {
+            "field": {
+              "name": "Início planejado"
+            },
+            "date": "2026-12-07"
+          },
+          {
+            "field": {
+              "name": "Entrega planejada"
+            },
+            "date": "2026-12-18"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "33",
+      "content": {
+        "id": "I_32"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          },
+          {
+            "field": {
+              "name": "Peso"
+            },
+            "number": 2
+          },
+          {
+            "field": {
+              "name": "Início planejado"
+            },
+            "date": "2026-12-07"
+          },
+          {
+            "field": {
+              "name": "Entrega planejada"
+            },
+            "date": "2026-12-18"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "35",
+      "content": {
+        "id": "I_34"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "13"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "17"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          },
+          {
+            "field": {
+              "name": "Peso"
+            },
+            "number": 3
+          },
+          {
+            "field": {
+              "name": "Início planejado"
+            },
+            "date": "2026-12-07"
+          },
+          {
+            "field": {
+              "name": "Entrega planejada"
+            },
+            "date": "2026-12-18"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "37",
+      "content": {
+        "id": "I_36"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          },
+          {
+            "field": {
+              "name": "Peso"
+            },
+            "number": 4
+          },
+          {
+            "field": {
+              "name": "Início planejado"
+            },
+            "date": "2026-12-07"
+          },
+          {
+            "field": {
+              "name": "Entrega planejada"
+            },
+            "date": "2026-12-18"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    }
+  ]
+}

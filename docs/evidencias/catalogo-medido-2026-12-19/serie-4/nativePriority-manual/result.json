@@ -1,0 +1,72 @@
+[
+  [
+    {
+      "issue_field_id": 999,
+      "single_select_option": {
+        "name": "Preservado"
+      }
+    },
+    {
+      "issue_field_id": 500,
+      "single_select_option": {
+        "name": "High"
+      }
+    }
+  ],
+  [
+    {
+      "issue_field_id": 999,
+      "single_select_option": {
+        "name": "Preservado"
+      }
+    },
+    {
+      "issue_field_id": 500,
+      "single_select_option": {
+        "name": "Medium"
+      }
+    }
+  ],
+  [
+    {
+      "issue_field_id": 999,
+      "single_select_option": {
+        "name": "Preservado"
+      }
+    },
+    {
+      "issue_field_id": 500,
+      "single_select_option": {
+        "name": "High"
+      }
+    }
+  ],
+  [
+    {
+      "issue_field_id": 999,
+      "single_select_option": {
+        "name": "Preservado"
+      }
+    },
+    {
+      "issue_field_id": 500,
+      "single_select_option": {
+        "name": "Medium"
+      }
+    }
+  ],
+  [
+    {
+      "issue_field_id": 999,
+      "single_select_option": {
+        "name": "Preservado"
+      }
+    },
+    {
+      "issue_field_id": 500,
+      "single_select_option": {
+        "name": "High"
+      }
+    }
+  ]
+]

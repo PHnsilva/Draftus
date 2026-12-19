@@ -1,0 +1,28 @@
+[
+  {
+    "turn": 0,
+    "valid": false,
+    "error": "Operação fora da funcionalidade.",
+    "usage": {
+      "totalTokens": 57402,
+      "inputTokens": 57095,
+      "cachedInputTokens": 51610,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 307,
+      "reasoningOutputTokens": 101
+    }
+  },
+  {
+    "turn": 1,
+    "valid": false,
+    "error": "Operação fora da funcionalidade.",
+    "usage": {
+      "totalTokens": 124328,
+      "inputTokens": 123610,
+      "cachedInputTokens": 115021,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 718,
+      "reasoningOutputTokens": 299
+    }
+  }
+]

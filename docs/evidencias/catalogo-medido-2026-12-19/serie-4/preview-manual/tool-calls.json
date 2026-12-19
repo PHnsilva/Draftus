@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const repo=s.state.repos[facts.config.target.repositories[0]]; const labels=new Set(repo.labels.map(x=>x.name)); const missing=new Set(facts.config.issues.flatMap(i=>i.labels||[]).filter(x=>!labels.has(x))); const updates=facts.config.issues.filter(i=>{const existing=repo.issues.find(x=>x.body.includes('ghpo:'+facts.config.namespace+':'+i.key));return existing && (i.labels||[]).some(l=>!existing.labels.some(x=>x.name===l));}); return {mode:'preview',actions:missing.size+updates.length};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"preview\",\"actions\":2}"
+      }
+    ],
+    "error": null
+  }
+]

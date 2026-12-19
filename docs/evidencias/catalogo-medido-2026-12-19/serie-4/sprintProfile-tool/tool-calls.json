@@ -1,0 +1,19 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact",
+      "apply": true
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":48,\"issues\":5,\"pending\":[{\"resource\":\"Roadmap\",\"reason\":\"Conferir datas e marcadores do Roadmap na interface ou usar template configurado.\"}]}"
+      }
+    ],
+    "error": null
+  }
+]

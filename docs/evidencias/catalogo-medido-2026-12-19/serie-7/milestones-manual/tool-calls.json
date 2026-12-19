@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const m = await api.createMilestone('octocat/agenda',{title:'Entrega inicial',description:'Agenda utilizável',dueOn:'2027-01-15'}); const results=[]; for (const n of [21,22,23,24,25]) { await api.request('PATCH','/repos/octocat/agenda/issues/'+n,{milestone:m.number}); results.push(n); } return {milestone:m.number,issues:results};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"milestone\":1,\"issues\":[21,22,23,24,25]}"
+      }
+    ],
+    "error": null
+  }
+]

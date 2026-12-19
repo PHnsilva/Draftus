@@ -1,0 +1,4 @@
+[
+  "Vou usar exclusivamente o MCP benchmark para atualizar as cinco issues sintéticas e conferir os campos alterados.",
+  "As cinco issues sintéticas [#26–#30](https://github.com/octocat/agenda/issues) foram movidas para **S2**.\n\n- Campo nativo Sprint atualizado para `iterationId 23`.\n- Prefixos alterados de `[S1]` para `[S2]`.\n- Período atualizado para **2026-12-21 a 2027-01-03**.\n- Demais conteúdos preservados.\n\nAlterações verificadas pelo MCP benchmark."
+]

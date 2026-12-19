@@ -1,0 +1,25 @@
+[
+  {
+    "tool": "draftus_cli",
+    "status": "completed",
+    "arguments": {
+      "args": [
+        "add",
+        "config.json",
+        "--key",
+        "nova",
+        "--title",
+        "Registrar evento",
+        "--accept",
+        "Persistir registro"
+      ]
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"added\":\"nova\",\"issues\":1}"
+      }
+    ],
+    "error": null
+  }
+]

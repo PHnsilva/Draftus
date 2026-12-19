@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const field=s.state.fields.find(f=>f.name===\"Sprint\"); if(!field) throw Error(\"Sprint ausente\"); const {start,days,count}=facts.config.sprints; const calendar=Array.from({length:count},(_,i)=>({name:\"S\"+(i+1),start:new Date(Date.parse(start+\"T00:00:00Z\")+i*days*86400000).toISOString().slice(0,10),days})); await api.updateField(field,{calendar}); const after=await api.snapshot(); const f=after.state.fields.find(x=>x.id===field.id); return {calendar:f.configuration,issues:after.itemList.length};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"calendar\":{\"duration\":14,\"startDate\":\"2026-12-07\",\"iterations\":[{\"id\":\"22\",\"title\":\"S1\",\"startDate\":\"2026-12-07\",\"duration\":14},{\"id\":\"34\",\"title\":\"S2\",\"startDate\":\"2026-12-21\",\"duration\":14}],\"completedIterations\":[]},\"issues\":5}"
+      }
+    ],
+    "error": null
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "n": 0,
+  "state": {
+    "viewer": "octocat",
+    "owner": {
+      "node_id": "U_1"
+    },
+    "project": null,
+    "fields": [],
+    "views": [],
+    "types": [
+      {
+        "name": "Task",
+        "is_enabled": true
+      },
+      {
+        "name": "Feature",
+        "is_enabled": true
+      },
+      {
+        "name": "Bug",
+        "is_enabled": true
+      }
+    ],
+    "repos": {
+      "octocat/agenda": {
+        "meta": {},
+        "issues": [],
+        "labels": [],
+        "milestones": []
+      }
+    }
+  },
+  "itemList": [],
+  "deps": [],
+  "writes": []
+}

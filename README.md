@@ -22,6 +22,7 @@ produção e sem chamadas a modelos dentro da ferramenta.
 - [Organização, vínculos e tokens por etapa](docs/fluxo-completo.md)
 - [Medição isolada por funcionalidade](docs/medicao-por-funcao.md)
 - [Matriz completa de funcionalidades e estado das medições](docs/matriz-funcionalidades.md)
+- [Retomada: tokens medidos no catálogo inteiro](docs/medicao-catalogo.md)
 - [Comparação de tokens com evidências auditáveis](docs/comparacao-tokens.md)
 - [Relatório da comparação em PDF](docs/comparacao-tokens.pdf)
 - [Manual em PDF](docs/manual.pdf)

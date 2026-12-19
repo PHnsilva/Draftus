@@ -1,0 +1,48 @@
+{
+  "views": [
+    {
+      "id": "32",
+      "name": "Backlog",
+      "layout": "TABLE_LAYOUT",
+      "filter": "",
+      "groupByFields": {
+        "nodes": []
+      },
+      "verticalGroupByFields": {
+        "nodes": []
+      },
+      "visibleFields": [
+        {
+          "id": "1",
+          "name": "Title"
+        },
+        {
+          "id": "4",
+          "name": "Status"
+        },
+        {
+          "id": "2",
+          "name": "Type"
+        },
+        {
+          "id": "10",
+          "name": "Priority"
+        },
+        {
+          "id": "15",
+          "name": "Tamanho"
+        },
+        {
+          "id": "19",
+          "name": "Funcionalidade"
+        }
+      ]
+    }
+  ],
+  "items": 5,
+  "project": {
+    "id": "PVT_1",
+    "number": 1,
+    "url": "https://github.com/users/octocat/projects/1"
+  }
+}

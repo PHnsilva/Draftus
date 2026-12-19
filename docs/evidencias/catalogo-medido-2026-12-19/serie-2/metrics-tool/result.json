@@ -1,0 +1,48 @@
+{
+  "project": {
+    "number": 1,
+    "title": "Agenda",
+    "url": "https://github.com/users/octocat/projects/1"
+  },
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "assumptions": {
+    "activeStatuses": [
+      "In progress"
+    ],
+    "doneStatuses": [
+      "Done"
+    ]
+  },
+  "metrics": {
+    "items": 5,
+    "workInProgress": 2,
+    "completionTransitions": 3,
+    "completionsByMonth": {
+      "2026-12": 3
+    },
+    "medianCycleTimeDays": 5,
+    "medianLeadTimeDays": 7,
+    "medianWipAgeDays": 16,
+    "oldestWipAgeDays": 16,
+    "currentItemsByStatus": {
+      "Done": 3,
+      "In progress": 2
+    },
+    "transitions": {
+      "Backlog → In progress": 5,
+      "In progress → Done": 3
+    }
+  },
+  "coverage": {
+    "issuesWithStatusHistory": 5,
+    "issuesWithoutHistory": 0,
+    "issuesWithoutStatus": 0,
+    "activeIssuesWithoutAgeStart": 0,
+    "doneIssuesWithoutHistory": 0,
+    "doneIssuesWithStatusMismatch": 0,
+    "historiesOver100Events": 0,
+    "nonIssueItemsIgnored": 0,
+    "complete": true
+  },
+  "apiCalls": 3
+}

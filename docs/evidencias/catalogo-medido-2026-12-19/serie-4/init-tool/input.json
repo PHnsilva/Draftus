@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "namespace": "comparison-simple-5",
+  "target": {
+    "owner": "octocat",
+    "ownerType": "user",
+    "repositories": [
+      "octocat/agenda"
+    ]
+  },
+  "profile": "simple",
+  "dependencies": false,
+  "areas": [
+    "Agenda"
+  ],
+  "issues": []
+}

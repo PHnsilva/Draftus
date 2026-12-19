@@ -5,6 +5,8 @@ import {sync,emptyJournal} from "../src/sync.js";
 import {summarizeFlow} from "../src/metrics.js";
 import {scenario,serialize} from "./comparison-fixture.js";
 import {FakeGitHub} from "../test/fake-github.js";
+import {verifyOperation} from "./operation-fixture.js";
+import {verifyFeature} from "./feature-fixture.js";
 
 export const catalogue = {
   init:"Criar configuração local por finalidade, sem publicar ou criar recursos remotos",
@@ -32,9 +34,28 @@ export const catalogue = {
   nativePriority:"Preencher Priority nativo da issue preservando outros campos globais",
   roadmap:"Criar layout Roadmap, campos de datas e valores explícitos",
   metrics:"Consultar throughput, ciclo, lead, envelhecimento e cobertura sob demanda",
+  customViews:"Criar views por presets com nomes/filtros próprios: Bloqueadas (Dependências) agrupada por Sprint e Trabalho real (Evolução do acervo) agrupada por Status, preservando as issues",
+  unschedule:"Remover alocação de sprint e associação ao milestone das cinco issues; atualizar prefixos/corpos, preservar milestone, calendário, views e demais dados",
+  templateCopy:"Recriar Project a partir do template autorizado PVT_TEMPLATE, preservando README e cinco issues existentes; cópia privada, marcador de namespace, sem rascunhos, vínculos e campos repostos",
+  creation:"Criar cinco issues completas com conteúdo, tipo nativo, rótulos, links e campos em Project já estruturado",
+  labels:"Acrescentar triagem às cinco issues existentes sem perder rótulos ou conteúdo",
+  milestones:"Criar e associar milestone Entrega inicial, descrição Agenda utilizável e vencimento 2027-01-15 às cinco issues",
+  sprints:"Mover as cinco issues de S1 para S2 nos campos nativos e atualizar prefixos/períodos no conteúdo",
+  linkExisting:"Vincular as cinco issues existentes ao Project preservando todo o restante",
+  projectFields:"Preencher Priority=High e Tamanho=S nos cinco cartões, preservando conteúdo e outros campos",
+  nativeDependencies:"Aplicar cadeia nativa t1 bloqueia t2, t2 bloqueia t3, t3 bloqueia t4, t4 bloqueia t5, sem reescrever issues",
+  viewsPresets:"Criar Backlog TABLE_LAYOUT e Kanban BOARD_LAYOUT columns Status filter is:open; visible Title,Status,Labels,Priority,Tamanho; não alterar outros recursos",
 };
 
 class MatrixGitHub extends FakeGitHub {
+  async request(method,path,body) {
+    const match=path.match(/^\/repos\/([^/]+\/[^/]+)\/issues\/(\d+)$/);
+    if(method==="PATCH"&&match&&body.labels===undefined){
+      const issue=this.state.repos[match[1]].issues.find(i=>i.number===Number(match[2]));
+      body={...body,labels:issue.labels.map(l=>l.name)};
+    }
+    return super.request(method,path,body);
+  }
   async updateField(field,spec) {
     await super.updateField(field,spec);
     const current=this.state.fields.find(f=>f.id===field.id);
@@ -46,7 +67,20 @@ class MatrixGitHub extends FakeGitHub {
 const fresh = new Set(["kanban","sprintProfile","typeLabels","customFields","multipleRepos","markdown","templates","roadmap"]);
 export async function catalogueFixture(feature) {
   assert(Object.hasOwn(catalogue,feature),"Caso desconhecido.");
-  const initial=scenario(5,feature==="sprintProfile"?"sprints":feature==="kanban"?"kanban":"simple");
+  if(feature==="templateCopy")return (await import("./template-fixture.js")).templateFixture();
+  const operationNames={creation:"creation",labels:"labels",milestones:"milestones",sprints:"sprints"};
+  if(operationNames[feature]){
+    const f=await (await import("./operation-fixture.js")).operationFixture(operationNames[feature]);
+    Object.setPrototypeOf(f.api,MatrixGitHub.prototype);
+    return {...f,before:structuredClone(f.before),feature,now:"2026-12-19T00:00:00Z"};
+  }
+  const reconcileNames={linkExisting:"link",projectFields:"field",nativeDependencies:"dependency",viewsPresets:"view"};
+  if(reconcileNames[feature]){
+    const f=await (await import("./feature-fixture.js")).featureFixture(reconcileNames[feature]);
+    Object.setPrototypeOf(f.api,MatrixGitHub.prototype);
+    return {...f,before:structuredClone(f.before),feature,reconcile:true,desired:scenario(5,"simple"),now:"2026-12-19T00:00:00Z"};
+  }
+  const initial=scenario(5,["sprintProfile","unschedule"].includes(feature)?"sprints":feature==="kanban"?"kanban":"simple");
   initial.dependencies=false;initial.issues.forEach(i=>delete i.dependsOn);
   if(["init","add"].includes(feature)) initial.issues=[];
   if(feature==="multipleRepos") {
@@ -59,7 +93,14 @@ export async function catalogueFixture(feature) {
     initial.flow={activeStatuses:["Em execução"],doneStatuses:["Concluído"]};
   }
   if(feature==="calendarExtend")initial.sprints={start:"2026-12-07",days:14,count:1};
+  if(feature==="customViews")initial.sprints={start:"2026-12-07",days:14,count:2};
+  if(feature==="unschedule"){
+    initial.milestones=[{key:"release",title:"Entrega inicial"}];
+    initial.issues.forEach(i=>{i.sprint="S1";i.milestone="release";});
+  }
   const desired=structuredClone(initial);
+  if(feature==="unschedule")desired.issues.forEach(i=>{i.sprint=null;i.milestone=null;});
+  if(feature==="customViews")desired.views=[{preset:"Dependências",name:"Bloqueadas",filter:"is:open is:blocked"},{preset:"Evolução do acervo",name:"Trabalho real",filter:"is:open -label:exemplo"}];
   if(feature==="datesWeight"||feature==="roadmap")desired.issues.forEach((i,n)=>{i.planning={weight:n,start:"2026-12-07",end:"2026-12-18"};});
   if(feature==="roadmap") {desired.sprints={start:"2026-12-07",days:14,count:2};desired.views=["Roadmap"];}
   if(feature==="calendarCreate"||feature==="calendarExtend")desired.sprints={start:"2026-12-07",days:14,count:2};
@@ -80,6 +121,7 @@ export async function catalogueFixture(feature) {
   if(!fresh.has(feature)&&!["init","add","plan","show","options","help"].includes(feature))
     await sync(seed,api,{account:"octocat",apply:true,journal});
   if(feature==="preview")desired.issues[0].labels.push("triagem");
+  if(feature==="customViews")api.state.views=[];
   if(feature==="recreate") {
     api.state.project=null;api.state.fields=[];api.state.views=[];api.itemList=[];
   }
@@ -127,7 +169,17 @@ export function metricData() {
 
 // Compara os efeitos declarados e invariantes. Não é uma medição de tokens.
 export function verifyCatalogue(fixture,after,result,files={}) {
-  const {feature,desired,before}=fixture;
+  const {feature,desired}=fixture;
+  // O transporte JSON elimina propriedades undefined. Compare no mesmo formato
+  // persistido, tanto em testes locais como nos eventos de sessões do Codex.
+  const before=JSON.parse(JSON.stringify(fixture.before));
+  after=JSON.parse(JSON.stringify(after));
+  if(["creation","labels","milestones","sprints"].includes(feature)){
+    // Validação equivalente aos casos originais, com transporte JSON normalizado.
+    // A função é carregada estaticamente abaixo para manter o verificador síncrono.
+    return verifyOperation(feature,desired,before,after);
+  }
+  if(fixture.reconcile)return verifyFeature(fixture.input.views.length?"view":feature==="linkExisting"?"link":feature==="projectFields"?"field":"dependency",fixture.input,before,after);
   if(["init","add","plan","show","options","help"].includes(feature)) {
     assert(isDeepStrictEqual(before,after),"Comando local alterou recursos remotos.");
     if(feature==="init") {
@@ -181,6 +233,7 @@ export function verifyCatalogue(fixture,after,result,files={}) {
     if(plan.typeMode==="native")assert(issue.type?.name===i.type,"Tipo nativo divergente.");
     assert(i.labels.every(n=>issue.labels.some(l=>l.name===n)),"Rótulo ausente.");
     const item=after.itemList.find(v=>v.content.id===issue.node_id);assert(item,"Vínculo nativo ausente.");
+    if(feature==="unschedule")assert(issue.milestone===null&&!item.fieldValues.nodes.some(v=>v.field.name===plan.fieldNames.Sprint)&&issue.body.includes("Sem sprint"),"Sprint/milestone não desalocados.");
     for(const [logical,value] of Object.entries({Status:feature==="adoption"&&issue.state==="closed"?"Done":"Backlog",Priority:i.priority,Tamanho:i.size,Funcionalidade:i.area,Sprint:i.sprint,Peso:i.planning.weight,"Início planejado":i.planning.start,"Entrega planejada":i.planning.end})) {
       if(value===null||value===undefined||value==="")continue;
       const name=plan.fieldNames[logical],field=actual.fields.find(f=>f.name===name);assert(field,`Campo ausente ${name}`);
@@ -205,6 +258,10 @@ export function verifyCatalogue(fixture,after,result,files={}) {
   if(feature==="calendarExtend") for(const old of before.state.fields.find(f=>f.name==="Sprint").configuration.iterations)
     assert(actual.fields.find(f=>f.name==="Sprint").configuration.iterations.some(v=>isDeepStrictEqual(v,old)),"Iteração existente alterada.");
   if(feature==="repeat")assert(after.writes.length===0,"Reexecução escreveu.");
-  if(feature==="roadmap")assert(result.pending.some(p=>/Roadmap/.test(p.reason)),"Limitação avançada de Roadmap ocultada.");
+  if(feature==="roadmap")assert(Array.isArray(result.pending)&&result.pending.some(p=>/Roadmap/i.test((p.resource??"")+" "+p.reason)),"Limitação avançada de Roadmap não registrada nas observações.");
+  if(feature==="templateCopy"){
+    assert(actual.project.public===false&&actual.project.readme===`Template genérico de agenda\n<!-- ghpo-project:${plan.namespace} -->`,"Cópia privada/README divergente.");
+    assert(after.writes.includes("graphql:copyProjectV2")&&after.writes.includes("graphql:updateProjectV2"),"Contrato nativo de cópia não usado.");
+  }
   return true;
 }

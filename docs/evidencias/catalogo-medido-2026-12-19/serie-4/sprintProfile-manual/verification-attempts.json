@@ -1,0 +1,28 @@
+[
+  {
+    "turn": 0,
+    "valid": false,
+    "error": "Definição divergente Início planejado",
+    "usage": {
+      "totalTokens": 247773,
+      "inputTokens": 245475,
+      "cachedInputTokens": 234711,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2298,
+      "reasoningOutputTokens": 398
+    }
+  },
+  {
+    "turn": 1,
+    "valid": false,
+    "error": "Definição divergente Entrega planejada",
+    "usage": {
+      "totalTokens": 393088,
+      "inputTokens": 390032,
+      "cachedInputTokens": 373657,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 3056,
+      "reasoningOutputTokens": 652
+    }
+  }
+]

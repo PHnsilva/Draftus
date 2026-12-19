@@ -1,0 +1,51 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"preview\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":1,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact",
+      "apply": true
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":1,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"preview\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":0,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  }
+]

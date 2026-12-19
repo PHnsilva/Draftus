@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s = await api.snapshot(); const p = s.state.project; if (p.id !== 'PVT_1') throw Error('Project inesperado'); const issues = s.state.repos['octocat/agenda'].issues; const nums = [21,22,23,24,25]; const targets = nums.map(n => {const i = issues.find(x => x.number === n); if (!i?.node_id) throw Error('Issue ausente '+n); return i;}); const results = []; for (const i of targets) {const r = await api.addItem(p.id,i.node_id); results.push({number:i.number,result:r});} const after = await api.snapshot(); return {results,items:after.itemList};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"results\":[{\"number\":21,\"result\":{\"id\":\"32\",\"content\":{\"id\":\"I_21\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}}},{\"number\":22,\"result\":{\"id\":\"33\",\"content\":{\"id\":\"I_22\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}}},{\"number\":23,\"result\":{\"id\":\"34\",\"content\":{\"id\":\"I_23\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}}},{\"number\":24,\"result\":{\"id\":\"35\",\"content\":{\"id\":\"I_24\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}}},{\"number\":25,\"result\":{\"id\":\"36\",\"content\":{\"id\":\"I_25\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}}}],\"items\":[{\"id\":\"32\",\"content\":{\"id\":\"I_21\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"33\",\"content\":{\"id\":\"I_22\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"34\",\"content\":{\"id\":\"I_23\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"35\",\"content\":{\"id\":\"I_24\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"36\",\"content\":{\"id\":\"I_25\"},\"fieldValues\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false}}}]}"
+      }
+    ],
+    "error": null
+  }
+]

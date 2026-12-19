@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const c=facts.config; const actions=[]; const p=s.state.project.id; const fields=s.state.fields; const repo=c.target.repositories[0]; for(const x of c.issues){const priority=x.priority??c.rules?.priorityByImpact?.[x.impact]??({high:'High',normal:'Medium',critical:'Urgent',low:'Low'})[x.impact];const size=x.size??c.rules?.sizeByEffort?.[x.effort]??({small:'S',medium:'M',large:'L'})[x.effort];const type=({feature:'Feature',bug:'Bug'})[x.kind]??'Task';const issue=s.state.repos[repo].issues.find(i=>i.body?.includes('<!-- ghpo:'+c.namespace+':'+x.key+' -->'));if(!issue) throw Error('Issue ausente '+x.key); const title='['+size+'] '+x.title; let body=issue.body.replace(/Tipo: [^\\n]*\\| Prioridade: [^\\n]*\\| Tamanho: [^\\n]*/, 'Tipo: '+type+' | Prioridade: '+priority+' | Tamanho: '+size); if(title!==issue.title||body!==issue.body){actions.push({issue:issue.number,action:'updateIssue',title,priority,size});await api.request('PATCH','/repos/'+repo+'/issues/'+issue.number,{title,body});}const item=s.itemList.find(i=>i.content.id===issue.node_id); for(const [name,val] of [['Priority',priority],['Tamanho',size]]){const f=fields.find(f=>f.name===name);const opt=f.options.find(o=>o.name===val);const old=item.fieldValues.nodes.find(v=>v.field.name===name);if(old?.optionId!==opt.id){actions.push({issue:issue.number,action:'setValue',field:name,value:val});await api.setValue(p,item.id,f.id,{singleSelectOptionId:opt.id});}}}return {mode:'applied',actions};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"actions\":[{\"issue\":21,\"action\":\"updateIssue\",\"title\":\"[L] Entregar item 1 da agenda\",\"priority\":\"Urgent\",\"size\":\"L\"},{\"issue\":21,\"action\":\"setValue\",\"field\":\"Priority\",\"value\":\"Urgent\"},{\"issue\":21,\"action\":\"setValue\",\"field\":\"Tamanho\",\"value\":\"L\"},{\"issue\":22,\"action\":\"updateIssue\",\"title\":\"[S] Entregar item 2 da agenda\",\"priority\":\"Low\",\"size\":\"S\"},{\"issue\":22,\"action\":\"setValue\",\"field\":\"Priority\",\"value\":\"Low\"},{\"issue\":22,\"action\":\"setValue\",\"field\":\"Tamanho\",\"value\":\"S\"},{\"issue\":23,\"action\":\"updateIssue\",\"title\":\"[L] Entregar item 3 da agenda\",\"priority\":\"Urgent\",\"size\":\"L\"},{\"issue\":23,\"action\":\"setValue\",\"field\":\"Priority\",\"value\":\"Urgent\"},{\"issue\":23,\"action\":\"setValue\",\"field\":\"Tamanho\",\"value\":\"L\"},{\"issue\":25,\"action\":\"updateIssue\",\"title\":\"[L] Entregar item 5 da agenda\",\"priority\":\"Urgent\",\"size\":\"L\"},{\"issue\":25,\"action\":\"setValue\",\"field\":\"Priority\",\"value\":\"Urgent\"},{\"issue\":25,\"action\":\"setValue\",\"field\":\"Tamanho\",\"value\":\"L\"}]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot();return {issues:s.state.repos['octocat/agenda'].issues.map(i=>({number:i.number,title:i.title,planning:i.body.split('\\n').find(l=>l.startsWith('Tipo:'))})),values:s.itemList.map(i=>({content:i.content.id,values:i.fieldValues.nodes.filter(v=>['Priority','Tamanho'].includes(v.field.name)).map(v=>({field:v.field.name,optionId:v.optionId}))}))};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"issues\":[{\"number\":21,\"title\":\"[L] Entregar item 1 da agenda\",\"planning\":\"Tipo: Task | Prioridade: Urgent | Tamanho: L\"},{\"number\":22,\"title\":\"[S] Entregar item 2 da agenda\",\"planning\":\"Tipo: Feature | Prioridade: Low | Tamanho: S\"},{\"number\":23,\"title\":\"[L] Entregar item 3 da agenda\",\"planning\":\"Tipo: Feature | Prioridade: Urgent | Tamanho: L\"},{\"number\":24,\"title\":\"[M] Entregar item 4 da agenda\",\"planning\":\"Tipo: Task | Prioridade: Medium | Tamanho: M\"},{\"number\":25,\"title\":\"[L] Entregar item 5 da agenda\",\"planning\":\"Tipo: Feature | Prioridade: Urgent | Tamanho: L\"}],\"values\":[{\"content\":\"I_21\",\"values\":[{\"field\":\"Priority\",\"optionId\":\"11\"},{\"field\":\"Tamanho\",\"optionId\":\"18\"}]},{\"content\":\"I_22\",\"values\":[{\"field\":\"Priority\",\"optionId\":\"14\"},{\"field\":\"Tamanho\",\"optionId\":\"16\"}]},{\"content\":\"I_23\",\"values\":[{\"field\":\"Priority\",\"optionId\":\"11\"},{\"field\":\"Tamanho\",\"optionId\":\"18\"}]},{\"content\":\"I_24\",\"values\":[{\"field\":\"Priority\",\"optionId\":\"13\"},{\"field\":\"Tamanho\",\"optionId\":\"17\"}]},{\"content\":\"I_25\",\"values\":[{\"field\":\"Priority\",\"optionId\":\"11\"},{\"field\":\"Tamanho\",\"optionId\":\"18\"}]}]}"
+      }
+    ],
+    "error": null
+  }
+]

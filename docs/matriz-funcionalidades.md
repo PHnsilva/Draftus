@@ -1,5 +1,7 @@
 # Matriz de funcionalidades e consumo do Draftus
 
+Atualização: a franquia liberou. [Resultados da retomada](medicao-catalogo.md): 29 pares válidos, um cenário sem qualidade equivalente e seis medições absolutas. As seções abaixo preservam o inventário e bloqueio anterior como histórico.
+
 Revisão de 19/12/2026. Inventário do código e das interfaces desta branch, com
 160 testes locais aprovados, registrados em `validacao.md`. A ampliação altera somente testes,
 instrumentação e documentação; não otimiza as funcionalidades do produto.

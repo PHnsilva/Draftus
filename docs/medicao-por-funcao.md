@@ -1,5 +1,7 @@
 # Medição de tokens por funcionalidade
 
+Rodada posterior: [catálogo medido](medicao-catalogo.md), com controle por código. As interfaces e recortes diferem deste estudo; a mudança de percentuais não representa otimização do produto.
+
 Em 19/12/2026, foram comparadas oito funcionalidades: quatro da reconciliação e
 quatro de organização. **Não há economia relevante e consistente comprovada nesta
 matriz.** A mudança de sprint teve economia pontual de 0,18%; as demais operações

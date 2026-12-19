@@ -1,0 +1,96 @@
+{
+  "issues": [
+    {
+      "number": 21,
+      "title": "[L] Entregar item 1 da agenda",
+      "planning": "Tipo: Task | Prioridade: Urgent | Tamanho: L"
+    },
+    {
+      "number": 22,
+      "title": "[S] Entregar item 2 da agenda",
+      "planning": "Tipo: Feature | Prioridade: Low | Tamanho: S"
+    },
+    {
+      "number": 23,
+      "title": "[L] Entregar item 3 da agenda",
+      "planning": "Tipo: Feature | Prioridade: Urgent | Tamanho: L"
+    },
+    {
+      "number": 24,
+      "title": "[M] Entregar item 4 da agenda",
+      "planning": "Tipo: Task | Prioridade: Medium | Tamanho: M"
+    },
+    {
+      "number": 25,
+      "title": "[L] Entregar item 5 da agenda",
+      "planning": "Tipo: Feature | Prioridade: Urgent | Tamanho: L"
+    }
+  ],
+  "values": [
+    {
+      "content": "I_21",
+      "values": [
+        {
+          "field": "Priority",
+          "optionId": "11"
+        },
+        {
+          "field": "Tamanho",
+          "optionId": "18"
+        }
+      ]
+    },
+    {
+      "content": "I_22",
+      "values": [
+        {
+          "field": "Priority",
+          "optionId": "14"
+        },
+        {
+          "field": "Tamanho",
+          "optionId": "16"
+        }
+      ]
+    },
+    {
+      "content": "I_23",
+      "values": [
+        {
+          "field": "Priority",
+          "optionId": "11"
+        },
+        {
+          "field": "Tamanho",
+          "optionId": "18"
+        }
+      ]
+    },
+    {
+      "content": "I_24",
+      "values": [
+        {
+          "field": "Priority",
+          "optionId": "13"
+        },
+        {
+          "field": "Tamanho",
+          "optionId": "17"
+        }
+      ]
+    },
+    {
+      "content": "I_25",
+      "values": [
+        {
+          "field": "Priority",
+          "optionId": "11"
+        },
+        {
+          "field": "Tamanho",
+          "optionId": "18"
+        }
+      ]
+    }
+  ]
+}

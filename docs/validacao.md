@@ -2,7 +2,7 @@
 
 ## Verificação funcional
 
-Em 19/12/2026, `node --test test/*.test.js` aprovou 160 testes. A cobertura inclui
+Em 19/12/2026, `node --test test/*.test.js` aprovou 197 testes. A cobertura inclui
 perfis, calendário, conteúdo, dependências, paginação, autenticação/transporte,
 preservação de IDs, views, CLI, MCP, modo de tipos por rótulo, milestones, datas
 de Roadmap, métricas de fluxo e reexecução idempotente. O teste unitário usa GitHub
@@ -357,3 +357,6 @@ selecionar um executável local do Codex; não muda a instalação global. O pil
 uma sessão por rota contendo criação, manutenção e reexecução; ainda não separa os
 tokens por fase nem mede o esforço de produzir a configuração inicial. Não substitui
 a matriz completa de aceite. Os scripts gerados na rota manual podem ser reutilizados.
+
+
+Retomada do catálogo: [medição completa](medicao-catalogo.md), 29 pares válidos, um cenário sem qualidade equivalente e seis consumos absolutos. 80 sessões com 8.097.977 tokens conhecidos; uma interrupção sem consumo recuperável. Transporte GitHub emulado. Sem aceite da meta geral nem otimização do produto.

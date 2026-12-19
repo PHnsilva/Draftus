@@ -1,0 +1,81 @@
+{
+  "results": [
+    null,
+    null
+  ],
+  "views": [
+    {
+      "id": "32",
+      "name": "Backlog",
+      "layout": "TABLE_LAYOUT",
+      "filter": "is:open",
+      "groupByFields": {
+        "nodes": []
+      },
+      "verticalGroupByFields": {
+        "nodes": []
+      },
+      "visibleFields": [
+        {
+          "id": "1",
+          "name": "Title"
+        },
+        {
+          "id": "4",
+          "name": "Status"
+        },
+        {
+          "id": "3",
+          "name": "Labels"
+        },
+        {
+          "id": "10",
+          "name": "Priority"
+        },
+        {
+          "id": "15",
+          "name": "Tamanho"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Kanban",
+      "layout": "BOARD_LAYOUT",
+      "filter": "is:open",
+      "groupByFields": {
+        "nodes": []
+      },
+      "verticalGroupByFields": {
+        "nodes": [
+          {
+            "id": "4",
+            "name": "Status"
+          }
+        ]
+      },
+      "visibleFields": [
+        {
+          "id": "1",
+          "name": "Title"
+        },
+        {
+          "id": "4",
+          "name": "Status"
+        },
+        {
+          "id": "3",
+          "name": "Labels"
+        },
+        {
+          "id": "10",
+          "name": "Priority"
+        },
+        {
+          "id": "15",
+          "name": "Tamanho"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+[
+  "Vou usar apenas o MCP benchmark para remover as associações das cinco issues e verificar a preservação dos demais recursos.",
+  "Concluído na simulação sintética.\n\n- Issues #26–#30 sem alocação de Sprint e sem milestone associado.\n- Prefixo `[S1]` removido dos títulos.\n- Linha atualizada para `Sem sprint (sem intervalo)`.\n- Milestone, calendário, quatro views e demais dados preservados.\n\nAlterações verificadas pelo MCP benchmark."
+]
