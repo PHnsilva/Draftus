@@ -11,8 +11,8 @@ test("MCP mantém schema curto e passa arquivo ao núcleo sem regenerar conteúd
   };
   const context = { root, run, initialized: true };
   const list = await dispatch({ method: "tools/list" }, context);
-  assert.equal(list.tools.length, 2);
-  assert.ok(JSON.stringify(list).length < 2000);
+  assert.equal(list.tools.length, 3);
+  assert.ok(JSON.stringify(list).length < 7500);
   const result = await dispatch(
     {
       method: "tools/call",
@@ -40,6 +40,23 @@ test("MCP mantém schema curto e passa arquivo ao núcleo sem regenerar conteúd
     context,
   );
   assert.ok(calls[1].includes("--yes"));
+  const metrics = await dispatch(
+    {
+      method: "tools/call",
+      params: {
+        name: "project_metrics",
+        arguments: { configPath: "examples/sprints.json", account: "octocat" },
+      },
+    },
+    context,
+  );
+  assert.deepEqual(metrics.structuredContent, { issues: 4, actions: 0 });
+  assert.deepEqual(calls[2], [
+    "metrics",
+    resolve(root, "examples/sprints.json"),
+    "--account",
+    "octocat",
+  ]);
 });
 test("MCP rejeita caminho fora da raiz e argumentos não suportados", async () => {
   const context = {

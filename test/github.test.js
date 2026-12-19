@@ -34,6 +34,110 @@ test("GraphQL com resposta HTTP 200 e errors não é sucesso", async () => {
   });
   await assert.rejects(t.graphql("query{viewer{login}}"), /FORBIDDEN/);
 });
+test("cria milestone no repositório com descrição e data UTC", async () => {
+  const sent = [];
+  const api = new GitHub({
+    request: async (...args) => {
+      sent.push(args);
+      return { number: 7 };
+    },
+  });
+  const result = await api.createMilestone("org/app", {
+    title: "MVP",
+    description: "Entrega inicial",
+    dueOn: "2027-01-30",
+  });
+  assert.deepEqual(result, { number: 7 });
+  assert.equal(sent[0][0], "POST");
+  assert.equal(sent[0][1], "/repos/org/app/milestones");
+  assert.deepEqual(sent[0][2], {
+    title: "MVP",
+    state: "open",
+    description: "Entrega inicial",
+    due_on: "2027-01-30T12:00:00Z",
+  });
+});
+test("consulta itens e eventos de status do Project em chamadas de leitura", async () => {
+  const queries = [];
+  const api = new GitHub({
+    request: async (method, path) =>
+      path === "/user"
+        ? { login: "octocat" }
+        : { type: "User" },
+    graphql: async (query, variables) => {
+      queries.push({ query, variables });
+      if (query.includes("projectV2(number")) {
+        return {
+          user: {
+            projectV2: {
+              id: "P_1",
+              number: 3,
+              title: "Planejamento",
+              url: "https://github.com/users/octocat/projects/3",
+            },
+          },
+        };
+      }
+      return {
+        nodes: [
+          {
+            id: "I_1",
+            createdAt: "2027-01-01T00:00:00Z",
+            timelineItems: {
+              nodes: [
+                {
+                  previousStatus: "Backlog",
+                  status: "In progress",
+                  createdAt: "2027-01-02T00:00:00Z",
+                  wasAutomated: false,
+                  project: { id: "P_1" },
+                },
+              ],
+              pageInfo: { hasNextPage: false },
+            },
+          },
+        ],
+      };
+    },
+  });
+  api.connection = async (_id, field) =>
+    field === "fields"
+      ? [{ name: "Status", options: [{ id: "doing", name: "In progress" }] }]
+      : [
+          {
+            id: "item-1",
+            fieldValues: {
+              nodes: [{ field: { name: "Status" }, optionId: "doing" }],
+              pageInfo: { hasNextPage: false },
+            },
+            content: {
+              __typename: "Issue",
+              id: "I_1",
+              createdAt: "2027-01-01T00:00:00Z",
+              number: 1,
+              url: "https://github.com/octocat/app/issues/1",
+            },
+          },
+        ];
+  const data = await api.flowData(
+    {
+      namespace: "demo",
+      target: {
+        owner: "octocat",
+        ownerType: "user",
+        projectNumber: 3,
+      },
+      fieldNames: { Status: "Status" },
+    },
+    "octocat",
+  );
+  assert.equal(data.project.id, "P_1");
+  assert.equal(data.histories.length, 1);
+  assert.equal(data.histories[0].events[0].status, "In progress");
+  assert.equal(queries.length, 2);
+  assert.match(queries[1].query, /PROJECT_V2_ITEM_STATUS_CHANGED_EVENT/);
+  assert.deepEqual(queries[1].variables, { ids: ["I_1"] });
+});
 test("campos: preserva IDs, opções e iterações existentes ao ampliar", async () => {
   const api = new GitHub();
   const captured = [];

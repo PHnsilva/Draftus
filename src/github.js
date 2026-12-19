@@ -193,25 +193,37 @@ export class GitHub {
           await this.transport.pages(`/repos/${repo}/issues?state=all`)
         ).filter((i) => !i.pull_request),
         labels: await this.transport.pages(`/repos/${repo}/labels`),
+        milestones: plan.milestones.some((m) => m.repositories.includes(repo))
+          ? await this.transport.pages(`/repos/${repo}/milestones?state=all`)
+          : [],
       };
-      const [ownerName, repoName] = repo.split("/");
-      const data = await this.transport.graphql(
-        "query($owner:String!,$name:String!){repository(owner:$owner,name:$name){issueTypes(first:100){nodes{id name isEnabled}pageInfo{hasNextPage}}}}",
-        { owner: ownerName, name: repoName },
-      );
-      const catalog = data.repository?.issueTypes;
-      assert(
-        catalog && !catalog.pageInfo.hasNextPage,
-        `Catálogo de tipos incompleto em ${repo}.`,
-      );
-      repos[repo].types = catalog.nodes;
-      for (const issue of plan.issues.filter((i) => i.repo === repo))
-        assert(
-          catalog.nodes.some((v) => v.name === issue.type && v.isEnabled),
-          `Tipo ${issue.type} indisponível em ${repo}. Configure um tipo existente.`,
+      // A lista pode ainda não refletir uma criação/fechamento recente.
+      for (const issue of plan.issues.filter((i) => i.repo === repo && i.number)) {
+        const current = await this.transport.request("GET", `/repos/${repo}/issues/${issue.number}`);
+        assert(!current.pull_request, "Número selecionado corresponde a um pull request.");
+        repos[repo].issues = repos[repo].issues.filter((i) => i.number !== issue.number);
+        repos[repo].issues.push(current);
+      }
+      if (plan.typeMode === "native") {
+        const [ownerName, repoName] = repo.split("/");
+        const data = await this.transport.graphql(
+          "query($owner:String!,$name:String!){repository(owner:$owner,name:$name){issueTypes(first:100){nodes{id name isEnabled}pageInfo{hasNextPage}}}}",
+          { owner: ownerName, name: repoName },
         );
+        const catalog = data.repository?.issueTypes;
+        assert(
+          catalog && !catalog.pageInfo.hasNextPage,
+          `Catálogo de tipos incompleto em ${repo}.`,
+        );
+        repos[repo].types = catalog.nodes;
+        for (const issue of plan.issues.filter((i) => i.repo === repo))
+          assert(
+            catalog.nodes.some((v) => v.name === issue.type && v.isEnabled),
+            `Tipo ${issue.type} indisponível em ${repo}. Configure um tipo existente.`,
+          );
+      } else repos[repo].types = [];
     }
-    const types = Object.values(repos).flatMap((r) => r.types);
+    const types = Object.values(repos).flatMap((r) => r.types ?? []);
     const ownerField = t.ownerType === "organization" ? "organization" : "user";
     let project = null;
     if (t.projectNumber) {
@@ -321,6 +333,19 @@ export class GitHub {
     );
     return project;
   }
+  async createMilestone(repo, spec) {
+    return this.transport.request("POST", `/repos/${repo}/milestones`, {
+      title: spec.title,
+      state: "open",
+      ...(spec.description !== undefined
+        ? { description: spec.description }
+        : {}),
+      // GitHub normalizes due_on from a timestamp into a date. Midnight UTC
+      // is interpreted as the previous calendar day; noon preserves date-only
+      // values across the API's timezone conversion.
+      ...(spec.dueOn ? { due_on: `${spec.dueOn}T12:00:00Z` } : {}),
+    });
+  }
   async createField(projectId, f) {
     const input = { projectId, name: f.name, dataType: f.dataType };
     if (f.options)
@@ -351,6 +376,12 @@ export class GitHub {
   async updateField(field, spec) {
     const input = { fieldId: field.id };
     if (spec.options) {
+      const hasOption = (name) =>
+        field.options.some((option) =>
+          field.name === "Status"
+            ? option.name.toLowerCase() === name.toLowerCase()
+            : option.name === name,
+        );
       input.singleSelectOptions = [
         ...field.options.map((o) => ({
           id: o.id,
@@ -359,7 +390,7 @@ export class GitHub {
           description: o.description ?? "",
         })),
         ...spec.options
-          .filter((n) => !field.options.some((o) => o.name === n))
+          .filter((name) => !hasOption(name))
           .map((name) => ({ name, color: "GRAY", description: "" })),
       ];
     }
@@ -430,8 +461,87 @@ export class GitHub {
     return this.connection(
       projectId,
       "items",
-      `id content{... on Issue{id}} fieldValues(first:100){nodes{... on ProjectV2ItemFieldSingleSelectValue{field{... on ProjectV2FieldCommon{name}} optionId} ... on ProjectV2ItemFieldIterationValue{field{... on ProjectV2FieldCommon{name}} iterationId} ... on ProjectV2ItemFieldNumberValue{field{... on ProjectV2FieldCommon{name}} number} ... on ProjectV2ItemFieldDateValue{field{... on ProjectV2FieldCommon{name}} date}}pageInfo{hasNextPage}}`,
+      `id type content{... on Issue{id} ... on DraftIssue{id title}} fieldValues(first:100){nodes{... on ProjectV2ItemFieldSingleSelectValue{field{... on ProjectV2FieldCommon{name}} optionId} ... on ProjectV2ItemFieldIterationValue{field{... on ProjectV2FieldCommon{name}} iterationId} ... on ProjectV2ItemFieldNumberValue{field{... on ProjectV2FieldCommon{name}} number} ... on ProjectV2ItemFieldDateValue{field{... on ProjectV2FieldCommon{name}} date}}pageInfo{hasNextPage}}`,
     );
+  }
+  async flowData(plan, account) {
+    const t = plan.target;
+    const viewer = await this.transport.request("GET", "/user");
+    assert(
+      viewer.login.toLowerCase() === account.toLowerCase(),
+      `Conta ativa ${viewer.login} difere da conta explícita ${account}.`,
+    );
+    const owner = await this.transport.request("GET", `/users/${t.owner}`);
+    assert(
+      owner.type.toLowerCase() === t.ownerType,
+      "Tipo de owner não corresponde ao alvo.",
+    );
+    const ownerField = t.ownerType === "organization" ? "organization" : "user";
+    let project;
+    if (t.projectNumber) {
+      const data = await this.transport.graphql(
+        `query($login:String!,$number:Int!){${ownerField}(login:$login){projectV2(number:$number){id number title public url}}}`,
+        { login: t.owner, number: t.projectNumber },
+      );
+      project = data[ownerField]?.projectV2;
+      assert(project, "Project alvo não encontrado.");
+    } else {
+      let after = null;
+      do {
+        const data = await this.transport.graphql(
+          `query($login:String!,$after:String){${ownerField}(login:$login){projectsV2(first:100,after:$after){nodes{id number title public url readme}pageInfo{hasNextPage endCursor}}}}`,
+          { login: t.owner, after },
+        );
+        const connection = data[ownerField]?.projectsV2;
+        assert(connection, "Conta de Projects não acessível.");
+        project = connection.nodes.find((p) =>
+          p.readme?.includes(`<!-- ghpo-project:${plan.namespace} -->`),
+        );
+        after = project || !connection.pageInfo.hasNextPage
+          ? null
+          : connection.pageInfo.endCursor;
+      } while (after);
+      assert(project, "Project gerenciado não encontrado.");
+    }
+    const fields = await this.connection(project.id, "fields", FIELD_FRAGMENT);
+    const items = await this.connection(
+      project.id,
+      "items",
+      `id fieldValues(first:100){nodes{... on ProjectV2ItemFieldSingleSelectValue{field{... on ProjectV2FieldCommon{name}}optionId}}pageInfo{hasNextPage}} content{__typename ... on Issue{id}}`,
+    );
+    for (const item of items)
+      assert(
+        !item.fieldValues?.pageInfo?.hasNextPage,
+        "Item com mais de 100 campos: leitura de métricas incompleta.",
+      );
+    const statusField = fields.find((f) => f.name === plan.fieldNames.Status);
+    assert(statusField, `Campo ${plan.fieldNames.Status} não encontrado no Project.`);
+    const issueIds = items
+      .filter((item) => item.content?.__typename === "Issue")
+      .map((item) => item.content.id);
+    const histories = [];
+    for (let offset = 0; offset < issueIds.length; offset += 25) {
+      const ids = issueIds.slice(offset, offset + 25);
+      const data = await this.transport.graphql(
+        `query($ids:[ID!]!){nodes(ids:$ids){... on Issue{id createdAt timelineItems(first:100,itemTypes:[PROJECT_V2_ITEM_STATUS_CHANGED_EVENT]){nodes{... on ProjectV2ItemStatusChangedEvent{createdAt previousStatus status wasAutomated project{id}}}pageInfo{hasNextPage}}}}}`,
+        { ids },
+      );
+      for (const issue of data.nodes.filter(Boolean))
+        histories.push({
+          id: issue.id,
+          createdAt: issue.createdAt,
+          events: issue.timelineItems.nodes,
+          truncated: issue.timelineItems.pageInfo.hasNextPage,
+        });
+    }
+    return {
+      project,
+      fields,
+      statusField,
+      items,
+      histories,
+      apiCalls: this.transport.calls ?? null,
+    };
   }
   async addItem(projectId, contentId) {
     return (

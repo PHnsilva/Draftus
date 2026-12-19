@@ -4,7 +4,9 @@
 
 Node.js >=24 e Git são suficientes para gerar planos e executar testes. Não é
 necessário instalar pacotes npm, servidor ou chave de IA. Execute a CLI diretamente
-do checkout. O código permanece privado e sem licença de redistribuição definida.
+do checkout. A visibilidade verificada do repositório no GitHub é pública, embora
+a instrução local exija preservá-lo privado; a licença de redistribuição ainda não
+foi definida.
 
 ```powershell
 node bin/ghpo.js --help
@@ -49,8 +51,56 @@ Regras padrão: feature/bug/task/docs/test mapeiam para Feature/Bug/Task; impact
 critical/high/normal/low define Urgent/High/Medium/Low; esforço small/medium/large
 define S/M/L. `defaults` muda padrões e `rules.typeByKind`, `priorityByImpact` e
 `sizeByEffort` mudam os mapeamentos. Overrides em `type`, `priority` e `size` da
-issue prevalecem. Tipo, prioridade e tamanho constam no corpo e nos campos próprios.
-`labels` define rótulos; o comando não cria categorias de negócio sem configuração.
+issue prevalecem. `typeMode` aceita `native` (padrão) ou `labels`. O segundo usa
+rótulos `type:<tipo-em-minúsculas>` nas issues e mostra Labels nas views; não
+consulta nem modifica o catálogo global de tipos. `labels` acrescenta rótulos
+específicos e preserva os demais. Tipo, prioridade e tamanho também constam no
+corpo e nos campos próprios.
+
+Milestones são declarados por chave, separados de sprints:
+
+```json
+{
+  "milestones": [{
+    "key": "mvp",
+    "title": "Primeira entrega",
+    "description": "Marco principal do projeto",
+    "dueOn": "2027-02-01",
+    "repositories": ["octocat/agenda"]
+  }],
+  "issues": [{
+    "key": "cadastro",
+    "title": "Cadastrar evento",
+    "milestone": "mvp"
+  }]
+}
+```
+
+Cada milestone é criado ou reutilizado no repositório que o issue indica.
+`repositories` é opcional e, sem ela, o milestone vale para todos os repositórios
+alvo. Se já houver milestone com o mesmo título mas outra descrição/data, a
+ferramenta para e pede revisão; não altera um marco existente. `milestone: null`
+remove a associação de uma issue gerenciada. `dueOn` é uma data de calendário;
+a integração a envia ao GitHub em horário UTC que preserve o mesmo dia.
+
+O objeto `flow` identifica status por nome exato para métricas:
+
+```json
+{
+  "flow": {
+    "activeStatuses": ["In progress", "In review"],
+    "doneStatuses": ["Done"]
+  }
+}
+```
+
+Os padrões são `In progress` e `Done`; status personalizados também são
+acrescentados ao campo Status do Project. `metrics CONFIG --account LOGIN` consulta
+os eventos disponíveis e retorna um resumo JSON curto de throughput, tempo de ciclo,
+lead time e WIP envelhecido. O comando é somente leitura, não cria arquivo e não
+roda em `organize`; o agente só o chama quando alguém pedir métricas. Cada chamada
+explícita lê o estado atualizado. O cálculo ignora PRs e rascunhos; históricos com
+mais de 100 mudanças de status são marcados como incompletos.
 
 `fieldNames` adapta nomes locais, por exemplo `{"Priority":"Prioridade"}`. Views
 podem ser presets ou objetos com `preset`, `name` e `filter`; assim `Sprints` pode
@@ -60,7 +110,9 @@ acervo` são opcionais. Views existentes são reaproveitadas, e diferenças são
 Cada issue aceita `planning: {"weight":3,"start":"2026-12-07","end":"2026-12-09"}`.
 Isso usa campos Peso, Início planejado e Entrega planejada, cujos nomes também são
 configuráveis. Peso zero é válido. Datas são explícitas: tamanho não é convertido
-automaticamente em prazo. Omitir esses valores preserva campos existentes.
+automaticamente em prazo. Se uma view Roadmap estiver selecionada, seus campos de
+início e entrega são preparados mesmo sem datas declaradas; issues sem datas ficam
+sem posição até alguém informar o cronograma.
 
 ## Revisar e aplicar
 
@@ -96,9 +148,11 @@ normalmente. `examples/base-de-projetos.json` descreve o alvo real autorizado de
 trabalho; os números de issues e o Project não são portáveis para outra conta.
 
 `target.templateId` permite copiar um Project autorizado e configurado previamente,
-sem incluir rascunhos. Confira o resultado: datas do Roadmap, marcadores e workflows
-têm limitações de API e não são declarados validados apenas por terem sido copiados.
-O programa não apaga views extras de um template nem altera definições globais.
+sem incluir rascunhos nem itens originais. O GitHub copia views, campos, insights e
+workflows configurados, exceto workflows de auto-add. A API REST cria o layout
+Roadmap e os campos DATE, mas não define os campos de início/alvo nem os marcadores.
+Configure-os uma vez no template ou na interface; datas de issues continuam
+explícitas. O programa não apaga views extras nem altera definições globais.
 
 ## Autenticação e recuperação
 
@@ -109,8 +163,8 @@ ela também deve ser o owner. Esta versão atende `github.com`.
 
 Se o executável não estiver no PATH, `GHPO_GH_PATH` aceita seu caminho absoluto.
 Foi reutilizada a sessão existente do GitHub CLI de PHnsilva, sem novo login,
-ampliação de permissões ou token escrito em arquivo. Não confundir código privado
-com dispensa de autenticação: operações remotas sempre exigem acesso da pessoa.
+ampliação de permissões ou token escrito em arquivo. A disponibilidade do código
+não dispensa autenticação: operações remotas sempre exigem acesso da pessoa.
 
 O acesso precisa permitir escrita nos repositórios e Projects selecionados, além
 de leitura dos tipos e campos nativos usados. A documentação oficial descreve as
@@ -131,11 +185,143 @@ erro e preserva o estado de retomada, sem repetição agressiva ou automática.
 
 ## MCP para agentes
 
-O servidor stdio `node bin/ghpo-mcp.js RAIZ_AUTORIZADA` expõe duas ferramentas:
-`project_plan` e `project_organize`. A segunda faz a configuração e aplicação em lote
-com `apply: true` apenas quando as mudanças estiverem autorizadas. O padrão consulta
-diferenças. Os arquivos devem estar dentro da raiz selecionada; links para fora são
-rejeitados. A raiz precisa incluir a configuração e a pasta de saída.
+O servidor stdio `node bin/ghpo-mcp.js RAIZ_AUTORIZADA` expõe três ferramentas:
+`project_plan`, `project_organize` e `project_metrics`. A organização em lote aplica
+com `apply: true` apenas quando as mudanças estiverem autorizadas; por padrão,
+consulta diferenças. `project_metrics` é uma leitura explícita sob demanda, sem
+arquivo ou execução automática. Os arquivos devem estar dentro da raiz selecionada;
+links para fora são rejeitados. A raiz precisa incluir a configuração e a pasta de saída.
+
+Para criar um plano a partir da conversa, use `project_organize` com `planId`,
+`account` e `plan`. A primeira chamada cria uma referência em
+`.draftus/plans/PLAN_ID.json` dentro da raiz autorizada. A prévia é padrão. Use
+`apply: true` quando a escrita no alvo estiver autorizada. Um exemplo de argumentos
+para uma prévia é
+
+```json
+{
+  "planId": "agenda",
+  "account": "octocat",
+  "plan": {
+    "namespace": "agenda",
+    "target": {
+      "owner": "octocat",
+      "ownerType": "user",
+      "repositories": ["octocat/agenda"]
+    },
+    "profile": "simple",
+    "common": { "area": "Agenda", "labels": ["exemplo"] },
+    "issues": [
+      {
+        "key": "cadastro",
+        "title": "Cadastrar evento",
+        "kind": "feature",
+        "impact": "high",
+        "effort": "medium",
+        "tasks": ["Validar campos"],
+        "acceptance": ["Evento pode ser consultado"]
+      }
+    ]
+  }
+}
+```
+
+Nas chamadas seguintes, envie `planId`, `account` e `changes` para atualizar
+issues por `key` ou acrescentar uma nova. Por exemplo,
+`changes: {"issues":[{"key":"cadastro","impact":"low"}]}`. `common` fornece
+valores padrão na criação e, em `changes`, para issues novas. Os campos de uma
+issue prevalecem sobre esses valores. Outras propriedades editáveis em
+`changes` substituem o valor inteiro. Para reaplicar, omita `plan` e `changes`.
+O plano aceita também os campos da configuração completa, como `milestones`,
+`typeMode`, `rules`, `views` e `fieldNames`. Em cada issue, `repo`, `milestone` e
+`planning` permitem escolher repositório, marco e datas ou peso. Em `changes`,
+`milestones`, `typeMode`, `rules`, `views` e `fieldNames` substituem a definição
+anterior. O alvo e o namespace permanecem fixos.
+O journal fica ao lado do plano e deve ser preservado. A prévia e alterações do
+plano local podem gravar esse arquivo local. A escrita no GitHub exige `apply: true`.
+Use `configPath` para continuar usando arquivos de configuração existentes.
+
+Para reduzir repetição em planos novos, `common` aceita também `tasks`,
+`acceptance` e `objective`. Tarefas e critérios comuns são unidos aos específicos,
+sem duplicação. `chains` descreve uma sequência explícita de chaves em que cada
+issue bloqueia a seguinte. O compilador continua rejeitando ciclos e chaves ausentes.
+
+Quando várias issues seguem o mesmo padrão, declare `templates` com campos
+`title`, `objective`, `tasks` e `acceptance`. Cada issue pode usar `template` e
+`values` para preencher variáveis declaradas. Por exemplo
+
+```json
+{
+  "templates": { "consulta": {
+    "title": "Consultar {{item}}",
+    "objective": "Exibir {{item}}",
+    "tasks": ["Validar {{item}}"],
+    "acceptance": ["{{item}} visível"]
+  } },
+  "issues": [{ "key": "consulta", "template": "consulta", "values": { "item": "evento" } }]
+}
+```
+
+Os valores precisam vir do escopo. A ferramenta rejeita variáveis ausentes e não
+deduz requisitos. Em `changes`, envie `templates` junto com as issues que os usam.
+Para respostas menores, `response: "compact"` retorna contagens, link do Project
+e pendências. O padrão `full` mantém operações e URLs das issues.
+
+### Backlog já escrito em Markdown
+
+Envie `plan.sourcePath` em vez de repetir o texto das issues na chamada. O arquivo
+precisa estar dentro da raiz autorizada e seguir o formato explícito abaixo.
+O agente ainda informa `planId`, `account`, `plan.namespace` e `plan.target`.
+
+```markdown
+# Agenda
+## cadastro | Cadastrar evento
+### Objetivo
+Registrar um evento.
+### Planejamento
+- kind: feature
+- impact: high
+- effort: medium
+### Tarefas
+- Validar campos
+### Aceite
+- Evento consultável
+```
+
+Em Planejamento, `dependsOn`, `labels` e `refs` aceitam listas separadas por vírgula.
+Os demais campos aceitos são `kind`, `impact`, `effort`, `type`, `priority`, `size`,
+`area`, `sprint`, `repo` e `milestone`. O importador rejeita linhas ambíguas.
+Para adoção, `number` recebe o número inteiro e `preserveContent` aceita `true`
+ou `false`. A chamada MCP exige também `adoptExisting: true` para autorizar a adoção.
+A importação salva uma cópia expandida no plano local. Depois, use `changes` para
+editar o plano ou um novo `planId` para importar outra versão do arquivo.
+
+O servidor pode ser iniciado com `node bin/ghpo-mcp.js RAIZ_AUTORIZADA --source`.
+Esse catálogo reduzido expõe somente `project_organize` para o fluxo Markdown e
+retorna respostas compactas por padrão. Use o servidor normal para métricas,
+planejamento e opções avançadas. Não é necessário alterar a configuração global
+do Codex para experimentar o catálogo em uma sessão própria.
+
+### Issues existentes e vínculos
+
+Para organizar uma issue existente pelo MCP, declare `number`, `repo` quando houver
+mais de um repositório, e `preserveContent: true` na issue. Envie `adoptExisting: true`
+na chamada para autorizar a adoção e os metadados declarados. O título e o corpo
+originais são preservados, com um marcador de gerenciamento acrescentado ao corpo.
+O cartão é vinculado ao identificador nativo dessa issue. A ferramenta salva sua
+identidade no journal e consulta diretamente pelo número nas execuções seguintes.
+
+Título coincidente sem identidade explícita interrompe a criação e informa os
+números candidatos. A ferramenta também rejeita cartões nativos duplicados e
+rascunhos correspondentes. Não remove duplicatas existentes automaticamente.
+Uma issue fechada recém-vinculada recebe o Status concluído configurado. O estado
+da issue é preservado. Um cartão Done com issue aberta gera pendência, pois mudar
+Status no Project depende do workflow correspondente para fechar a issue.
+
+`node scripts/audit-github-links.js` consulta os repositórios pessoais e Projects
+pessoais acessíveis e salva `work/github-link-audit.json`. O arquivo contém dados
+da conta e permanece fora do Git. A auditoria sinaliza títulos coincidentes para
+revisão e não deduz vínculos com base apenas em nomes.
 
 Nenhuma configuração global do Codex foi alterada. Para conectar no cliente MCP
 escolhido, configure o comando Node e os dois argumentos (script e raiz), usando

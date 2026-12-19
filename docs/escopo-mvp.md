@@ -15,10 +15,9 @@ O MVP atende GitHub Issues e Projects de usuários e organizações, inclusive c
 issues de vários repositórios selecionados. Cada execução tem alvo explícito e
 respeita as permissões da conta. Não exige servidor, assinatura ou API de IA paga.
 Interface proposta: CLI local com saída curta para agentes e configuração guiada
-para pessoas. MCP poderá expor o mesmo núcleo se a medição justificar seu custo
-de contexto. CLI e servidor MCP local estão implementados. A integração real em
-Project pessoal foi validada; escrita em organização e aceite de tokens continuam
-pendentes, conforme `validacao.md`.
+para pessoas. A CLI e o servidor MCP local stdio expõem o mesmo núcleo. A integração
+real em Project pessoal e a escrita em Project privado sintético de organização
+foram validadas. A aceitação de tokens continua pendente, conforme `validacao.md`.
 
 GitLab, Jira, Azure Boards e Linear são alternativas de gestão com sobreposição
 ao Projects. Ficam na evolução futura; não são dependências do MVP. Integrações
@@ -37,6 +36,17 @@ durações diferentes: a ferramenta precisa respeitar ambos.
 Estes padrões estruturais orientam o produto. Dados, nomes de funcionalidades e
 textos de negócio da referência não compõem modelos ou fixtures desta ferramenta.
 
+Em 13/12/2026, também foi consultado o [guia de Projects do Triangulum](https://github.com/PHnsilva/Triangulum/blob/main/biblioteca/guias/github-project.md).
+Ele separa sprint como janela de trabalho e milestone como entrega maior, recomenda
+views pela pergunta que cada uma responde e usa dependências entre entregas
+verificáveis. Essa prática foi adaptada ao escopo genérico do Draftus; não foram
+copiados dados ou textos dos exemplos do acervo.
+
+Em 17/12/2026, a revisão `42a9c8d7d11754849c920fd345a48081895795e5` do
+[Triangulum](https://github.com/PHnsilva/Triangulum/tree/42a9c8d7d11754849c920fd345a48081895795e5)
+foi consultada pelo README, AGENTS e guia de GitHub Projects. O padrão de planejamento
+foi adaptado ao contrato compacto, com fatos compartilhados e alterações por chave.
+
 ## Casos de uso do MVP
 
 - Configurar por finalidade: pessoa ou agente informa porte, fluxo, uso de sprints,
@@ -47,19 +57,32 @@ textos de negócio da referência não compõem modelos ou fixtures desta ferram
 - Preparar organização: gerar plano e diferenças de campos, rótulos, sprints e
   views, reutilizando recursos existentes. Para sprints com visão temporal e
   funcional, oferecer as quatro views da referência. No fluxo simples, reduzir
-  views; quatro não é quantidade obrigatória.
+  views; quatro não é quantidade obrigatória. Roadmap prepara os campos de data,
+  sem inventar cronograma; configuração indisponível na API pode vir de um template.
 - Criar issues em lote: receber fatos específicos uma vez e montar título, corpo,
   checklists, rastreabilidade e planejamento. Definir tipo, prioridade e tamanho;
-  preencher campos e vincular ao Project. Estimativa de tamanho não equivale a
-  duração nem a compromisso; datas precisam de calendário e capacidade informados.
+  usar tipos nativos existentes ou rótulos type:* por escolha explícita; preencher
+  campos e vincular ao Project. Milestones de entrega maior podem ser criados e
+  associados às issues, sem confundir milestone com sprint. Estimativa de tamanho
+  não equivale a duração nem a compromisso; datas precisam de fatos informados.
 - Organizar relações: dependências opcionais usam relações nativas, referências
   estáveis e validação de ciclos. Desativar esse recurso não cria bloqueios. Relação
   de bloqueio não é garantia de impedir edição, início ou fechamento no GitHub.
 - Manter o quadro: detectar divergências, mostrar diferenças e aplicar somente
   operações autorizadas; preservar mudanças humanas e retomar falhas parciais sem
   duplicar issues. Reexecução sem diferenças deve produzir nenhuma mudança.
+- Consultar fluxo: sob pedido explícito, obter um resumo compacto de status, ritmo
+  de conclusão, tempos de ciclo/lead e WIP a partir do histórico disponível. Essa
+  consulta não roda durante organização, não grava relatório e não agenda
+  atualizações recorrentes.
 
 ## Regras, operação e limites
+
+A issue #13 amplia o aceite de organização para considerar issues existentes,
+vínculos nativos com o Project, preservação de conteúdo e estado e prevenção
+de duplicações. Adoção usa número explícito, com autorização de metadados.
+O custo de preparação, alterações e reexecução deve ser medido por etapa.
+O relatório `fluxo-completo.md` distingue testes, auditoria pessoal e pendências.
 
 Tipo, tamanho e prioridade são convenções padrão do produto, configuráveis. Os
 perfis incluem seções de objetivo, escopo/rastreabilidade, planejamento, critérios,
@@ -84,12 +107,16 @@ respeitando a autorização do usuário/agente. Logs identificam ações e falha
 segredos. Eliminar recursos existentes ou mudar visibilidade/permissões exige
 autorização específica. Não há promessa de transação atômica em várias APIs.
 
-As APIs documentadas têm criação/edição de views; cobertura exata de agrupamento,
-roadmap, iterações, workflows e tipos, conforme conta e autenticação, precisa de
-prova de integração antes de prometer automação integral. Limitação deve ser
-informada como pendência, nunca simulada como sucesso. Distribuição, licença,
-empacotamento e política de versões serão definidos antes de publicar. Repositório
-permanece privado durante o desenvolvimento. Nenhum serviço pago será ativado.
+As APIs documentadas têm criação/edição de views; a prova sintética de organização
+confirmou escrita de campos, milestones, rótulos e layout Roadmap. A configuração
+avançada dos campos de início/alvo e marcadores do Roadmap ainda depende de template
+ou ajuste da interface. A cópia de template preserva workflows configurados,
+exceto auto-add; a API não cria nem edita workflows. Limitação deve ser informada
+como pendência, nunca simulada como sucesso. Métricas são opcionais e somente sob
+demanda. Distribuição, licença,
+empacotamento e política de versões serão definidos antes de publicar. O escopo pede
+repositório privado, mas a visibilidade observada no GitHub está pública; nenhuma
+mudança foi feita nesta sessão. Nenhum serviço pago será ativado.
 
 ## Protocolo do teste de tokens
 

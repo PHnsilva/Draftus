@@ -22,6 +22,43 @@ test("padrão de referência: quatro views, tipos, prioridade, tamanho, sprints 
   assert.equal(p.issues[3].sprint, null);
   assert.deepEqual(verifyPlan(p), p);
 });
+test("Roadmap prepara campos de data sem inventar prazo para issue", () => {
+  const p = compile(fixture());
+  assert.ok(p.fields.some((field) => field.name === "Início planejado"));
+  assert.ok(p.fields.some((field) => field.name === "Entrega planejada"));
+  assert.deepEqual(p.issues[0].planning, {});
+});
+test("modo labels usa type:* e troca Type por Labels nas views", () => {
+  const c = fixture();
+  c.typeMode = "labels";
+  const p = compile(c);
+  assert.equal(p.typeMode, "labels");
+  assert.ok(p.issues.every((issue) => issue.labels.includes(issue.typeLabel)));
+  assert.ok(
+    p.views.every(
+      (view) => view.visible.includes("Labels") && !view.visible.includes("Type"),
+    ),
+  );
+  assert.deepEqual(verifyPlan(p), p);
+});
+test("milestones são declarados por chave e restritos aos repositórios escolhidos", () => {
+  const c = fixture();
+  c.milestones = [
+    {
+      key: "release",
+      title: "Primeira entrega",
+      description: "Marco do produto",
+      dueOn: "2027-01-15",
+    },
+  ];
+  c.issues[0].milestone = "release";
+  const p = compile(c);
+  assert.equal(p.milestones[0].dueOn, "2027-01-15");
+  assert.equal(p.issues[0].milestone, "release");
+  assert.deepEqual(verifyPlan(p), p);
+  c.issues[0].milestone = "ausente";
+  assert.throws(() => compile(c), /não declarado/);
+});
 test("renderiza conteúdo uma vez e resolve referências com URLs reais", () => {
   const p = compile(fixture()),
     i = p.issues[1];

@@ -71,9 +71,11 @@ export const profiles = {
   },
 };
 export const capabilityNotes = [
-  "Tipos nativos são reutilizados; a ferramenta não altera tipos globais da conta/organização.",
-  "Configuração avançada do Roadmap (datas e marcadores) exige template configurado ou ajuste na interface do GitHub.",
-  "Workflows internos não são criados/editados por esta versão; um template pode preservá-los conforme suporte do GitHub.",
+  "Tipos nativos existentes são reutilizados; o modo por rótulos type:* dispensa tipos globais e exibe Labels nas views.",
+  "Milestones são criados ou reutilizados por repositório e associados às issues declaradas; a API não define os marcadores do Roadmap.",
+  "Roadmap recebe campos de data quando selecionado. Datas não são inferidas; um template configurado preserva sua seleção de datas, marcadores e workflows.",
+  "Workflows internos não são criados/editados por esta versão; projetos copiados preservam workflows configurados, exceto auto-add.",
+  "Métricas de fluxo são consultadas somente quando solicitadas e retornam um resumo compacto; não são geradas em cada organização.",
   "Relação de bloqueio representa dependência e não impede tecnicamente iniciar ou fechar uma issue.",
 ];
 export function marker(namespace, key) {
@@ -91,8 +93,11 @@ export function compile(input) {
       "dependencies",
       "sprints",
       "areas",
+      "typeMode",
       "defaults",
       "rules",
+      "flow",
+      "milestones",
       "issues",
       "views",
       "fieldNames",
@@ -154,6 +159,19 @@ export function compile(input) {
   );
   const dependencies = input.dependencies ?? profiles[profile].dependencies;
   assert(typeof dependencies === "boolean", "dependencies deve ser booleano.");
+  const typeMode = choice(input.typeMode ?? "native", ["native", "labels"], "typeMode");
+  const flowInput = input.flow ?? {};
+  keys(flowInput, ["activeStatuses", "doneStatuses"], "flow");
+  const flow = {
+    activeStatuses: strings(flowInput.activeStatuses ?? ["In progress"], "flow.activeStatuses"),
+    doneStatuses: strings(flowInput.doneStatuses ?? ["Done"], "flow.doneStatuses"),
+  };
+  assert(flow.activeStatuses.length > 0, "flow.activeStatuses não pode ficar vazio.");
+  assert(flow.doneStatuses.length > 0, "flow.doneStatuses não pode ficar vazio.");
+  assert(
+    !flow.activeStatuses.some((status) => flow.doneStatuses.includes(status)),
+    "Um status não pode ser ativo e concluído ao mesmo tempo.",
+  );
   const defaults = {
     type: "Task",
     priority: "Medium",
@@ -227,6 +245,33 @@ export function compile(input) {
   }
   if (profile === "sprints")
     assert(calendar.length > 0, "Perfil sprints exige calendário explícito.");
+  const milestones = list(input.milestones ?? [], "milestones").map((m) => {
+    keys(m, ["key", "title", "description", "dueOn", "repositories"], "milestone");
+    const repositories = strings(m.repositories ?? target.repositories, "milestone.repositories");
+    assert(
+      repositories.length > 0 && repositories.every((repo) => target.repositories.includes(repo)),
+      "Milestone deve apontar para repositórios do alvo.",
+    );
+    const result = {
+      key: text(m.key, "milestone.key", 64),
+      title: text(m.title, "milestone.title", 200),
+      repositories,
+      ...(m.description !== undefined
+        ? { description: text(m.description, "milestone.description", 1000) }
+        : {}),
+      ...(m.dueOn !== undefined ? { dueOn: date(m.dueOn) } : {}),
+    };
+    assert(/^[a-zA-Z][\w-]*$/.test(result.key), "Chave de milestone inválida.");
+    return result;
+  });
+  assert(
+    new Set(milestones.map((m) => m.key)).size === milestones.length,
+    "Chaves de milestone duplicadas.",
+  );
+  for (const repo of target.repositories) {
+    const titles = milestones.filter((m) => m.repositories.includes(repo)).map((m) => m.title.toLowerCase());
+    assert(new Set(titles).size === titles.length, `Milestone duplicado em ${repo}.`);
+  }
   const areas = strings(input.areas, "areas");
   const sourceIssues = list(input.issues, "issues");
   assert(
@@ -257,6 +302,7 @@ export function compile(input) {
         "number",
         "preserveContent",
         "planning",
+        "milestone",
       ],
       "issue",
     );
@@ -324,12 +370,32 @@ export function compile(input) {
         "Fim anterior ao início planejado.",
       );
     }
+    const milestone = i.milestone;
+    assert(
+      milestone === undefined || milestone === null || typeof milestone === "string",
+      "milestone deve ser uma chave definida ou null.",
+    );
+    if (typeof milestone === "string") {
+      const spec = milestones.find((m) => m.key === milestone);
+      assert(spec, `Milestone ${milestone} não declarado.`);
+      assert(spec.repositories.includes(repo), `Milestone ${milestone} não se aplica a ${repo}.`);
+    }
+    const typeLabel = `type:${type.toLowerCase()}`;
+    assert(typeMode !== "labels" || typeLabel.length <= 50, "O rótulo de tipo excede 50 caracteres.");
+    const labels = [
+      ...new Map(
+        strings(i.labels, "labels").map((label) => [label.toLowerCase(), label]),
+      ).values(),
+    ];
+    if (typeMode === "labels" && !labels.some((label) => label.toLowerCase() === typeLabel))
+      labels.push(typeLabel);
     return {
       key,
       repo,
       title: text(i.title, "title", 200),
       objective: text(i.objective ?? i.title, "objective", 10000),
       type,
+      typeLabel: typeMode === "labels" ? typeLabel : null,
       priority,
       size,
       area,
@@ -338,7 +404,7 @@ export function compile(input) {
       tasks: strings(i.tasks, "tasks"),
       acceptance: strings(i.acceptance, "acceptance"),
       refs: strings(i.refs, "refs"),
-      labels: strings(i.labels, "labels").map((name) => {
+      labels: labels.map((name) => {
         assert(
           name.length <= 50 && !/[\r\n]/.test(name),
           "Rótulo inválido (máximo 50 caracteres).",
@@ -348,6 +414,7 @@ export function compile(input) {
       ...(i.number ? { number: i.number } : {}),
       preserveContent: i.preserveContent ?? false,
       planning,
+      ...(milestone !== undefined ? { milestone } : {}),
       order: index,
     };
   });
@@ -386,11 +453,31 @@ export function compile(input) {
         warnings.push(`${i.key}: depende de ${d} alocada em sprint posterior.`);
     }
   }
+  const selected = list(
+    input.views ??
+      profiles[profile].views.filter(
+        (n) => n !== "Por funcionalidade" || areas.length,
+      ),
+    "views",
+  );
+  const roadmapSelected = selected.some(
+    (entry) => (typeof entry === "string" ? entry : entry?.preset) === "Roadmap",
+  );
   const fields = [
     {
       name: "Status",
       dataType: "SINGLE_SELECT",
-      options: ["Backlog", "Ready", "In progress", "In review", "Done"],
+      options: [
+        ...new Set([
+          "Backlog",
+          "Ready",
+          "In progress",
+          "In review",
+          "Done",
+          ...flow.activeStatuses,
+          ...flow.doneStatuses,
+        ]),
+      ],
     },
     {
       name: "Priority",
@@ -428,12 +515,15 @@ export function compile(input) {
     ["start", "Início planejado", "DATE"],
     ["end", "Entrega planejada", "DATE"],
   ])
-    if (issues.some((i) => i.planning[key] !== undefined))
+    if (
+      issues.some((i) => i.planning[key] !== undefined) ||
+      (roadmapSelected && (key === "start" || key === "end"))
+    )
       fields.push({ name, dataType });
   const visible = [
     "Title",
     "Status",
-    "Type",
+    ...(typeMode === "native" ? ["Type"] : ["Labels"]),
     "Priority",
     ...(calendar.length ? ["Sprint"] : []),
     "Tamanho",
@@ -462,11 +552,6 @@ export function compile(input) {
       group: "Status",
     },
   };
-  const selected =
-    input.views ??
-    profiles[profile].views.filter(
-      (n) => n !== "Por funcionalidade" || areas.length,
-    );
   const views = list(selected, "views").map((entry) => {
     const spec = typeof entry === "string" ? { preset: entry } : entry;
     keys(spec, ["preset", "name", "filter"], "view");
@@ -523,7 +608,10 @@ export function compile(input) {
     namespace,
     target,
     profile,
+    typeMode,
+    flow,
     dependencies,
+    milestones,
     fieldNames,
     defaults,
     rules: mappings,
@@ -555,7 +643,10 @@ function toInput(p) {
     namespace: p.namespace,
     target: p.target,
     profile: p.profile,
+    typeMode: p.typeMode,
+    flow: p.flow,
     dependencies: p.dependencies,
+    milestones: p.milestones,
     sprints: p.calendar.length ? { calendar: p.calendar } : undefined,
     areas: p.fields.find((f) => f.name === p.fieldNames.Funcionalidade)
       ?.options,
@@ -567,7 +658,7 @@ function toInput(p) {
       name: v.name,
       ...(v.filter !== undefined ? { filter: v.filter } : {}),
     })),
-    issues: p.issues.map(({ order, ...i }) => i),
+    issues: p.issues.map(({ order, typeLabel, ...i }) => i),
   };
 }
 export function renderIssue(plan, issue, resolved = {}) {
@@ -620,8 +711,10 @@ export function summary(plan) {
   return {
     digest: plan.digest,
     profile: plan.profile,
+    typeMode: plan.typeMode,
     issues: plan.issues.length,
     dependencies: plan.issues.reduce((n, i) => n + i.dependsOn.length, 0),
+    milestones: plan.milestones.length,
     sprints: plan.calendar.length,
     fields: plan.fields.map((f) => f.name),
     views: plan.views.map((v) => v.name),

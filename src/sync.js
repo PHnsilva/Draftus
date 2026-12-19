@@ -1,6 +1,51 @@
 import { assert, hash, marker, renderIssue, verifyPlan } from "./core.js";
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const day = (timestamp) => timestamp?.slice?.(0, 10) ?? null;
+const uniqueLabels = (labels) =>
+  [...new Map(labels.map((name) => [name.toLowerCase(), name])).values()];
+function sameOption(field, expected, actual) {
+  return field.name === "Status"
+    ? actual.toLowerCase() === expected.toLowerCase()
+    : actual === expected;
+}
+function projectFieldUpdate(field, spec) {
+  if (spec.options) {
+    field.options ??= [];
+    for (const name of spec.options)
+      if (!field.options.some((option) => sameOption(field, name, option.name)))
+        field.options.push({
+          id: `pending:${field.name}:${name}`,
+          name,
+          color: "GRAY",
+          description: "",
+        });
+  }
+  if (spec.calendar) {
+    const configuration = field.configuration ?? {};
+    const completedIterations = configuration.completedIterations ?? [];
+    const old = [...completedIterations, ...(configuration.iterations ?? [])];
+    const iterations = [...(configuration.iterations ?? [])];
+    for (const sprint of spec.calendar)
+      if (!old.some((iteration) => iteration.title === sprint.name))
+        iterations.push({
+          id: `pending:${field.name}:${sprint.name}`,
+          title: sprint.name,
+          startDate: sprint.start,
+          duration: sprint.days,
+        });
+    field.configuration = {
+      ...configuration,
+      duration: configuration.duration ?? spec.calendar[0].days,
+      startDate:
+        old.map((iteration) => iteration.startDate).filter(Boolean).sort()[0] ??
+        spec.calendar[0].start,
+      iterations,
+      completedIterations,
+    };
+  }
+  return field;
+}
 function assignments(i, fm) {
   return {
     [fm.Priority]: i.priority,
@@ -41,7 +86,8 @@ function desiredValue(value, f) {
       ].find((v) => v.title === value)?.id,
     };
   return {
-    singleSelectOptionId: f?.options?.find((v) => v.name === value)?.id,
+    singleSelectOptionId: f?.options?.find((v) => sameOption(f, value, v.name))
+      ?.id,
   };
 }
 export function emptyJournal(plan, account) {
@@ -85,6 +131,17 @@ export async function sync(
     );
   const state = await api.snapshot(plan, account),
     t = api.transport;
+  journal.bindings ??= {};
+  for (const issue of plan.issues) {
+    const binding = journal.bindings[issue.key];
+    if (!binding) continue;
+    assert(binding.repo === issue.repo, "Identidade da issue pertence a outro repositório.");
+    assert(!issue.number || issue.number === binding.number, "Número selecionado diverge da identidade salva.");
+    const current = await t.request("GET", `/repos/${issue.repo}/issues/${binding.number}`);
+    assert(current?.node_id === binding.nodeId && !current.pull_request, "Identidade remota diverge da issue salva.");
+    state.repos[issue.repo].issues = state.repos[issue.repo].issues.filter((i) => i.number !== binding.number);
+    state.repos[issue.repo].issues.push(current);
+  }
   const fm = plan.fieldNames;
   const plannedFieldNames = new Set(plan.fields.map((field) => field.name));
   const projectChanged =
@@ -103,7 +160,39 @@ export async function sync(
     pending = [],
     resolved = {},
     issueStates = {};
+  const milestoneSpecs = new Map();
+  for (const spec of plan.milestones)
+    for (const repo of spec.repositories) {
+      const matches = (state.repos[repo].milestones ?? []).filter(
+        (m) => m.title.toLowerCase() === spec.title.toLowerCase(),
+      );
+      assert(
+        matches.length <= 1,
+        "Milestone duplicado: " + spec.title + " em " + repo + ".",
+      );
+      const existing = matches[0];
+      if (existing) {
+        assert(
+          existing.state === "open",
+          "Milestone " + spec.title + " está fechado em " + repo + ".",
+        );
+        if (spec.description !== undefined)
+          assert(
+            (existing.description ?? "") === spec.description,
+            "Milestone " + spec.title + " tem outra descrição em " + repo + "; revise antes de aplicar.",
+          );
+        if (spec.dueOn !== undefined)
+          assert(
+            day(existing.due_on) === spec.dueOn,
+            "Milestone " + spec.title + " tem outra data em " + repo + "; revise antes de aplicar.",
+          );
+      }
+      milestoneSpecs.set(spec.key + ":" + repo, { spec, repo, existing });
+    }
   const remoteItems = state.project ? await api.items(state.project.id) : [];
+  const linkedIds = remoteItems.map((item) => item.content?.id).filter(Boolean);
+  assert(new Set(linkedIds).size === linkedIds.length,
+    "Project contém cartões duplicados para a mesma issue. Revise os vínculos antes de aplicar.");
   for (const item of remoteItems)
     assert(
       !item.fieldValues?.pageInfo?.hasNextPage,
@@ -145,6 +234,15 @@ export async function sync(
       );
       assert(!found || found.id === selected.id, "Número diverge do marcador.");
       return selected;
+    }
+    if (!found) {
+      const normalize = (title) => title.replace(/^(?:\[[^\]]+\]\s*)+/, "").trim().normalize("NFKC").toLocaleLowerCase();
+      const title = normalize(i.title);
+      const candidates = state.repos[i.repo].issues.filter((v) => normalize(v.title) === title);
+      assert(!candidates.length,
+        `Possível duplicação de ${i.key}: ${candidates.map((v) => `${i.repo}#${v.number}`).join(", ")}. Informe number e preserveContent e autorize adoptExisting para vincular a issue existente.`);
+      const drafts = remoteItems.filter((v) => v.type === "DRAFT_ISSUE" && normalize(v.content?.title ?? "") === title);
+      assert(!drafts.length, `Rascunho correspondente a ${i.key} já existe no Project. Resolva o vínculo antes de criar outra issue.`);
     }
     return found;
   }
@@ -194,9 +292,15 @@ export async function sync(
       }
     }
   }
+  const selectedIds = new Set();
+  const identityConflicts = [];
   for (const i of plan.issues) {
-    const found = findIssue(i);
+    let found;
+    try { found = findIssue(i); }
+    catch (error) { identityConflicts.push(error.message); continue; }
     if (found) {
+      assert(!selectedIds.has(found.node_id), "Duas chaves apontam para a mesma issue existente.");
+      selectedIds.add(found.node_id);
       const baseline = journal.issues[i.key];
       if (baseline)
         assert(
@@ -211,7 +315,20 @@ export async function sync(
       html_url: `@${i.key}`,
     };
     issueStates[i.key] = found;
+    if (found && plan.typeMode === "labels") {
+      const otherTypeLabels = (found.labels ?? [])
+        .map((label) => label.name)
+        .filter((name) => name.toLowerCase().startsWith("type:"))
+        .filter((name) => name.toLowerCase() !== i.typeLabel.toLowerCase());
+      assert(
+        otherTypeLabels.length === 0,
+        "Issue " + i.key + " já tem outro rótulo type:* (" +
+          otherTypeLabels.join(", ") +
+          "); remova o conflito explicitamente.",
+      );
+    }
   }
+  assert(identityConflicts.length === 0, identityConflicts.join("\n"));
   for (const i of plan.issues) {
     const found = issueStates[i.key];
     if (
@@ -230,6 +347,13 @@ export async function sync(
     const item = remoteItems.find(
       (v) => v.content?.id === resolved[i.key].node_id,
     );
+    if (item) {
+      const statusField = state.fields.find((f) => f.name === fm.Status);
+      const raw = item.fieldValues?.nodes?.find((v) => v.field?.name === fm.Status);
+      const status = statusField?.options?.find((o) => o.id === raw?.optionId)?.name;
+      if (resolved[i.key].state === "open" && plan.flow.doneStatuses.includes(status))
+        pending.push({ resource: i.key, reason: "Cartão concluído e issue nativa aberta. Status do Project não fecha a issue automaticamente; configure o workflow de fechamento ou feche a issue explicitamente." });
+    }
     for (const [name, value] of Object.entries(assignments(i, fm))) {
       const f = state.fields.find((v) => v.name === name);
       if (f?.isIssueField) {
@@ -342,7 +466,9 @@ export async function sync(
       fields.push(f);
     } else if (!f.isIssueField) {
       const missing =
-        spec.options?.some((n) => !f.options.some((o) => o.name === n)) ||
+        spec.options?.some(
+          (n) => !f.options.some((o) => sameOption(f, n, o.name)),
+        ) ||
         spec.calendar?.some(
           (s) =>
             ![
@@ -355,6 +481,7 @@ export async function sync(
           api.updateField({ ...f, projectId: project.id }, spec),
         );
         if (updated) Object.assign(f, updated);
+        else projectFieldUpdate(f, spec);
       }
     }
   }
@@ -373,16 +500,30 @@ export async function sync(
   }
   // Rótulos existentes são preservados; somente os que faltam são criados.
   for (const repo of plan.target.repositories) {
-    const names = [
-      ...new Set(
-        plan.issues.filter((i) => i.repo === repo).flatMap((i) => i.labels),
-      ),
-    ];
+    const names = uniqueLabels(
+      plan.issues.filter((i) => i.repo === repo).flatMap((i) => i.labels),
+    );
     for (const name of names)
-      if (!state.repos[repo].labels.some((l) => l.name === name))
+      if (
+        !state.repos[repo].labels.some(
+          (l) => l.name.toLowerCase() === name.toLowerCase(),
+        )
+      )
         await write(`label:create:${repo}:${name}`, () =>
           t.request("POST", `/repos/${repo}/labels`, { name, color: "517F74" }),
         );
+  }
+  const milestoneNumbers = new Map();
+  for (const [key, { spec, repo, existing }] of milestoneSpecs) {
+    if (existing) {
+      milestoneNumbers.set(key, existing.number);
+      continue;
+    }
+    const created = await write("milestone:create:" + repo + ":" + spec.key, () =>
+      api.createMilestone(repo, spec),
+    );
+    milestoneNumbers.set(key, created?.number ?? 0);
+    if (created) state.repos[repo].milestones.push(created);
   }
   for (const key of plan.ordered) {
     const i = plan.issues.find((v) => v.key === key);
@@ -393,27 +534,46 @@ export async function sync(
         (await write(`issue:create:${key}`, () =>
           t.request("POST", `/repos/${i.repo}/issues`, {
             ...content,
-            type: i.type,
+            ...(plan.typeMode === "native" ? { type: i.type } : {}),
             labels: i.labels,
+            ...(typeof i.milestone === "string"
+              ? { milestone: milestoneNumbers.get(i.milestone + ":" + i.repo) }
+              : {}),
           }),
         )) ?? resolved[key];
       resolved[key] = found;
     } else {
-      const labels = [
-        ...new Set([...(found.labels ?? []).map((l) => l.name), ...i.labels]),
-      ];
+      const labels = uniqueLabels([
+        ...(found.labels ?? []).map((l) => l.name),
+        ...i.labels,
+      ]);
+      const milestoneNumber =
+        typeof i.milestone === "string"
+          ? milestoneNumbers.get(i.milestone + ":" + i.repo)
+          : undefined;
+      const milestoneChanged =
+        i.milestone === null
+          ? found.milestone?.number !== undefined
+          : milestoneNumber !== undefined &&
+            found.milestone?.number !== milestoneNumber;
       if (
         found.title !== content.title ||
         found.body !== content.body ||
-        found.type?.name !== i.type ||
-        labels.length !== (found.labels ?? []).length
+        (plan.typeMode === "native" && found.type?.name !== i.type) ||
+        labels.length !== (found.labels ?? []).length ||
+        milestoneChanged
       ) {
         found =
           (await write(`issue:update:${key}`, () =>
             t.request("PATCH", `/repos/${i.repo}/issues/${found.number}`, {
               ...content,
-              type: i.type,
+              ...(plan.typeMode === "native" ? { type: i.type } : {}),
               labels,
+              ...(i.milestone === null
+                ? { milestone: null }
+                : milestoneNumber !== undefined
+                  ? { milestone: milestoneNumber }
+                  : {}),
             }),
           )) ?? found;
         resolved[key] = found;
@@ -421,6 +581,7 @@ export async function sync(
     }
     if (apply) {
       journal.issues[key] = hash({ title: found.title, body: found.body });
+      journal.bindings[key] = { repo: i.repo, number: found.number, nodeId: found.node_id };
       await save(journal);
     }
   }
@@ -483,7 +644,7 @@ export async function sync(
       ),
       [fm.Priority]: i.priority,
       [fm.Tamanho]: i.size,
-      ...(isNew ? { [fm.Status]: "Backlog" } : {}),
+      ...(isNew ? { [fm.Status]: issue.state === "closed" ? plan.flow.doneStatuses[0] : "Backlog" } : {}),
       [fm.Funcionalidade]: i.area,
       [fm.Sprint]: i.sprint,
     };
@@ -551,6 +712,7 @@ export async function sync(
   for (const view of plan.views) {
     const matches = state.views.filter((v) => v.name === view.name);
     assert(matches.length <= 1, `View duplicada: ${view.name}.`);
+    const createdView = matches.length === 0;
     if (!matches.length) {
       await write(`view:create:${view.name}`, () =>
         api.createView(plan, project, view, fields),
@@ -581,7 +743,7 @@ export async function sync(
             "View existente difere de layout, filtro ou agrupamento; preservada para revisão.",
         });
     }
-    if (view.layout === "ROADMAP_LAYOUT")
+    if (view.layout === "ROADMAP_LAYOUT" && createdView)
       pending.push({
         resource: view.name,
         reason:

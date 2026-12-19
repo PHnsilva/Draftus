@@ -8,16 +8,18 @@ import { compile, summary, profiles, assert, verifyPlan } from "../src/core.js";
 import { readJson, writeJson, withLock } from "../src/files.js";
 import { GitHub } from "../src/github.js";
 import { sync, emptyJournal } from "../src/sync.js";
+import { summarizeFlow } from "../src/metrics.js";
 
 const HELP = `Draftus (ghpo) - organização local de GitHub Issues e Projects
 
 init CONFIG --repo OWNER/REPO --owner-type user|organization --profile sprints|kanban|simple
   [--start YYYY-MM-DD --days 14 --count 6 --dependencies true|false --areas A,B]
+  [--type-mode native|labels --active-statuses A,B --done-statuses C]
   Sem --repo, abre configuração guiada. Não escreve no GitHub.
 configure CONFIG           Ajusta finalidade e preferências por menu.
 add CONFIG --key KEY --title TÍTULO [--kind task|feature|bug|docs|test]
   [--impact critical|high|normal|low --effort small|medium|large]
-  [--sprint S1 --area ÁREA --depends KEY,KEY --repo OWNER/REPO]
+  [--sprint S1 --area ÁREA --depends KEY,KEY --milestone KEY --repo OWNER/REPO]
   [--objective TEXTO --task TEXTO --accept TEXTO --ref TEXTO --label NOME]
   --task, --accept, --ref e --label podem se repetir. Sem --title, abre menu.
 plan CONFIG --out PLAN     Compila tudo localmente; retorna resumo compacto.
@@ -28,6 +30,8 @@ preview PLAN --account LOGIN [--journal JOURNAL]    Consulta diferenças remotas
 apply PLAN --account LOGIN --yes [--journal JOURNAL] [--ack-uncertain] [--adopt-existing]
   Aplica o plano autorizado. --ack-uncertain só após conferir mutação incerta.
   --adopt-existing exige number e preserveContent; também vale em organize/preview.
+metrics CONFIG --account LOGIN
+  Consulta métricas de fluxo sob demanda; não cria arquivos nem roda em organize.
 options                   Perfis e convenções disponíveis.
 
 Requer Node >=24. Gravação GitHub: gh autenticado ou GH_TOKEN da própria pessoa.
@@ -99,6 +103,18 @@ async function wizardConfig(config) {
       "Funcionalidades separadas por vírgula",
       config?.areas?.join(",") ?? "",
     );
+    const typeMode = await ask(
+      "Tipo de issue: native ou labels",
+      config?.typeMode ?? "native",
+    );
+    const activeStatuses = await ask(
+      "Status ativos, separados por vírgula",
+      config?.flow?.activeStatuses?.join(",") ?? "In progress",
+    );
+    const doneStatuses = await ask(
+      "Status concluídos, separados por vírgula",
+      config?.flow?.doneStatuses?.join(",") ?? "Done",
+    );
     const sprints =
       profile === "sprints"
         ? {
@@ -130,6 +146,11 @@ async function wizardConfig(config) {
         projectTitle: config?.target?.projectTitle ?? "Projeto",
       },
       profile,
+      typeMode,
+      flow: {
+        activeStatuses: csv(activeStatuses),
+        doneStatuses: csv(doneStatuses),
+      },
       dependencies: dependencies === "true",
       areas: csv(areas),
       sprints,
@@ -150,6 +171,9 @@ export async function main(args = process.argv.slice(2)) {
       "days",
       "count",
       "dependencies",
+      "type-mode",
+      "active-statuses",
+      "done-statuses",
       "areas",
       "namespace",
       "project-title",
@@ -171,6 +195,7 @@ export async function main(args = process.argv.slice(2)) {
       "accept",
       "ref",
       "label",
+      "milestone",
       "type",
       "priority",
       "size",
@@ -195,6 +220,7 @@ export async function main(args = process.argv.slice(2)) {
       "adopt-existing",
     ],
     options: [],
+    metrics: ["account"],
     help: [],
   };
   if (
@@ -222,6 +248,11 @@ export async function main(args = process.argv.slice(2)) {
         impact: "Prioridade",
         effort: "Tamanho",
       },
+      typeModes: {
+        native: "Usa tipos de issue existentes no GitHub.",
+        labels: "Usa rótulos type:* sem depender de tipos globais.",
+      },
+      flowDefaults: { activeStatuses: ["In progress"], doneStatuses: ["Done"] },
     };
   assert(p.length === 1, "Informe exatamente um arquivo.");
   const path = resolve(p[0]);
@@ -248,11 +279,20 @@ export async function main(args = process.argv.slice(2)) {
             : {}),
         },
         profile: f.profile,
+        typeMode: f["type-mode"] ?? "native",
         dependencies:
           f.dependencies === undefined
             ? profiles[f.profile]?.dependencies
             : f.dependencies === "true",
         areas: csv(f.areas),
+        ...(f["active-statuses"] || f["done-statuses"]
+          ? {
+              flow: {
+                activeStatuses: csv(f["active-statuses"] ?? "In progress"),
+                doneStatuses: csv(f["done-statuses"] ?? "Done"),
+              },
+            }
+          : {}),
         ...(f.profile === "sprints"
           ? {
               sprints: {
@@ -274,6 +314,19 @@ export async function main(args = process.argv.slice(2)) {
     return { config: path, next: "add" };
   }
   const data = await readJson(path);
+  if (command === "metrics") {
+    assert(f.account, "Informe --account para verificar a conta ativa.");
+    const input = {
+      ...data,
+      issues:
+        Array.isArray(data.issues) && data.issues.length
+          ? data.issues
+          : [{ key: "metricas", title: "Leitura de métricas" }],
+    };
+    const plan = compile(input);
+    const api = new GitHub();
+    return summarizeFlow(await api.flowData(plan, f.account), plan.flow);
+  }
   if (command === "configure") {
     const config = await wizardConfig(data);
     compile({
@@ -317,6 +370,7 @@ export async function main(args = process.argv.slice(2)) {
           "type",
           "priority",
           "size",
+          "milestone",
         ]
           .filter((k) => f[k] !== undefined)
           .map((k) => [k, f[k]]),

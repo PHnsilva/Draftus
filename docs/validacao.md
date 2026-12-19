@@ -2,12 +2,11 @@
 
 ## Verificação funcional
 
-Em 07/12/2026, `node --test test/*.test.js` aprovou 39 testes. Cobertura: regras,
-perfis, calendário, conteúdo, dependências, rejeição de entrada inválida, conflitos,
-paginação, autenticação/transporte, preservação de IDs, views, CLI e contrato MCP.
-Inclui adoção explícita sem perda de texto, nomes locais, peso zero, datas por issue,
-views pessoais REST e detecção de conflitos antes da escrita. O teste unitário usa
-GitHub em memória; a prova real está descrita abaixo.
+Em 19/12/2026, `node --test test/*.test.js` aprovou 71 testes. A cobertura inclui
+perfis, calendário, conteúdo, dependências, paginação, autenticação/transporte,
+preservação de IDs, views, CLI, MCP, modo de tipos por rótulo, milestones, datas
+de Roadmap, métricas de fluxo e reexecução idempotente. O teste unitário usa GitHub
+em memória; as provas reais estão descritas abaixo.
 O verificador do benchmark também foi testado com perda de tipo, checklist,
 agrupamento e status: os quatro defeitos foram rejeitados.
 
@@ -61,8 +60,10 @@ que a redução total tenha alcançado 50% depois da mudança.
 
 Foi reutilizada a sessão OAuth existente de PHnsilva no GitHub CLI 2.106.1, obtido
 da distribuição oficial e conferido por SHA256. Sem novo login, token em arquivo
-ou ampliação de scopes. A ferramenta privada permanece privada. O alvo autorizado
-foi PHnsilva/base-de-projetos e seu Project pessoal 13, com visibilidade preservada.
+ou ampliação de scopes. O alvo autorizado foi PHnsilva/base-de-projetos e seu Project
+pessoal 13, com visibilidade preservada. A visibilidade remota do próprio Draftus
+foi conferida em 13/12/2026 e está pública; a instrução local pede privacidade, e
+esta sessão não alterou essa configuração.
 
 Quatro issues sintéticas descartáveis foram criadas com conteúdo completo, tipos,
 rótulos, prioridade, tamanho, funcionalidade, iterações e três dependências nativas.
@@ -86,6 +87,29 @@ não consegue automatizar essa seleção pela API suportada. Evidências genéri
 
 O [PR #37 do exemplo](https://github.com/PHnsilva/base-de-projetos/pull/37) está em
 rascunho. O teste não alterou a referência corporativa e não fez merge.
+
+## Escrita real em organização
+
+Em 13/12/2026 foi usado um repositório privado sintético de organização, autorizado
+para validação e separado da referência empresarial. Com a conta `PHnsilva`, o Draftus
+criou um Project privado temporário e aplicou o plano a uma issue sintética existente.
+O conteúdo e o tipo nativo da issue foram preservados. Foram verificados o rótulo
+`type:task`, a criação e associação de um milestone com data, Priority, Tamanho,
+Status, Sprint, campos DATE e a view com layout Roadmap.
+
+A primeira integração encontrou que `dueOn` enviado à meia-noite UTC retornava como
+o dia anterior. A entrada foi ajustada para meio-dia UTC e a leitura confirmou a
+mesma data civil. A consulta de métricas também expôs um seletor inválido de ID
+direto em uma união GraphQL; o ID passou a ser lido pelo fragmento de Issue. Depois
+das correções, a segunda aplicação teve zero mutações. A consulta explícita de fluxo
+leu 1 issue e 2 transições de conclusão no histórico, usando 67 chamadas REST/GraphQL
+no total do roteiro de validação.
+
+Ao terminar, a issue voltou ao estado e metadados originais, e o milestone, rótulo
+criado pelo teste e Project temporário foram removidos e verificados. A interface
+Roadmap foi criada com campos DATE, mas a API não seleciona os campos inicial/alvo
+nem os marcadores; essa parte continua pendente de template ou ajuste pontual na
+interface. A integração não alterou a visibilidade nem os dados do repositório Draftus.
 
 ## Tentativa de benchmark do fluxo completo
 
@@ -152,21 +176,147 @@ organizador e 221.012 com ele, redução de 23,30%. Modelos e versões da interf
 não foram misturados em um percentual único. O teste novo do servidor verifica que
 o reinício preserva a tentativa anterior e exige nova verificação do estado ativo.
 
+## Generalização por perfil em 13/12/2026
+
+Três pares válidos com gpt-6-luna/medium mediram os perfis que faltavam na rodada:
+
+| Issues/perfil | Codex manual | Draftus | Redução |
+| --- | ---: | ---: | ---: |
+| 20 / sprints | 178.918 | 87.161 | 51,28% |
+| 5 / simples | 102.939 | 126.049 | -22,45% |
+| 5 / kanban | 148.853 | 192.365 | -29,23% |
+| **Agregado** | **430.710** | **405.575** | **5,84%** |
+
+As três saídas passaram nos critérios de qualidade. Em Kanban, a rota Draftus foi
+precedida por importação manual e precisou reiniciar o fixture; chamadas e tokens
+foram mantidos no resultado. O perfil de 20 issues ultrapassou a meta isoladamente,
+mas o agregado ficou abaixo dela e os dois recortes de 5 issues aumentaram o total.
+Esse padrão motivou a compactação específica da rota MCP descrita a seguir. O relatório
+JSON detalhado foi mantido no diretório local de benchmarks desta rodada.
+
+## Piloto da rota MCP compacta em 13/12/2026
+
+O rastreamento do cenário simples de 5 issues mostrou que a rota Draftus ainda
+recebia o padrão completo e as ferramentas de importação manual. O harness passou
+a expor apenas `project_organize` e `result_check` nessa rota, encurtou o prompt e
+desativou a leitura da configuração global do Codex para isolar MCPs não relacionados.
+A autenticação existente continuou disponível. A rota manual preservou a leitura dos
+fatos, a importação em lote e a verificação.
+
+Essa redução de ferramentas vale apenas para o harness: o MCP do produto continua
+expondo `project_plan`, `project_organize` e `project_metrics`, conforme
+`bin/ghpo-mcp.js`. O benchmark ignora a configuração global do usuário nas duas
+rotas; portanto, não mede o custo dos demais servidores MCP carregados no Codex.
+
+Um par com gpt-6-luna/medium, Codex CLI 0.177.4, em ordem Draftus primeiro, passou na
+verificação externa nas duas rotas, sem retries ou erros MCP. O prompt Draftus tinha
+223 caracteres; o manual, 2.114. A rota Draftus fez duas chamadas e a manual três.
+
+| Rota | Total de tokens | Resultado |
+| --- | ---: | --- |
+| Codex manual eficiente | 88.728 | Válido |
+| Draftus com prompt e ferramentas compactos | 65.394 | Válido |
+
+Neste par, a economia foi de **26,30%** (23.334 tokens). A medição é uma amostra
+pareada isolada: não deve ser combinada com as séries anteriores, que usaram outra
+configuração do harness e outra versão do CLI. A preparação da configuração factual
+continua fora da amostra; o GitHub continua simulado e o controle manual usa lote.
+Portanto, o resultado demonstra uma melhoria nessa condição, não o aceite dos 50%
+nem uma economia garantida em fluxos completos. Eventos e estados estão em
+`work/benchmark-mcp/simple-5-1797197251565/`.
+
+## Caminho Draftus de uma chamada e novo par de sprints
+
+O Draftus não precisa de uma segunda chamada do modelo para `result_check`: o runner
+valida o estado final com um verificador independente depois da sessão, e reprova a
+amostra se qualquer requisito falhar. Para essa rota, o MCP passou a expor apenas
+`project_organize`; a rota manual manteve sua conferência e possibilidade de correção.
+Esta mudança também é exclusiva do harness; o contrato do MCP de produção não mudou.
+
+Um par de 20 issues por sprints, com gpt-6-luna/medium e Codex CLI 0.177.4, passou
+nos critérios de qualidade. Draftus fez uma chamada e gastou 48.801 tokens. O controle
+manual gerou um fato incompleto, precisou de `result_check`, reinício e nova importação;
+todo o retrabalho foi contado: 140.148 tokens em seis chamadas. A redução observada
+nesse par foi de **65,18%** (91.347 tokens).
+
+O par anterior de 20 issues por sprints, com verificação MCP também na rota Draftus,
+mediu 96.880 tokens no controle e 49.029 na ferramenta (49,39%). A rota Draftus nova
+teve 228 tokens a menos, mas essa diferença isolada é pequena e não separa o efeito
+da mudança da variação entre amostras. O resultado de 65,18% foi influenciado pelo
+retry do controle; ele comprova esse par, não um ganho estável da mudança de uma
+chamada. A preparação da configuração continua fora da amostra e não há repetição
+que aceite a meta geral. Os artefatos dos dois pares ficam no diretório temporário
+`work/benchmark-mcp/`, ignorado pelo Git.
+
 Conclusão: há economia observada em recortes medidos, mas ela não é consistente em
 toda execução. Ainda não há prova do requisito original nem do fluxo real completo.
 `node scripts/report-tokens.js` reaudita e recompõe o relatório atual sem IA ou rede.
 
+## Plano da conversa e fluxo completo em 17/12/2026
+
+O MCP aceita `plan` e `planId` na primeira chamada de `project_organize`.
+O plano local preserva os fatos e o journal. Alterações posteriores usam `changes`
+por chave e a reaplicação usa apenas o identificador. `common` compartilha valores
+como área e rótulos entre issues novas. Consulte o exemplo em [Uso](uso.md#mcp-para-agentes).
+
+O benchmark compara uma conversa sintética com um importador genérico em lote e com o
+MCP do produto. As duas rotas recebem os mesmos fatos e as mesmas solicitações
+posteriores. O verificador externo confere criação, alterações e ausência de
+mutações na reexecução. Os tokens nativos incluem a preparação feita pelo modelo,
+as chamadas, respostas e correções. O cache integra a entrada e o raciocínio integra
+a saída. O transporte é simulado, sem acesso ao GitHub real.
+
+| Perfil, dois pares por perfil | Codex manual | Draftus | Economia |
+| --- | ---: | ---: | ---: |
+| 5 issues, simples | 166.111 | 165.092 | 0,61% |
+| 5 issues, sprints | 170.135 | 165.909 | 2,48% |
+| Total | 336.246 | 331.001 | 1,56% |
+
+Os quatro pares passaram na verificação. Na versão anterior, dois pares simples
+válidos mediram 19,76% de aumento com Draftus, incluindo duas tentativas inválidas de
+calendário antes da criação. Três ensaios incompletos consumiram 69.465, 190.470 e
+84.770 tokens. Eles foram interrompidos após falha de política, formato do importador
+e ausência de datas no controle, respectivamente. Os ensaios não recebem percentual.
+O total das rodadas desta etapa foi 1.377.528 tokens, incluindo os ensaios inválidos.
+
+As duas rodadas finais usaram gpt-6-luna/medium e Codex CLI 0.178.0-alpha.5, com ordem
+alternada. A conversa já continha fatos explícitos. A descoberta do escopo, a
+escrita real no GitHub e o contexto global de outras ferramentas ficaram fora desta
+medição. Dois pares por perfil não satisfazem os cinco pares e tamanhos previstos no
+protocolo de aceite. O resultado de 1,56% fica abaixo da meta de 50%.
+
+Os dados auditáveis estão em [evidências da conversa](evidencias/conversa-2026-12-17/).
+Para conferir os estados e tokens preservados, execute `node scripts/audit-conversation.js`.
+O auditor também confere os hashes das fontes preservadas em `fontes/` na pasta
+de evidências. O ensaio simples usou a versão anterior à correção do calendário
+do perfil de sprints. Os arquivos preservados permitem auditar ambas as versões.
+Para uma nova medição com consumo da franquia verificada, use
+`node scripts/benchmark-conversation.js 5 2 sprints --run --model gpt-6-luna --effort medium`.
+
+## Investigação de redução de tokens
+
+O fluxo de origem Markdown, os modelos e as respostas compactas foram avaliados
+por contagem local do JSON e equivalência de estados. Os resultados e limites
+estão em [Investigação de tokens](investigacao-tokens.md). A meta total de 50%
+continua sem comprovação em sessões reais do Codex.
+
 ## Pendências para o aceite
 
-1. Restaurar o provisionamento do shell em uma sessão permitida do Codex para
-   executar o benchmark isolado. Não alterar controles de aprovação automaticamente.
+A entrega de vínculos e os dois novos pares completos estão em
+[Organização e tokens por etapa](fluxo-completo.md). O agregado dessa rodada
+economizou 10,46%, com GitHub simulado. A prova real de vínculo e limpeza foi
+separada da medição. A meta geral permanece pendente.
+
+1. Configurar ou copiar um template Roadmap para confirmar, em teste autorizado,
+   campos de início/alvo e marcadores e verificar workflows preservados.
 2. Medir o fluxo completo com a nova interface compacta e comparar com um agente
    manual eficiente, permitindo scripts e chamadas agrupadas quando disponíveis.
    Fazer os pares, tamanhos e operações definidos em `escopo-mvp.md` e preservar
    resultados negativos. Não restringir artificialmente a rota manual para ganhar.
-3. Complementar integração em organização e seleção de Type nas views criadas,
-   conforme disponibilidade dos campos pela API, e revisar os PRs.
-   Pedro continua sendo o único revisor e aprovador.
+3. Rever workflows, milestones e métricas em outros estados/volumes antes de
+   prometer cobertura geral. A API não cria nem edita workflows e o aceite de
+   economia de tokens permanece pendente. Pedro continua sendo o único revisor e
+   aprovador de PRs.
 
 Para repetir somente o piloto de geração, após verificar custo/franquia:
 `node scripts/benchmark-agent.js 5 1 --run`. Esse script exige autorização explícita

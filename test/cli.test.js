@@ -26,11 +26,18 @@ test("pessoa/agente configura e adiciona fatos sem escrever scripts ou Markdown"
         "user",
         "--profile",
         "sprints",
+        "--type-mode",
+        "labels",
         "--start",
         "2026-12-07",
       ).status,
       0,
     );
+    const saved = JSON.parse(await readFile(config, "utf8"));
+    saved.milestones = [
+      { key: "mvp", title: "Primeira entrega", dueOn: "2027-01-30" },
+    ];
+    await writeFile(config, JSON.stringify(saved));
     assert.equal(
       run(
         "add",
@@ -49,6 +56,8 @@ test("pessoa/agente configura e adiciona fatos sem escrever scripts ou Markdown"
         "Exibir formulário",
         "--sprint",
         "S1",
+        "--milestone",
+        "mvp",
       ).status,
       0,
     );
@@ -57,6 +66,9 @@ test("pessoa/agente configura e adiciona fatos sem escrever scripts ou Markdown"
     assert.equal(JSON.parse(output.stdout).issues, 1);
     const full = JSON.parse(await readFile(plan, "utf8"));
     assert.equal(full.issues[0].type, "Feature");
+    assert.equal(full.typeMode, "labels");
+    assert.ok(full.issues[0].labels.includes("type:feature"));
+    assert.equal(full.issues[0].milestone, "mvp");
     assert.equal(full.issues[0].size, "S");
     assert.equal(run("apply", plan, "--account", "octocat").status, 1);
     assert.match(run("apply", plan, "--account", "octocat").stderr, /--yes/);

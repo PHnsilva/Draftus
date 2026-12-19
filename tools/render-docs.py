@@ -1,6 +1,8 @@
 """Gerar PDFs de documentação com ReportLab; não faz parte do runtime do produto."""
 from pathlib import Path
 from html import escape
+from datetime import date
+import argparse
 import re
 import textwrap
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Image, Preformatted, Table, TableStyle
@@ -23,7 +25,8 @@ def paragraph(text):
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'\1 (\2)', text)
     return Paragraph(escape(text).replace('**', '').replace('`', ''), styles['BodyPT'])
 
-def build(sources, output, include_diagram=True, document_date='07/12/2026'):
+def build(sources, output, include_diagram=True, document_date=None):
+    document_date = document_date or date.today().strftime('%d/%m/%Y')
     flow, buffer, code, table = [], [], None, []
     def flush_table():
         if not table:
@@ -92,8 +95,14 @@ def build(sources, output, include_diagram=True, document_date='07/12/2026'):
     SimpleDocTemplate(str(root/output), pagesize=A4, rightMargin=42, leftMargin=42,
                       topMargin=38, bottomMargin=42, title='Draftus - MVP', author='PHnsilva').build(flow, onFirstPage=footer, onLaterPages=footer)
 
-build(['docs/escopo-mvp.md'], 'docs/escopo-mvp.pdf')
-build(['docs/uso.md', 'docs/capacidades.md', 'docs/validacao.md'], 'docs/manual.pdf')
-comparison = root/'docs/comparacao-tokens.md'
-if comparison.exists():
-    build(['docs/comparacao-tokens.md'], 'docs/comparacao-tokens.pdf', include_diagram=False)
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Gerar PDFs de documentação.')
+    parser.add_argument('documents', nargs='*', choices=['escopo', 'manual', 'comparacao'])
+    args = parser.parse_args()
+    selected = args.documents or ['escopo', 'manual', 'comparacao']
+    if 'escopo' in selected:
+        build(['docs/escopo-mvp.md'], 'docs/escopo-mvp.pdf')
+    if 'manual' in selected:
+        build(['docs/uso.md', 'docs/capacidades.md', 'docs/validacao.md', 'docs/investigacao-tokens.md', 'docs/fluxo-completo.md'], 'docs/manual.pdf')
+    if 'comparacao' in selected and (root/'docs/comparacao-tokens.md').exists():
+        build(['docs/comparacao-tokens.md'], 'docs/comparacao-tokens.pdf', include_diagram=False)

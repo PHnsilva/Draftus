@@ -18,7 +18,7 @@ export class FakeGitHub {
       repos: Object.fromEntries(
         plan.target.repositories.map((r) => [
           r,
-          { meta: {}, issues: [], labels: [] },
+          { meta: {}, issues: [], labels: [], milestones: [] },
         ]),
       ),
     };
@@ -55,6 +55,7 @@ export class FakeGitHub {
         name: "Type",
         dataType: "ISSUE_TYPE",
       },
+      { id: this.id(), databaseId: this.n, name: "Labels", dataType: "LABELS" },
     );
     return structuredClone(this.state.project);
   }
@@ -96,7 +97,13 @@ export class FakeGitHub {
     const old = this.state.fields.find((v) => v.id === f.id);
     if (spec.options)
       for (const name of spec.options)
-        if (!old.options.some((o) => o.name === name))
+        if (
+          !old.options.some((o) =>
+            old.name === "Status"
+              ? o.name.toLowerCase() === name.toLowerCase()
+              : o.name === name,
+          )
+        )
           old.options.push({ id: this.id(), name });
     return structuredClone(old);
   }
@@ -117,7 +124,23 @@ export class FakeGitHub {
           .filter((f) => f.name === v.columns)
           .map((f) => ({ id: f.id, name: f.name })),
       },
+      visibleFields: v.visible
+        .map((name) => fields.find((f) => f.name === name))
+        .filter(Boolean)
+        .map((f) => ({ id: f.id, name: f.name })),
     });
+  }
+  async createMilestone(repo, spec) {
+    this.writes.push("milestone");
+    const milestone = {
+      number: this.state.repos[repo].milestones.length + 1,
+      title: spec.title,
+      description: spec.description ?? "",
+      due_on: spec.dueOn ? spec.dueOn + "T00:00:00Z" : null,
+      state: "open",
+    };
+    this.state.repos[repo].milestones.push(milestone);
+    return structuredClone(milestone);
   }
   items() {
     return structuredClone(this.itemList);
@@ -160,7 +183,7 @@ export class FakeGitHub {
   }
   async request(method, path, body) {
     this.transport.calls++;
-    this.writes.push(`${method} ${path}`);
+    if (method !== "GET") this.writes.push(`${method} ${path}`);
     const match = path.match(/^\/repos\/([^/]+\/[^/]+)\/(.*)$/);
     if (!match) throw new Error(`Fake desconhecido ${path}`);
     const repo = this.state.repos[match[1]],
@@ -172,7 +195,10 @@ export class FakeGitHub {
     if (tail === "issues") {
       const issue = {
         ...body,
-        type: { name: body.type },
+        ...(body.type ? { type: { name: body.type } } : {}),
+        ...(body.milestone !== undefined
+          ? { milestone: { number: body.milestone } }
+          : {}),
         labels: body.labels.map((name) => ({ name })),
         id: Number(this.id()),
         node_id: `I_${this.n}`,
@@ -191,6 +217,7 @@ export class FakeGitHub {
     }
     const number = Number(tail.split("/")[1]),
       issue = repo.issues.find((i) => i.number === number);
+    if (method === "GET") return structuredClone(issue);
     if (tail.includes("/issue-field-values")) {
       issue.issue_field_values ??= [];
       const field = this.state.fields.find(
@@ -210,7 +237,15 @@ export class FakeGitHub {
       return issue.issue_field_values;
     }
     Object.assign(issue, body, {
-      type: { name: body.type },
+      ...(body.type ? { type: { name: body.type } } : {}),
+      ...(body.milestone !== undefined
+        ? {
+            milestone:
+              body.milestone === null
+                ? null
+                : { number: body.milestone },
+          }
+        : {}),
       labels: body.labels.map((name) => ({ name })),
     });
     return structuredClone(issue);

@@ -1,0 +1,27 @@
+{
+  "namespace": "draftus-links-1797702656221",
+  "checks": [
+    "duas issues nativas",
+    "adoção pelo número sem duplicação",
+    "conteúdo e fechamento preservados",
+    "dois vínculos nativos com o Project",
+    "dependência nativa com original",
+    "reexecução sem mutações"
+  ],
+  "cleanup": [
+    "issue:57",
+    "issue:56",
+    "project"
+  ],
+  "first": {
+    "actions": 16,
+    "pending": [
+      {
+        "resource": "Backlog",
+        "reason": "Campos visíveis indisponíveis na API: Type. Confira na interface."
+      }
+    ],
+    "project": "https://github.com/users/PHnsilva/projects/18"
+  },
+  "secondActions": 0
+}
