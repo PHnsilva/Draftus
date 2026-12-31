@@ -474,7 +474,7 @@ export function compile(input) {
       options: [
         ...new Set([
           "Backlog",
-          "Ready",
+          ...(target.ownerType === "user" && target.templateStatusSyncConfirmed ? ["Todo"] : ["Ready"]),
           "In progress",
           "In review",
           "Done",

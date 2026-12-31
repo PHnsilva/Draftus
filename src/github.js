@@ -353,6 +353,9 @@ export class GitHub {
     const status = fields.find(f => f.name === plan.fieldNames.Status && f.dataType === "SINGLE_SELECT");
     const required = plan.fields.find(f => f.name === plan.fieldNames.Status)?.options ?? [];
     const normalize = s => s.toLowerCase().replace(/\s+/g, " ").trim();
+    const nativeStatuses = new Set(["draft", "backlog", "todo", "in progress", "in review", "done", "not planned", "duplicate"]);
+    assert(required.every(n => nativeStatuses.has(normalize(n))),
+      "Status do plano sem correspondência nativa. Use nomes de status do GitHub para sincronizar.");
     assert(status?.options && required.every(n => status.options.some(o => normalize(o.name) === normalize(n))),
       "Template sem opções de Status exigidas pelo plano; revise o template antes de criar.");
     return { id: source.id, statusOptions: status.options.map(o => o.name) };

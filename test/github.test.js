@@ -253,8 +253,11 @@ test("template de status exige confirmação, propriedade, privacidade e opçõe
   assert.equal((await api.validateStatusSyncTemplate(plan, "U_1")).id, "PVT_source");
   await assert.rejects(api.validateStatusSyncTemplate(plan, "U_2"), /mesmo proprietário/);
   await assert.rejects(api.validateStatusSyncTemplate({ ...plan, target: { templateId: "PVT_source" } }, "U_1"), /exige templateId/);
-  plan.fields[0].options.push("Ready");
+  plan.fields[0].options.push("Todo");
   await assert.rejects(api.validateStatusSyncTemplate(plan, "U_1"), /opções de Status/);
+  plan.fields[0].options.push("Ready");
+  api.connection = async () => [{ name: "Status", dataType: "SINGLE_SELECT", options: [{ name: "Backlog" }, { name: "Done" }, { name: "Ready" }] }];
+  await assert.rejects(api.validateStatusSyncTemplate(plan, "U_1"), /sem correspondência nativa/);
   api.transport.graphql = async () => ({ node: { id: "PVT_source", public: true, closed: false, owner: { id: "U_1" } } });
   await assert.rejects(api.validateStatusSyncTemplate(plan, "U_1"), /privado/);
 });

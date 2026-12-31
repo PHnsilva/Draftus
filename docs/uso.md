@@ -191,6 +191,9 @@ do toggle pela API. Confira a sincronização no novo Project antes de usá-lo.
 O GitHub documenta que cópias preservam essa configuração. Projects existentes
 e de organização não são alterados por essa exigência. A ativação não sincroniza
 imediatamente todos os itens. Veja [automação oficial](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations).
+Use opções de Status com nomes nativos, como Backlog, Todo, In progress,
+In review e Done. O perfil pessoal confirmado usa Todo no lugar de Ready por
+padrão. Valores personalizados sem correspondência não sincronizam a issue.
 
 ## Autenticação e recuperação
 
