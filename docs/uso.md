@@ -141,6 +141,42 @@ automaticamente em prazo. Se uma view Roadmap estiver selecionada, seus campos d
 início e entrega são preparados mesmo sem datas declaradas; issues sem datas ficam
 sem posição até alguém informar o cronograma.
 
+## Passagem MyTools com Kanban
+
+`handoff-preview` usa Kanban por padrão, com colunas por Status e tabela Backlog.
+Use `--profile simple` para apenas Backlog. A prévia é local e não grava no GitHub.
+`--project-number` seleciona um Project existente do mesmo proprietário.
+
+```powershell
+node bin/ghpo.js handoff-preview passagem.json --out plano.json --repo octocat/agenda --owner-type user --project-number 1 --planning planejamento.json
+node bin/ghpo.js organize plano.json --account octocat --adopt-existing
+```
+
+O arquivo de planejamento opcional declara somente os dados aprovados. As chaves
+de `items` são IDs da passagem. Para adotar uma issue existente, informe seu número
+e `preserveContent: true`. A prévia não cria issues e a aplicação exige `--yes`
+e `--adopt-existing`. A adoção acrescenta um marcador ao corpo original. Confira
+os efeitos antes de aplicar.
+
+```json
+{
+  "milestones": [{"key":"mvp","title":"Entrega inicial"}],
+  "items": {"WI-01":{"number":11,"preserveContent":true,"milestone":"mvp"}}
+}
+```
+
+Marcos são criados ou reutilizados somente quando declarados. Datas, prioridade e
+tamanho não são inferidos. `priority`, `size` e `area` podem ser informados por item.
+Na passagem MyTools v1, `milestones` também aceita objetos com `id`, `title` e
+opcionais `description`, `dueDate` (YYYY-MM-DD) e `sourceIds`. Use `milestoneId`
+em cada `workItems` para associar o marco. As fontes devem existir em `sources`.
+Sem essa lista, nenhum marco é deduzido. Não misture marcos da passagem com os
+de `--planning`. Os marcos propostos exigem revisão antes de aplicar.
+O vínculo do repositório e a inclusão de cada issue são verificados separadamente
+por ID. Views existentes divergentes e ajustes avançados não suportados ficam
+pendentes. Alterar Status no Project depende dos workflows e da sincronização do
+GitHub. O Draftus não confirma o toggle pela API.
+
 ## Revisar e aplicar
 
 ```powershell

@@ -46,6 +46,7 @@ options                   Perfis e convenções disponíveis.
 organization-preview INPUT --snapshot SNAPSHOT --out PREVIEW [--md MARKDOWN --journal JOURNAL]
   Compara dados locais estruturados; sem autenticação, IA ou escrita no GitHub.
 handoff-preview PASSAGEM --out CONFIG --repo OWNER/REPO --owner-type user|organization
+  [--profile kanban|simple --planning JSON --project-number NUMERO]
   [--review-out REVIEW --namespace NOME --result RESULT --project-root ROOT] Prévia local e revisão separada; sem GitHub.
 
 Requer Node >=24. Gravação GitHub: gh autenticado ou GH_TOKEN da própria pessoa.
@@ -178,7 +179,7 @@ export async function main(args = process.argv.slice(2), {createGitHub = () => n
   const { command, flags: f, positionals: p } = parse(args);
   const allowed = {
     "organization-preview":["snapshot","out","md","journal"],
-    "handoff-preview":["out","repo","owner-type","review-out","namespace","result","project-root"],
+    "handoff-preview":["out","repo","owner-type","review-out","namespace","result","project-root","profile","planning","project-number"],
     init: [
       "repo",
       "owner-type",
@@ -229,7 +230,7 @@ export async function main(args = process.argv.slice(2), {createGitHub = () => n
       "adopt-existing",
     ],
     show: ["full"],
-    preview: ["account", "journal", "full"],
+    preview: ["account", "journal", "full", "adopt-existing"],
     apply: [
       "account",
       "journal",
@@ -301,7 +302,7 @@ export async function main(args = process.argv.slice(2), {createGitHub = () => n
       assert(new Set(resolved).size===resolved.length,"Saídas colidem após resolução de links/junctions.");
     }
     for(const destination of [out,review,...(resultPath?[resultPath]:[])]){try{await stat(destination);throw new Error("Saída já existe: escolha outro caminho.");}catch(e){if(e.code!=="ENOENT")throw e;}}
-    const result=handoffPreview(await readJson(path),{target:{owner:f.repo.split("/")[0],ownerType:f["owner-type"],repositories:[f.repo]},namespace:f.namespace,reference:basename(path)});
+    const result=handoffPreview(await readJson(path),{target:{owner:f.repo.split("/")[0],ownerType:f["owner-type"],repositories:[f.repo],...(f["project-number"]?{projectNumber:Number(f["project-number"])}:{})},namespace:f.namespace,reference:basename(path),profile:f.profile??"kanban",planning:f.planning?await readJson(f.planning):{}});
     await writeJson(out,result.config,{exclusive:true});await writeJson(review,result.review,{exclusive:true});
     if(resultPath)await writeJson(resultPath,{stage:"planning",outputs:[{kind:"work-plan",path:outputRelative(out)},{kind:"review",path:outputRelative(review)}],validation:`Passagem MyTools v1 ${result.review.revision} validada estruturalmente; ${result.config.issues.length} itens compilados localmente. Fontes externas não verificadas semanticamente; achados na revisão. Zero escrita GitHub; aplicação exige autorização.`},{exclusive:true});
     return {config:out,review,...(resultPath?{result:resultPath}:{}),issues:result.config.issues.length,findings:result.review.findings.length,githubWrites:0,requiresApproval:true};

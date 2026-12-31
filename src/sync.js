@@ -49,8 +49,8 @@ function projectFieldUpdate(field, spec) {
 }
 function assignments(i, fm) {
   return {
-    [fm.Priority]: i.priority,
-    [fm.Tamanho]: i.size,
+    ...(i.priority !== null ? { [fm.Priority]: i.priority } : {}),
+    ...(i.size !== null ? { [fm.Tamanho]: i.size } : {}),
     [fm.Funcionalidade]: i.area,
     [fm.Sprint]: i.sprint,
     ...Object.fromEntries(
@@ -659,8 +659,8 @@ export async function sync(
           v,
         ]),
       ),
-      [fm.Priority]: i.priority,
-      [fm.Tamanho]: i.size,
+      ...(i.priority !== null ? { [fm.Priority]: i.priority } : {}),
+      ...(i.size !== null ? { [fm.Tamanho]: i.size } : {}),
       ...(isNew ? { [fm.Status]: issue.state === "closed" ? plan.flow.doneStatuses[0] : "Backlog" } : {}),
       [fm.Funcionalidade]: i.area,
       [fm.Sprint]: i.sprint,
