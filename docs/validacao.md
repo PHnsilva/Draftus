@@ -2,13 +2,16 @@
 
 ## Sincronização em novos Projects pessoais
 
-A API GraphQL não expõe o toggle Sync with issue status no schema consultado.
-O GitHub documenta que cópias preservam a configuração. O Draftus exige template
-privado do mesmo dono e confirmação explícita do operador. Valida as opções de
-Status por leitura e recusa a criação sem essas condições. A confirmação do
-toggle e a verificação final continuam na interface. A suíte usa dados simulados.
-Referência Triangulum consultada `42a9c8d7d11754849c920fd345a48081895795e5`.
-Consulte [uso](uso.md) para o procedimento.
+A criação normal e a cópia opcional permanecem disponíveis. A API utilizada não
+confirma o toggle Sync with issue status. A prévia e o resultado registram a
+verificação na interface oficial como pendência para novos Projects pessoais.
+O journal mantém essa pendência nas reexecuções do Project criado. Projects
+preexistentes não são alterados por essa regra. A documentação do GitHub informa
+que cópias preservam a configuração e que a ativação não sincroniza os itens
+imediatamente. Consulte [uso](uso.md) para o procedimento.
+
+Validação local com adaptador simulado e dados sintéticos: `node --test test/*.test.js`,
+231 testes aprovados. Nenhum Project remoto foi alterado nesta revisão.
 
 ## Integração MyTools na pilha de revisão
 

@@ -33,11 +33,26 @@ test("preview não grava; aplicação e segunda aplicação são idempotentes", 
   assert.equal(api.writes.length, before);
   assert.ok(!second.pending.some((p) => p.resource === "Roadmap"));
 });
-test("novo Project pessoal exige template confirmado antes de qualquer escrita", async () => {
+test("novo Project pessoal sem template pode ser criado e sinaliza verificação na interface", async () => {
   const { plan, api, options } = setup();
-  api.validateStatusSyncTemplate = async () => { throw Error("Template não confirmado"); };
-  await assert.rejects(sync(plan, api, options), /Template não confirmado/);
+  const preview = await sync(plan, api, { account: "octocat" });
+  assert.ok(preview.pending.some(p => p.resource === "project:create" && p.reason.includes("Codex")));
   assert.equal(api.writes.length, 0);
+  const result = await sync(plan, api, options);
+  assert.ok(result.operations.includes("project:create"));
+  assert.ok(result.pending.some(p => p.resource === result.project && p.reason.includes("Sync with issue status")));
+  const repeat = await sync(plan, api, options);
+  assert.equal(repeat.actions, 0);
+  assert.ok(repeat.pending.some(p => p.reason.includes("Sync with issue status")));
+});
+
+test("cópia opcional de template também exige confirmar a sincronização", async () => {
+  const input = structuredClone(source);
+  input.target.templateId = "PVT_synthetic";
+  const plan = compile(input), api = new FakeGitHub(plan);
+  const result = await sync(plan, api, { account: "octocat", apply: true });
+  assert.ok(result.operations.includes("project:create"));
+  assert.ok(result.pending.some(p => p.reason.includes("Sync with issue status")));
 });
 test("preview em Project novo projeta opções do Status padrão sem gravá-las", async () => {
   const { plan, api, options } = setup();
@@ -136,7 +151,7 @@ test("Backlog simple pessoal funciona sem Type e mantém tipo por rótulo", asyn
   };
   const options = { account: "octocat", apply: true, journal: emptyJournal(plan, "octocat") };
   const result = await sync(plan, api, options);
-  assert.deepEqual(result.pending, []);
+  assert.ok(result.pending.every(p => p.reason.includes("Sync with issue status")));
   assert.ok(api.state.views[0].visibleFields.some(f => f.name === "Labels"));
   assert.ok(api.state.repos["octocat/agenda"].issues.every(i => i.labels.some(l => l.name.startsWith("type:"))));
   assert.equal((await sync(plan, api, options)).actions, 0);
@@ -151,7 +166,7 @@ test("Type ausente no modo nativo gera aviso sem pendência de view", async () =
     return project;
   };
   const result = await sync(plan, api, { account: "octocat", apply: true });
-  assert.deepEqual(result.pending, []);
+  assert.ok(result.pending.every(p => p.reason.includes("Sync with issue status")));
   assert.ok(result.notices.some(n => n.reason.includes("Type")));
 });
 test("Kanban com 12 issues existentes vincula cartões e milestones sem inventar datas", async () => {

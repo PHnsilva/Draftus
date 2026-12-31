@@ -162,10 +162,6 @@ export async function sync(
     notices = [],
     resolved = {},
     issueStates = {};
-  if (!state.project && plan.target.ownerType === "user") {
-    await api.validateStatusSyncTemplate(plan, state.owner.node_id);
-    notices.push({ resource: "project:create", reason: "Sincronização será herdada do template privado confirmado pelo operador. A API não expõe o toggle para verificação automática." });
-  }
   const milestoneSpecs = new Map();
   for (const spec of plan.milestones)
     for (const repo of spec.repositories) {
@@ -414,6 +410,7 @@ export async function sync(
     project =
       (await write("project:create", async () => {
         const created = await api.createProject(plan, state.owner.node_id);
+        if (plan.target.ownerType === "user") journal.statusSyncReviewProjectId = created.id;
         if (apply && projectChanged) {
           journal.projectResetRequired = true;
           await save(journal);
@@ -427,6 +424,12 @@ export async function sync(
       state.linkedRepositories = refreshed.linkedRepositories;
     }
   }
+  if (plan.target.ownerType === "user" &&
+      (!state.project || journal.statusSyncReviewProjectId === project.id))
+    pending.push({
+      resource: project.url ?? "project:create",
+      reason: "A API não confirma Sync with issue status. Codex deve verificar no GitHub em Workflows → Statuses → Sync with issue status e ativar se necessário. Confira se o Project e os repositórios têm o mesmo owner e se os nomes das opções de Status correspondem aos status das issues. A ativação pode fechar ou reabrir issues em mudanças posteriores e não sincroniza imediatamente os itens existentes.",
+    });
   // Vincular o repositório ao Project é independente de adicionar seus cartões.
   for (const repo of plan.target.repositories) {
     const repositoryId = state.repos[repo].meta.node_id;

@@ -119,7 +119,6 @@ export function compile(input) {
       "projectNumber",
       "projectTitle",
       "templateId",
-      "templateStatusSyncConfirmed",
     ],
     "target",
   );
@@ -153,9 +152,6 @@ export function compile(input) {
       /^PVT_[\w-]+$/.test(target.templateId),
       "templateId deve ser um node ID de ProjectV2 autorizado.",
     );
-  if (target.templateStatusSyncConfirmed !== undefined)
-    assert(typeof target.templateStatusSyncConfirmed === "boolean" && target.templateId,
-      "templateStatusSyncConfirmed exige templateId e valor booleano.");
   const profile = choice(
     input.profile ?? "simple",
     Object.keys(profiles),
@@ -474,7 +470,7 @@ export function compile(input) {
       options: [
         ...new Set([
           "Backlog",
-          ...(target.ownerType === "user" && target.templateStatusSyncConfirmed ? ["Todo"] : ["Ready"]),
+          "Ready",
           "In progress",
           "In review",
           "Done",

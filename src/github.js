@@ -338,28 +338,6 @@ export class GitHub {
     );
     return project;
   }
-  async validateStatusSyncTemplate(plan, ownerId) {
-    const t = plan.target;
-    assert(t.templateId && t.templateStatusSyncConfirmed === true,
-      "Novo Project pessoal exige templateId privado com Sync with issue status confirmado na interface e templateStatusSyncConfirmed: true.");
-    const data = await this.transport.graphql(
-      `query($id:ID!){node(id:$id){... on ProjectV2{id public closed owner{... on User{id}}}}}`,
-      { id: t.templateId },
-    );
-    const source = data.node;
-    assert(source && source.id === t.templateId && !source.public && !source.closed && source.owner?.id === ownerId,
-      "Template deve ser um Project pessoal privado, aberto e do mesmo proprietário.");
-    const fields = await this.connection(source.id, "fields", FIELD_FRAGMENT);
-    const status = fields.find(f => f.name === plan.fieldNames.Status && f.dataType === "SINGLE_SELECT");
-    const required = plan.fields.find(f => f.name === plan.fieldNames.Status)?.options ?? [];
-    const normalize = s => s.toLowerCase().replace(/\s+/g, " ").trim();
-    const nativeStatuses = new Set(["draft", "backlog", "todo", "in progress", "in review", "done", "not planned", "duplicate"]);
-    assert(required.every(n => nativeStatuses.has(normalize(n))),
-      "Status do plano sem correspondência nativa. Use nomes de status do GitHub para sincronizar.");
-    assert(status?.options && required.every(n => status.options.some(o => normalize(o.name) === normalize(n))),
-      "Template sem opções de Status exigidas pelo plano; revise o template antes de criar.");
-    return { id: source.id, statusOptions: status.options.map(o => o.name) };
-  }
   async linkRepository(projectId, repositoryId) {
     return this.mutate("linkProjectV2ToRepository", { projectId, repositoryId },
       "LinkProjectV2ToRepositoryInput", "repository{id}");

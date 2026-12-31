@@ -176,24 +176,21 @@ trabalho; os números de issues e o Project não são portáveis para outra cont
 
 `target.templateId` permite copiar um Project autorizado e configurado previamente,
 sem incluir rascunhos nem itens originais. O GitHub copia views, campos, insights e
-workflows configurados, exceto workflows de auto-add. A API REST cria o layout
+workflows configurados, exceto workflows de auto-add. O template é opcional e a
+criação normal continua disponível. Para novos Projects pessoais, a prévia e o
+resultado registram uma pendência para o Codex verificar **Workflows → Statuses →
+Sync with issue status** na interface oficial e ativar se necessário. A API usada
+pelo Draftus não confirma essa configuração, mesmo ao copiar um template. Confira
+o proprietário e a correspondência dos nomes de Status com os status das issues.
+A ativação pode fechar ou reabrir issues em mudanças posteriores e não sincroniza
+imediatamente os itens existentes. O journal mantém a pendência nas reexecuções do
+Project criado; o Draftus não registra a verificação como concluída automaticamente.
+Veja a [documentação do GitHub](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations).
+
+A API REST cria o layout
 Roadmap e os campos DATE, mas não define os campos de início/alvo nem os marcadores.
 Configure-os uma vez no template ou na interface; datas de issues continuam
 explícitas. O programa não apaga views extras nem altera definições globais.
-
-Para criar um Project pessoal, forneça `target.templateId` de um Project privado,
-aberto e do mesmo proprietário. Ative **Workflows → Statuses → Sync with issue
-status** no template e confirme na interface. Declare então
-`target.templateStatusSyncConfirmed: true` na configuração. A prévia verifica
-proprietário, privacidade e opções de Status do template. Sem confirmação, a
-criação é recusada. A confirmação é uma declaração do operador, não uma leitura
-do toggle pela API. Confira a sincronização no novo Project antes de usá-lo.
-O GitHub documenta que cópias preservam essa configuração. Projects existentes
-e de organização não são alterados por essa exigência. A ativação não sincroniza
-imediatamente todos os itens. Veja [automação oficial](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations).
-Use opções de Status com nomes nativos, como Backlog, Todo, In progress,
-In review e Done. O perfil pessoal confirmado usa Todo no lugar de Ready por
-padrão. Valores personalizados sem correspondência não sincronizam a issue.
 
 ## Autenticação e recuperação
 
