@@ -1,5 +1,13 @@
 # Validação e continuidade
 
+## Plano nativo para Dodocx
+
+O descritor de `handoff-preview --result` aponta para o plano nativo separado da
+configuração. A integração foi reproduzida com Dodocx `903c9bf` e entrada r2
+em pasta temporária. `sync-prepare` aceitou o plano com revisão r2 e estado
+pendente. O teste integrado sintético pode ser executado com `DODOCX_DIR`
+apontando para uma cópia local do Dodocx. Nenhum recurso remoto foi alterado.
+
 ## Passagem com Kanban e adoção
 
 A prévia MyTools seleciona Kanban e Backlog por padrão. O perfil simples permanece

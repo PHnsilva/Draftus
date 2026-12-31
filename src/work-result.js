@@ -1,4 +1,4 @@
-import { realpath, lstat } from 'node:fs/promises';
+import { realpath, lstat, readFile } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { assert, hash } from './core.js';
 import { writeJson } from './files.js';
@@ -37,7 +37,23 @@ export async function prepareWorkResult({ root, planPath, journalPath, resultPat
     try { await lstat(path); throw Error('Saída já existe. Escolha outro caminho.'); }
     catch (e) { if (e.code !== 'ENOENT') throw e; }
   }
-  return { plan: within(paths[0]), result: within(paths[2]), stage: stagePath ? within(paths[3]) : null,
+  let stagePlan=within(paths[0]);
+  if(stagePath){
+    const nativePath=paths[0]+'.work-plan.json';
+    let native;
+    try{native=JSON.parse(await readFile(nativePath,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
+    if(native){
+      assert(native.kind==='draftus-work-plan'&&native.version===1&&native.project?.id&&native.revision,
+        'Plano nativo inválido.');
+      const config=JSON.parse(await readFile(paths[0],'utf8'));
+      assert(hash(native.config)===hash(config),'Plano nativo diverge da configuração.');
+      const actualNative=await physical(nativePath),r=relative(actualRoot,actualNative);
+      assert(r&&!isAbsolute(r)&&!r.split(/[\\/]/).includes('..'),'Plano nativo fora da raiz real.');
+      assert(!normalized.includes(process.platform==='win32'?actualNative.toLowerCase():actualNative),'Plano nativo colide com saída.');
+      stagePlan=within(nativePath);
+    }
+  }
+  return { plan: within(paths[0]), stagePlan, result: within(paths[2]), stage: stagePath ? within(paths[3]) : null,
     resultPath: paths[2], stagePath: stagePath ? paths[3] : null };
 }
 
@@ -62,7 +78,7 @@ export async function saveWorkResult(paths, config, plan, result, journal) {
     bindings, pending: result.pending ?? [], requiresReview: Boolean(result.pending?.length) };
   await writeJson(paths.resultPath, output, { exclusive: true });
   if (paths.stagePath) await writeJson(paths.stagePath, {
-    stage: 'planning', outputs: [{ kind: 'work-plan', path: paths.plan }, { kind: 'work-result', path: paths.result }],
+    stage: 'planning', outputs: [{ kind: 'work-plan', path: paths.stagePlan??paths.plan }, { kind: 'work-result', path: paths.result }],
     validation: `Draftus aplicou o plano ${config.namespace}. ${Object.keys(result.issues).length} links de issues retornados; ${output.pending.length} pendências registradas. Conferir pendências antes de aprovar a etapa.`,
   }, { exclusive: true });
   return output;

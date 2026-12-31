@@ -12,7 +12,7 @@ export function validateHandoff(data){
   const refs=(values,c,min=0)=>{strings(values,c,min);for(const v of values){id(v);assert(sets[c].has(v),`Referência inexistente: ${v}`);}};
   data.sources.forEach(i=>text(i.reference,"Fonte"));
   data.requirements.forEach(i=>{text(i.statement,"Requisito");strings(i.acceptance,"Aceite");refs(i.sourceIds,"sources",1);refs(i.dependsOn,"requirements");});
-  data.workItems.forEach(i=>{text(i.title,"Item");refs(i.requirementIds,"requirements",1);refs(i.dependsOn,"workItems");});
+  data.workItems.forEach(i=>{text(i.title,"Item");refs(i.requirementIds,"requirements",1);refs(i.dependsOn,"workItems");if(i.sourceIds!==undefined)refs(i.sourceIds,"sources");});
   data.useCases.forEach(i=>{text(i.name,"Caso de uso");strings(i.steps,"Passos",1);refs(i.requirementIds,"requirements",1);});
   data.architecture.forEach(i=>{text(i.statement,"Arquitetura");refs(i.requirementIds,"requirements");refs(i.sourceIds,"sources",1);});
   data.uiFlows.forEach(i=>{text(i.name,"Jornada");strings(i.steps,"Passos",1);refs(i.useCaseIds,"useCases",1);});
@@ -95,7 +95,7 @@ export function handoffPreview(input,{target,namespace,reference="passagem.json"
   }
   const issues=items.map(w=>{
     const reqs=w.requirementIds.map(k=>requirements.get(k)),dependencies=graph.get(w.id);
-    return {key:keys.get(w.id),title:w.title,...(w.milestoneId?{milestone:milestoneKey(w.milestoneId)}:{}),...(annotations[w.id]??{}),objective:reqs.map(r=>r.statement).join("\n"),acceptance:[...new Set(reqs.flatMap(r=>r.acceptance))],dependsOn:[...dependencies].map(k=>keys.get(k)),refs:[
+    return {key:keys.get(w.id),title:w.title,...(w.milestoneId?{milestone:milestoneKey(w.milestoneId)}:{}),...(annotations[w.id]??{}),sourceIds:[...new Set([...reqs.flatMap(r=>r.sourceIds),...(w.sourceIds??[]),...(suppliedMilestones.find(m=>m.id===w.milestoneId)?.sourceIds??[])])],objective:reqs.map(r=>r.statement).join("\n"),acceptance:[...new Set(reqs.flatMap(r=>r.acceptance))],dependsOn:[...dependencies].map(k=>keys.get(k)),refs:[
       `MyTools ${data.project.id} | revisão ${data.revision} | ${reference}`,
       `Item ${w.id} | requisitos ${w.requirementIds.join(", ")}`,
       ...[...new Set(reqs.flatMap(r=>r.sourceIds))].map(k=>`${k} | ${sources.get(k)}`),

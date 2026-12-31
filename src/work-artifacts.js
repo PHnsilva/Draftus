@@ -1,6 +1,12 @@
 import {handoffPreview} from './handoff.js';
 import {assert,compile} from './core.js';
 const md=v=>String(v).replaceAll('|','\\|').replaceAll('\n','<br>');
+// O plano de passagem é distinto da configuração executável da CLI.
+export function nativeWorkPlan(data,result){
+  compile(result.config);
+  return {version:1,kind:'draftus-work-plan',project:data.project,revision:data.revision,
+    config:result.config,mapping:result.review.mapping,source:result.review.source,requiresApproval:true};
+}
 // Documentos são tarefas declaradas pelo produtor; nenhuma inferência de escopo.
 export function workArtifacts(data,options,documents=[]){
   assert(Array.isArray(documents),'documents: lista esperada.');
@@ -13,5 +19,5 @@ export function workArtifacts(data,options,documents=[]){
   }
   compile(result.config);
   const markdown=['# Planejamento',`Projeto: ${md(data.project.name)} | Revisão: ${md(data.revision)}`,'','Prévia local; aplicação externa requer aprovação própria.','','| ID | Título | Dependências |','| --- | --- | --- |',...result.config.issues.map(i=>`| ${md(i.key)} | ${md(i.title)} | ${(i.dependsOn??[]).map(md).join(', ')} |`),'',...result.config.issues.flatMap(i=>[`## ${md(i.key)} — ${md(i.title)}`,i.objective??'',...(i.tasks??[]).map(t=>`- [ ] ${t}`),...(i.acceptance??[]).map(a=>`- Aceite: ${a}`),...(i.refs??[]).map(r=>`- Fonte: ${r}`),''])].join('\n');
-  return {...result,markdown,workPlan:{version:1,kind:'draftus-work-plan',project:data.project,revision:data.revision,config:result.config,mapping:result.review.mapping,source:result.review.source,requiresApproval:true}};
+  return {...result,markdown,workPlan:nativeWorkPlan(data,result)};
 }
