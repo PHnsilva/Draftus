@@ -8,6 +8,8 @@ import {compile} from "../src/core.js";
 import {main} from "../bin/ghpo.js";
 import {sync,emptyJournal} from "../src/sync.js";
 import {FakeGitHub} from "./fake-github.js";
+import {execFileSync} from "node:child_process";
+import {createRequire} from "node:module";
 const source=JSON.parse(await readFile(new URL("./fixtures/mytools-v1.json",import.meta.url),"utf8"));
 const target={owner:"octocat",ownerType:"user",repositories:["octocat/agenda"]};
 test("exemplo real do contrato MyTools v1 preserva agrupamento, critérios, IDs, revisão e dúvidas",()=>{
@@ -131,7 +133,11 @@ test("CLI escreve configuração nativa e revisão separada sem rede ou alteraç
   const fetchBefore=global.fetch;global.fetch=()=>{throw Error("Rede proibida neste teste");};
   try{
     const result=await main(["handoff-preview",input,"--out",out,"--repo","octocat/agenda","--owner-type","user","--result",join(root,"result.json"),"--project-root",root]);
-    const stage=JSON.parse(await readFile(result.result));assert.equal(stage.stage,"planning");assert.deepEqual(stage.outputs.map(i=>i.kind),["work-plan","review"]);assert.equal(stage.outputs[0].path,"plan.json");assert.match(stage.validation,/Zero escrita GitHub/);
+    const stage=JSON.parse(await readFile(result.result));assert.equal(stage.stage,"planning");assert.deepEqual(stage.outputs.map(i=>i.kind),["work-plan","review"]);assert.equal(stage.outputs[0].path,"plan.json.work-plan.json");assert.match(stage.validation,/Zero escrita GitHub/);
+    const native=JSON.parse(await readFile(result.workPlan,"utf8"));
+    assert.equal(native.kind,"draftus-work-plan");assert.deepEqual(native.project,source.project);
+    assert.equal(native.revision,source.revision);assert.deepEqual(native.config,JSON.parse(await readFile(out,"utf8")));
+    assert.equal(compile(native.config).issues.length,2);
     assert.equal(result.githubWrites,0);assert.equal((JSON.parse(await readFile(result.review))).findings.length,2);
     assert.equal(compile(JSON.parse(await readFile(out))).issues.length,2);assert.equal(await readFile(input,"utf8"),before);
     await assert.rejects(main(["handoff-preview",input,"--out",out,"--repo","octocat/agenda","--owner-type","user"]),/já existe/);
@@ -139,6 +145,25 @@ test("CLI escreve configuração nativa e revisão separada sem rede ou alteraç
     await assert.rejects(main(["handoff-preview",input,"--out",join(root,"new.json"),"--repo","octocat/agenda","--owner-type","user","--yes"]),/inválida/);
   }finally{global.fetch=fetchBefore;await rm(root,{recursive:true,force:true});}
 });
+test("CLI e Dodocx preparam a passagem nativa sem publicar",{skip:!process.env.DODOCX_DIR},async()=>{
+  const root=await mkdtemp(join(tmpdir(),"draftus-dodocx-")),lib=process.env.DODOCX_DIR;
+  try{
+    const dodocx=join(lib,"bin","dodocx.cjs"),project=join(root,"project"),fs=await import("node:fs/promises");
+    // O perfil documental real produz passagem e perfil em .mytools/.
+    const require=createRequire(import.meta.url),input=require(join(lib,"tests","profile-fixture.cjs")).fixture("aplicacao");
+    const inputPath=join(root,"input.json");await fs.writeFile(inputPath,JSON.stringify(input));
+    execFileSync(process.execPath,[dodocx,"generate","--input",inputPath,"--out",project,"--handoff","--json"],{stdio:"pipe"});
+    const out=join(project,".mytools","draftus","config.json"),stage=join(project,".mytools","draftus","etapa.json");
+    const result=await main(["handoff-preview",join(project,".mytools","passagem.json"),"--out",out,"--repo","octocat/agenda","--owner-type","user","--result",stage,"--project-root",project]);
+    const prepared=JSON.parse(execFileSync(process.execPath,[dodocx,"sync-prepare","--root",project,"--results",".mytools/draftus/etapa.json","--out",".mytools/manifesto.json","--json"],{encoding:"utf8"}));
+    assert.equal(prepared.results[0].revision,"r1");assert.equal(prepared.results[0].approval,"pending");
+    const manifest=JSON.parse(await readFile(join(project,".mytools","manifesto.json"),"utf8"));
+    assert.deepEqual(manifest.results[0].sourceIds,["SRC-01"]);
+    assert.equal(JSON.parse(await readFile(result.workPlan)).kind,"draftus-work-plan");
+    assert.equal(compile(JSON.parse(await readFile(out))).issues.length,1);
+  }finally{await rm(root,{recursive:true,force:true});}
+});
+
 test("resultado recusa escape por junction e colisão física entre saídas",async t=>{
   const fs=await import("node:fs/promises"),root=await mkdtemp(join(tmpdir(),"draftus-handoff-links-")),outside=await mkdtemp(join(tmpdir(),"draftus-outside-"));
   try{

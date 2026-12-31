@@ -143,6 +143,13 @@ sem posição até alguém informar o cronograma.
 
 ## Passagem MyTools com Kanban
 
+Com `--result`, a prévia grava a configuração executável em `--out`, a revisão
+separada e o plano nativo em `<out>.work-plan.json`. O descritor de etapa aponta
+para esse plano, que inclui projeto e revisão para `Dodocx sync-prepare`.
+Use a configuração em `organize`. Ao salvar o resultado aplicado com
+`--stage-result`, mantenha o plano nativo ao lado da configuração para que o
+descritor aponte a ele. Nenhuma prévia autoriza escrita no GitHub.
+
 `handoff-preview` usa Kanban por padrão, com colunas por Status e tabela Backlog.
 Use `--profile simple` para apenas Backlog. A prévia é local e não grava no GitHub.
 `--project-number` seleciona um Project existente do mesmo proprietário.

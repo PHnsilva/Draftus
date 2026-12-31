@@ -312,6 +312,7 @@ export function compile(input) {
         "tasks",
         "acceptance",
         "refs",
+        "sourceIds",
         "labels",
         "number",
         "preserveContent",
@@ -419,6 +420,7 @@ export function compile(input) {
       tasks: strings(i.tasks, "tasks"),
       acceptance: strings(i.acceptance, "acceptance"),
       refs: strings(i.refs, "refs"),
+      ...(i.sourceIds!==undefined?{sourceIds:strings(i.sourceIds,"sourceIds")}:{}),
       labels: labels.map((name) => {
         assert(
           name.length <= 50 && !/[\r\n]/.test(name),

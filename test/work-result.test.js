@@ -62,6 +62,15 @@ test('saídas exigem aplicação explícita e não sobrescrevem arquivos', async
   assert.equal(await readFile(join(root, 'stage.json'), 'utf8'), 'preservar');
 });
 
+test('retorno aplicado referencia o plano nativo quando disponível', async t => {
+  const {root,config,run}=await fixture(t);
+  const handoff=JSON.parse(await readFile(new URL('./fixtures/mytools-v1.json',import.meta.url)));
+  const {nativeWorkPlan}=await import('../src/work-artifacts.js');
+  await writeFile(join(root,'plan.json.work-plan.json'),JSON.stringify(nativeWorkPlan(handoff,handoffPreview(handoff,{target:config.target}))));
+  await run();
+  assert.equal((await json(join(root,'stage.json'))).outputs[0].path,'plan.json.work-plan.json');
+});
+
 test('reexecução com novos arquivos usa journal e não duplica issues', async t => {
   const { root, api, args, run } = await fixture(t);
   await run();

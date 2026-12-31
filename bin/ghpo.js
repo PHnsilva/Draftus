@@ -11,6 +11,7 @@ import { sync, emptyJournal } from "../src/sync.js";
 import { summarizeFlow } from "../src/metrics.js";
 import { reconcile } from "../src/reconcile.js";
 import {handoffPreview} from "../src/handoff.js";
+import {nativeWorkPlan} from "../src/work-artifacts.js";
 import {prepareWorkResult, saveWorkResult} from "../src/work-result.js";
 import {stat} from "node:fs/promises";
 import {organizationPreview,organizationMarkdown} from "../src/organization.js";
@@ -291,21 +292,25 @@ export async function main(args = process.argv.slice(2), {createGitHub = () => n
     assert(f.out&&f.repo&&f["owner-type"],"Informe --out, --repo e --owner-type; nenhuma autenticação é necessária.");
     const out=resolve(f.out),review=resolve(f["review-out"]??f.out+".review.json");
     assert(out!==path&&review!==path&&out!==review,"Preserve a passagem e use saídas separadas.");
-    const resultPath=f.result?resolve(f.result):null,projectRoot=resolve(f["project-root"]??process.cwd());
+    const resultPath=f.result?resolve(f.result):null,workPlanPath=resultPath?out+".work-plan.json":null,projectRoot=resolve(f["project-root"]??process.cwd());
     const outputRelative=destination=>{const r=relative(projectRoot,destination);assert(r&&!isAbsolute(r)&&!r.split(/[\\/]/).includes(".."),"Saída do resultado deve estar dentro da pasta do projeto.");return r.replaceAll("\\","/");};
     if(resultPath){
-      assert(![path,out,review].includes(resultPath),"Resultado deve usar arquivo separado.");[out,review,resultPath].forEach(outputRelative);
+      assert(new Set([path,out,review,workPlanPath,resultPath]).size===5,"Resultado deve usar arquivo separado.");[out,review,workPlanPath,resultPath].forEach(outputRelative);
       const actualRoot=await realpath(projectRoot);
       const futureRealpath=async destination=>{let parent=destination;const suffix=[];for(;;){try{return join(await realpath(parent),...suffix);}catch(e){if(e.code!=="ENOENT")throw e;const next=dirname(parent);assert(next!==parent,"Não foi possível resolver saída.");suffix.unshift(basename(parent));parent=next;}}};
       const resolved=[];
-      for(const destination of [out,review,resultPath]){const actual=await futureRealpath(destination),r=relative(actualRoot,actual);assert(r&&!isAbsolute(r)&&!r.split(/[\\/]/).includes(".."),"Saída resolve para fora da pasta real do projeto (link/junction).");resolved.push(process.platform==="win32"?actual.toLowerCase():actual);}
+      for(const destination of [out,review,workPlanPath,resultPath]){const actual=await futureRealpath(destination),r=relative(actualRoot,actual);assert(r&&!isAbsolute(r)&&!r.split(/[\\/]/).includes(".."),"Saída resolve para fora da pasta real do projeto (link/junction).");resolved.push(process.platform==="win32"?actual.toLowerCase():actual);}
       assert(new Set(resolved).size===resolved.length,"Saídas colidem após resolução de links/junctions.");
     }
-    for(const destination of [out,review,...(resultPath?[resultPath]:[])]){try{await stat(destination);throw new Error("Saída já existe: escolha outro caminho.");}catch(e){if(e.code!=="ENOENT")throw e;}}
-    const result=handoffPreview(await readJson(path),{target:{owner:f.repo.split("/")[0],ownerType:f["owner-type"],repositories:[f.repo],...(f["project-number"]?{projectNumber:Number(f["project-number"])}:{})},namespace:f.namespace,reference:basename(path),profile:f.profile??"kanban",planning:f.planning?await readJson(f.planning):{}});
+    for(const destination of [out,review,...(resultPath?[workPlanPath,resultPath]:[])]){try{await stat(destination);throw new Error("Saída já existe: escolha outro caminho.");}catch(e){if(e.code!=="ENOENT")throw e;}}
+    const input=await readJson(path);
+    const result=handoffPreview(input,{target:{owner:f.repo.split("/")[0],ownerType:f["owner-type"],repositories:[f.repo],...(f["project-number"]?{projectNumber:Number(f["project-number"])}:{})},namespace:f.namespace,reference:basename(path),profile:f.profile??"kanban",planning:f.planning?await readJson(f.planning):{}});
     await writeJson(out,result.config,{exclusive:true});await writeJson(review,result.review,{exclusive:true});
-    if(resultPath)await writeJson(resultPath,{stage:"planning",outputs:[{kind:"work-plan",path:outputRelative(out)},{kind:"review",path:outputRelative(review)}],validation:`Passagem MyTools v1 ${result.review.revision} validada estruturalmente; ${result.config.issues.length} itens compilados localmente. Fontes externas não verificadas semanticamente; achados na revisão. Zero escrita GitHub; aplicação exige autorização.`},{exclusive:true});
-    return {config:out,review,...(resultPath?{result:resultPath}:{}),issues:result.config.issues.length,findings:result.review.findings.length,githubWrites:0,requiresApproval:true};
+    if(resultPath){
+      await writeJson(workPlanPath,nativeWorkPlan(input,result),{exclusive:true});
+      await writeJson(resultPath,{stage:"planning",outputs:[{kind:"work-plan",path:outputRelative(workPlanPath)},{kind:"review",path:outputRelative(review)}],validation:`Passagem MyTools v1 ${result.review.revision} validada estruturalmente; ${result.config.issues.length} itens compilados localmente. Fontes externas não verificadas semanticamente; achados na revisão. Zero escrita GitHub; aplicação exige autorização.`},{exclusive:true});
+    }
+    return {config:out,review,...(resultPath?{result:resultPath,workPlan:workPlanPath}:{}),issues:result.config.issues.length,findings:result.review.findings.length,githubWrites:0,requiresApproval:true};
   }
   if (command === "reconcile") return withLock(path + ".reconcile", async () =>
     reconcile(await readJson(path), new GitHub(), { account: f.account, apply: !!f.yes }));
