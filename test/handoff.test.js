@@ -6,6 +6,8 @@ import {join} from "node:path";
 import {handoffPreview,validateHandoff} from "../src/handoff.js";
 import {compile} from "../src/core.js";
 import {main} from "../bin/ghpo.js";
+import {sync,emptyJournal} from "../src/sync.js";
+import {FakeGitHub} from "./fake-github.js";
 const source=JSON.parse(await readFile(new URL("./fixtures/mytools-v1.json",import.meta.url),"utf8"));
 const target={owner:"octocat",ownerType:"user",repositories:["octocat/agenda"]};
 test("exemplo real do contrato MyTools v1 preserva agrupamento, critérios, IDs, revisão e dúvidas",()=>{
@@ -16,7 +18,67 @@ test("exemplo real do contrato MyTools v1 preserva agrupamento, critérios, IDs,
   assert.deepEqual(review.openQuestions,source.openQuestions);assert.equal(review.githubWrites,0);assert.equal(review.requiresApproval,true);
   assert.deepEqual(source,before);assert.equal(compile(config).issues.length,2);
   assert.equal(compile(config).typeMode,"labels");
+  assert.equal(config.profile,"kanban");
+  assert.deepEqual(compile(config).views.map(v=>v.name),["Kanban","Backlog"]);
+  assert.equal(compile(config).views[0].columns,"Status");
+  assert.ok(compile(config).issues.every(i=>i.priority===null&&i.size===null));
   assert.ok(compile(config).views.every(v=>v.visible.includes("Labels")&&!v.visible.includes("Type")));
+});
+
+test("planejamento explícito associa marcos sem datas e adota issues por número sem duplicar",async()=>{
+  const planning={milestones:[{key:"mvp",title:"Entrega inicial"}],items:{
+    "WI-01":{number:11,preserveContent:true,milestone:"mvp"},
+    "WI-02":{number:12,preserveContent:true,milestone:"mvp",priority:"High",size:"S"}
+  }};
+  const {config,review}=handoffPreview(source,{target,planning});
+  const plan=compile(config),api=new FakeGitHub(plan),journal=emptyJournal(plan,"octocat");
+  assert.equal(review.validation.milestones,1);assert.ok(!plan.milestones[0].dueOn);
+  assert.equal(plan.issues[0].priority,null);assert.equal(plan.issues[1].priority,"High");
+  const repo=api.state.repos["octocat/agenda"];
+  repo.issues=[11,12].map((number)=>({id:number,node_id:`I_${number}`,number,title:`Original ${number}`,body:"Texto humano",state:"open",labels:[]}));
+  await assert.rejects(sync(plan,api,{account:"octocat",journal}),/não está gerenciada/);
+  const preview=await sync(plan,api,{account:"octocat",journal,adoptExisting:true});
+  assert.equal(api.writes.length,0);assert.ok(!preview.operations.some(o=>o.startsWith("issue:create:")));
+  await sync(plan,api,{account:"octocat",journal,adoptExisting:true,apply:true});
+  assert.equal(repo.issues.length,2);assert.equal(api.itemList.length,2);
+  assert.equal(api.state.linkedRepositories.length,1);assert.equal(repo.milestones.length,1);
+  assert.ok(repo.issues.every(i=>i.title.startsWith("Original")&&i.body.includes("Texto humano")&&i.milestone));
+  assert.equal((await sync(plan,api,{account:"octocat",journal,adoptExisting:true,apply:true})).actions,0);
+});
+
+test("perfil simples é opcional e rejeita anotações sem identidade ou marco declarado",()=>{
+  assert.deepEqual(compile(handoffPreview(source,{target,profile:"simple"}).config).views.map(v=>v.name),["Backlog"]);
+  assert.throws(()=>handoffPreview(source,{target,planning:{items:{"WI-01":{number:11}}}}),/preserveContent/);
+  assert.throws(()=>handoffPreview(source,{target,planning:{items:{"WI-01":{milestone:"missing"}}}}),/não declarado/);
+});
+
+test("marcos opcionais da passagem preservam IDs, fontes, datas explícitas e vínculos",()=>{
+  const data=structuredClone(source);
+  data.milestones=[{id:"M-01",title:"Entrega inicial",description:"Escopo aprovado",sourceIds:["SRC-01"]},
+    {id:"M-02",title:"Revisão",dueDate:"2027-03-10"}];
+  data.workItems[0].milestoneId="M-01";data.workItems[1].milestoneId="M-02";
+  const {config,review}=handoffPreview(data,{target}),plan=compile(config);
+  assert.equal(plan.milestones.length,2);assert.equal(plan.milestones[0].dueOn,undefined);
+  assert.equal(plan.milestones[1].dueOn,"2027-03-10");
+  assert.deepEqual(plan.issues.map(i=>i.milestone),["M-01","M-02"]);
+  assert.ok(plan.issues[0].refs.some(r=>r.includes("SRC-01")));assert.equal(review.validation.milestones,2);
+  const bad=structuredClone(data);bad.workItems[0].milestoneId="MISSING";
+  assert.throws(()=>handoffPreview(bad,{target}),/Milestone inexistente/);
+  bad.workItems[0].milestoneId="M-01";bad.milestones[0].sourceIds=["MISSING"];
+  assert.throws(()=>handoffPreview(bad,{target}),/Fonte inexistente/);
+});
+
+test("reutiliza marco existente por número somente com seleção explícita e preserva metadados",async()=>{
+  const data=structuredClone(source);data.milestones=[{id:"M-01",title:"Proposta",description:"Descrição proposta"}];
+  data.workItems[0].milestoneId="M-01";
+  const plan=compile(handoffPreview(data,{target,planning:{existingMilestones:{"M-01":5}}}).config);
+  const api=new FakeGitHub(plan);api.state.repos["octocat/agenda"].milestones=[{number:5,title:"Marco humano",description:"Original",state:"open"}];
+  const preview=await sync(plan,api,{account:"octocat"});
+  assert.ok(preview.notices.some(n=>n.reason.includes("preservado")));
+  assert.ok(!preview.operations.some(o=>o.startsWith("milestone:create:")));
+  await sync(plan,api,{account:"octocat",apply:true});
+  assert.equal(api.state.repos["octocat/agenda"].milestones[0].description,"Original");
+  assert.equal(api.state.repos["octocat/agenda"].issues.find(i=>i.milestone)?.milestone?.number,5);
 });
 test("sem workItems gera itens de requisitos e preserva dependências",()=>{
   const data=structuredClone(source);data.workItems=[];const {config}=handoffPreview(data,{target});

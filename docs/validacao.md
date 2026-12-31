@@ -1,5 +1,20 @@
 # Validação e continuidade
 
+## Passagem com Kanban e adoção
+
+A prévia MyTools seleciona Kanban e Backlog por padrão. O perfil simples permanece
+opcional. Marcos e estimativas só são associados quando declarados. Testes locais
+cobrem adoção por número, vínculos por ID, preservação de conteúdo e reexecução.
+Uma consulta real somente leitura confirmou que a passagem de validação produz
+12 itens e não propõe recriar nem vincular novamente os itens já associados.
+Nenhum recurso remoto foi modificado nessa consulta.
+O contrato opcional de milestones da passagem foi validado com dados sintéticos e
+com uma entrada local de 4 marcos sem datas e 12 vínculos. A entrada foi apenas lida.
+A prévia com marcos existentes selecionados por número não propôs criar issues,
+cartões, vínculos de repositório ou marcos. Foram avisadas quatro divergências de
+metadados dos marcos. A associação proposta requer revisão humana.
+`node --test test/*.test.js` aprovou 235 testes, sem falhas ou skips.
+
 ## Sincronização em novos Projects pessoais
 
 A criação normal e a cópia opcional permanecem disponíveis. A API utilizada não

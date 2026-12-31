@@ -20,12 +20,54 @@ export function validateHandoff(data){
   acyclic(data.requirements);acyclic(data.workItems);return data;
 }
 const nativeKey=s=>/^[A-Za-z][\w-]{0,63}$/.test(s)?s:`id-${hash(s).slice(0,16)}`;
-export function handoffPreview(input,{target,namespace,reference="passagem.json"}={}){
+const milestoneKey=nativeKey;
+export function handoffPreview(input,{target,namespace,reference="passagem.json",profile="kanban",planning={}}={}){
   const data=validateHandoff(input);assert(target,"Informe --repo e --owner-type para definir o alvo da prévia local.");
+  assert(["kanban","simple"].includes(profile),"Perfil de passagem deve ser kanban ou simple.");
+  assert(planning && typeof planning==="object" && !Array.isArray(planning),"Planejamento deve ser objeto.");
+  for(const k of Object.keys(planning))assert(["milestones","items","preserveMilestones","existingMilestones"].includes(k),`Planejamento: campo desconhecido ${k}.`);
+  const annotations=planning.items??{};
+  assert(annotations && typeof annotations==="object" && !Array.isArray(annotations),"Planejamento items deve ser objeto por ID.");
+  assert(planning.milestones===undefined||Array.isArray(planning.milestones),"Milestones deve ser uma lista explícita.");
+  const suppliedMilestones=data.milestones??[];
+  assert(Array.isArray(suppliedMilestones),"milestones: lista esperada.");
+  const milestoneIds=new Set();
+  for(const m of suppliedMilestones){
+    assert(m&&typeof m==="object", "Milestone inválido.");
+    id(m.id);text(m.title,"Título do milestone");
+    assert(!milestoneIds.has(m.id),`Milestone repetido: ${m.id}.`);milestoneIds.add(m.id);
+    if(m.description!==undefined)text(m.description,"Descrição do milestone");
+    if(m.sourceIds!==undefined){strings(m.sourceIds,"Fontes do milestone");for(const s of m.sourceIds)assert(data.sources.some(v=>v.id===s),`Fonte inexistente: ${s}.`);}
+  }
+  assert(new Set(suppliedMilestones.map(m=>milestoneKey(m.id))).size===suppliedMilestones.length,"Colisão de chaves de milestones.");
+  const preserveMilestones=planning.preserveMilestones??[];
+  strings(preserveMilestones,"preserveMilestones");
+  for(const k of preserveMilestones)assert(milestoneIds.has(k),`Milestone inexistente para preservação: ${k}.`);
+  const existingMilestones=planning.existingMilestones??{};
+  assert(existingMilestones&&typeof existingMilestones==="object"&&!Array.isArray(existingMilestones),"existingMilestones deve mapear IDs para números.");
+  for(const [k,n] of Object.entries(existingMilestones)){
+    assert(milestoneIds.has(k)&&Number.isInteger(n)&&n>0,`Milestone existente inválido: ${k}.`);
+  }
+  assert(new Set(Object.values(existingMilestones)).size===Object.keys(existingMilestones).length,"Milestone existente repetido.");
+  for(const w of data.workItems)if(w.milestoneId!==undefined&&w.milestoneId!==null)
+    assert(milestoneIds.has(w.milestoneId),`Milestone inexistente em ${w.id}: ${w.milestoneId}.`);
+  assert(!suppliedMilestones.length||planning.milestones===undefined,"Declare milestones na passagem ou no planejamento, sem misturar fontes.");
   const requirements=new Map(data.requirements.map(r=>[r.id,r])),sources=new Map(data.sources.map(s=>[s.id,s.reference]));
   const items=data.workItems.map(w=>structuredClone(w));
   const covered=new Set(items.flatMap(w=>w.requirementIds));
   for(const r of data.requirements)if(!covered.has(r.id))items.push({id:r.id,title:Array.from(r.statement).slice(0,160).join(""),requirementIds:[r.id],dependsOn:[]});
+  for(const [id,values] of Object.entries(annotations)){
+    assert(items.some(w=>w.id===id),`Planejamento: item inexistente ${id}.`);
+    assert(values && typeof values==="object" && !Array.isArray(values),`Planejamento inválido para ${id}.`);
+    for(const k of Object.keys(values))assert(["milestone","priority","size","area","number","preserveContent"].includes(k),`Planejamento: campo desconhecido ${k}.`);
+    const supplied=data.workItems.find(w=>w.id===id)?.milestoneId;
+    if(supplied&&values.milestone!==undefined)assert(values.milestone===milestoneKey(supplied),`Milestone conflitante para ${id}.`);
+    if(values.number!==undefined||values.preserveContent!==undefined)
+      assert(Number.isInteger(values.number)&&values.number>0&&values.preserveContent===true,
+        `Adoção de ${id} exige number e preserveContent: true.`);
+  }
+  const numbers=Object.values(annotations).map(v=>v.number).filter(n=>n!==undefined);
+  assert(new Set(numbers).size===numbers.length,"Número de issue repetido no planejamento.");
   const mapping=items.map(w=>({id:w.id,key:nativeKey(w.id),requirementIds:w.requirementIds}));
   assert(new Set(mapping.map(m=>m.key)).size===mapping.length,"Colisão de chaves: escolha IDs distintos.");
   const keys=new Map(mapping.map(m=>[m.id,m.key])),owners=new Map();
@@ -53,15 +95,20 @@ export function handoffPreview(input,{target,namespace,reference="passagem.json"
   }
   const issues=items.map(w=>{
     const reqs=w.requirementIds.map(k=>requirements.get(k)),dependencies=graph.get(w.id);
-    return {key:keys.get(w.id),title:w.title,objective:reqs.map(r=>r.statement).join("\n"),acceptance:[...new Set(reqs.flatMap(r=>r.acceptance))],dependsOn:[...dependencies].map(k=>keys.get(k)),refs:[
+    return {key:keys.get(w.id),title:w.title,...(w.milestoneId?{milestone:milestoneKey(w.milestoneId)}:{}),...(annotations[w.id]??{}),objective:reqs.map(r=>r.statement).join("\n"),acceptance:[...new Set(reqs.flatMap(r=>r.acceptance))],dependsOn:[...dependencies].map(k=>keys.get(k)),refs:[
       `MyTools ${data.project.id} | revisão ${data.revision} | ${reference}`,
       `Item ${w.id} | requisitos ${w.requirementIds.join(", ")}`,
       ...[...new Set(reqs.flatMap(r=>r.sourceIds))].map(k=>`${k} | ${sources.get(k)}`),
+      ...(suppliedMilestones.find(m=>m.id===w.milestoneId)?.sourceIds??[]).map(k=>`${k} | ${sources.get(k)}`),
       ...reqs.filter(r=>r.dependsOn.length).map(r=>`${r.id} depende de ${r.dependsOn.join(", ")}`),
     ]};
   });
-  const config={version:1,namespace:namespace??nativeKey(data.project.id),target,profile:"simple",...(target.ownerType==="user"?{typeMode:"labels"}:{}),dependencies:true,issues};
+  const config={version:1,namespace:namespace??nativeKey(data.project.id),target,profile,
+    defaults:{priority:null,size:null},...(suppliedMilestones.length?{milestones:suppliedMilestones.map(m=>({key:milestoneKey(m.id),title:m.title,...(m.description!==undefined?{description:m.description}:{}),...(m.dueDate!=null?{dueOn:m.dueDate}:{}),...(preserveMilestones.includes(m.id)||existingMilestones[m.id]?{preserveExisting:true}:{}),...(existingMilestones[m.id]?{existingNumbers:Object.fromEntries(target.repositories.map(repo=>[repo,existingMilestones[m.id]]))}:{})}))}:planning.milestones!==undefined?{milestones:planning.milestones}:{}),
+    ...(profile==="kanban"?{views:["Kanban","Backlog",...(issues.some(i=>i.area)?["Por funcionalidade"]:[])]}:{}),
+    ...(target.ownerType==="user"?{typeMode:"labels"}:{}),dependencies:true,issues};
   const plan=compile(config);
-  findings.push({id:"PLANNING-DEFAULTS",severity:"info",location:"config",evidence:"Perfil simple; padrões Task/Medium/M do Draftus, sem estimativas fornecidas pela passagem.",impact:"Padrões não representam estimativas aprovadas.",suggestion:"Revisar metodologia, tipo, prioridade, tamanho e calendário antes da aplicação."});
-  return {config,review:{version:1,kind:"draftus-handoff-review",project:data.project,revision:data.revision,source:{reference,digest:hash(data)},mapping,sources:data.sources,openQuestions:data.openQuestions,findings,requiresApproval:true,githubWrites:0,validation:{issues:plan.issues.length,dependencies:plan.issues.reduce((n,i)=>n+i.dependsOn.length,0),limitations:["Não valida semanticamente fontes ou documentos.","Não extrai requisitos de prosa.","Não escreve no GitHub.","Arquitetura e jornadas não são convertidas automaticamente em novas tarefas."]}}};
+  if(numbers.length)findings.push({id:"EXISTING-ISSUES",severity:"info",location:"config.issues",evidence:`${numbers.length} issues identificadas por número.`,impact:"Adoção exige --adopt-existing e aprovação da escrita; o marcador de gestão será acrescentado ao corpo.",suggestion:"Conferir a prévia e os vínculos reais antes de aplicar."});
+  findings.push({id:"PLANNING-DEFAULTS",severity:"info",location:"config",evidence:`Perfil ${profile}; prioridade e tamanho somente quando fornecidos no planejamento.`,impact:"Itens sem estimativa permanecem sem valor atribuído.",suggestion:"Revisar perfil, marcos e metadados fornecidos antes da aplicação."});
+  return {config,review:{version:1,kind:"draftus-handoff-review",project:data.project,revision:data.revision,source:{reference,digest:hash(data)},mapping,sources:data.sources,openQuestions:data.openQuestions,findings,requiresApproval:true,githubWrites:0,validation:{issues:plan.issues.length,dependencies:plan.issues.reduce((n,i)=>n+i.dependsOn.length,0),profile,views:plan.views.map(v=>v.name),milestones:plan.milestones.length,limitations:["Não valida semanticamente fontes ou documentos.","Não extrai requisitos de prosa.","Não escreve no GitHub.","Issues existentes exigem number, preserveContent e adoção explícita; títulos não estabelecem identidade.","Views e workflows dependem das capacidades da API; agrupamentos não garantem sincronização de status.","Arquitetura e jornadas não são convertidas automaticamente em novas tarefas."]}}};
 }

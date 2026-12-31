@@ -49,8 +49,8 @@ function projectFieldUpdate(field, spec) {
 }
 function assignments(i, fm) {
   return {
-    [fm.Priority]: i.priority,
-    [fm.Tamanho]: i.size,
+    ...(i.priority !== null ? { [fm.Priority]: i.priority } : {}),
+    ...(i.size !== null ? { [fm.Tamanho]: i.size } : {}),
     [fm.Funcionalidade]: i.area,
     [fm.Sprint]: i.sprint,
     ...Object.fromEntries(
@@ -165,9 +165,11 @@ export async function sync(
   const milestoneSpecs = new Map();
   for (const spec of plan.milestones)
     for (const repo of spec.repositories) {
+      const selectedNumber=spec.existingNumbers?.[repo];
       const matches = (state.repos[repo].milestones ?? []).filter(
-        (m) => m.title.toLowerCase() === spec.title.toLowerCase(),
+        (m) => selectedNumber!==undefined ? m.number===selectedNumber : m.title.toLowerCase() === spec.title.toLowerCase(),
       );
+      assert(selectedNumber===undefined||matches.length===1,`Milestone #${selectedNumber} não encontrado em ${repo}.`);
       assert(
         matches.length <= 1,
         "Milestone duplicado: " + spec.title + " em " + repo + ".",
@@ -178,12 +180,17 @@ export async function sync(
           existing.state === "open",
           "Milestone " + spec.title + " está fechado em " + repo + ".",
         );
-        if (spec.description !== undefined)
+        if (spec.preserveExisting) {
+          if (existing.title!==spec.title || (spec.description!==undefined && (existing.description??"")!==spec.description) ||
+              (spec.dueOn!==undefined && day(existing.due_on)!==spec.dueOn))
+            notices.push({resource:`${repo}:${spec.key}`,reason:"Milestone existente preservado com metadados diferentes do proposto; revisar na interface."});
+        }
+        if (!spec.preserveExisting && spec.description !== undefined)
           assert(
             (existing.description ?? "") === spec.description,
             "Milestone " + spec.title + " tem outra descrição em " + repo + "; revise antes de aplicar.",
           );
-        if (spec.dueOn !== undefined)
+        if (!spec.preserveExisting && spec.dueOn !== undefined)
           assert(
             day(existing.due_on) === spec.dueOn,
             "Milestone " + spec.title + " tem outra data em " + repo + "; revise antes de aplicar.",
@@ -659,8 +666,8 @@ export async function sync(
           v,
         ]),
       ),
-      [fm.Priority]: i.priority,
-      [fm.Tamanho]: i.size,
+      ...(i.priority !== null ? { [fm.Priority]: i.priority } : {}),
+      ...(i.size !== null ? { [fm.Tamanho]: i.size } : {}),
       ...(isNew ? { [fm.Status]: issue.state === "closed" ? plan.flow.doneStatuses[0] : "Backlog" } : {}),
       [fm.Funcionalidade]: i.area,
       [fm.Sprint]: i.sprint,

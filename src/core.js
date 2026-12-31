@@ -179,7 +179,10 @@ export function compile(input) {
     ...input.defaults,
   };
   keys(defaults, ["type", "priority", "size"], "defaults");
-  for (const [k, v] of Object.entries(defaults)) text(v, `defaults.${k}`, 60);
+  for (const [k, v] of Object.entries(defaults)) {
+    if (v === null && (k === "priority" || k === "size")) continue;
+    text(v, `defaults.${k}`, 60);
+  }
   const rules = input.rules ?? {};
   keys(rules, ["typeByKind", "priorityByImpact", "sizeByEffort"], "rules");
   const mappings = {
@@ -246,16 +249,27 @@ export function compile(input) {
   if (profile === "sprints")
     assert(calendar.length > 0, "Perfil sprints exige calendário explícito.");
   const milestones = list(input.milestones ?? [], "milestones").map((m) => {
-    keys(m, ["key", "title", "description", "dueOn", "repositories"], "milestone");
+    keys(m, ["key", "title", "description", "dueOn", "repositories", "preserveExisting", "existingNumbers"], "milestone");
+    assert(m.preserveExisting===undefined||typeof m.preserveExisting==="boolean","preserveExisting deve ser booleano.");
     const repositories = strings(m.repositories ?? target.repositories, "milestone.repositories");
     assert(
       repositories.length > 0 && repositories.every((repo) => target.repositories.includes(repo)),
       "Milestone deve apontar para repositórios do alvo.",
     );
+    if(m.existingNumbers!==undefined){
+      assert(m.existingNumbers&&typeof m.existingNumbers==="object"&&!Array.isArray(m.existingNumbers),"existingNumbers deve mapear repositórios para números.");
+      for(const [repo,n] of Object.entries(m.existingNumbers)){
+        assert(repositories.includes(repo),"Repositório do milestone fora do alvo.");
+        integer(n,1,2147483647,"milestone.existingNumbers");
+      }
+      assert(m.preserveExisting===true,"existingNumbers exige preserveExisting: true.");
+    }
     const result = {
       key: text(m.key, "milestone.key", 64),
       title: text(m.title, "milestone.title", 200),
       repositories,
+      ...(m.preserveExisting!==undefined?{preserveExisting:m.preserveExisting}:{}),
+      ...(m.existingNumbers!==undefined?{existingNumbers:m.existingNumbers}:{}),
       ...(m.description !== undefined
         ? { description: text(m.description, "milestone.description", 1000) }
         : {}),
@@ -311,6 +325,7 @@ export function compile(input) {
     const repo = i.repo ?? target.repositories[0];
     assert(target.repositories.includes(repo), "Repositório fora do alvo.");
     const value = (explicit, map, keyName, fallback) => {
+      if (explicit === null && fallback === null) return null;
       if (explicit !== undefined) return text(explicit, keyName, 60);
       if (i[keyName] !== undefined) {
         assert(Object.hasOwn(map, i[keyName]), `${keyName}: valor sem regra.`);
@@ -487,7 +502,7 @@ export function compile(input) {
           ...Object.values(mappings.priorityByImpact),
           defaults.priority,
           ...issues.map((i) => i.priority),
-        ]),
+        ].filter((v) => v !== null)),
       ],
     },
     {
@@ -498,7 +513,7 @@ export function compile(input) {
           ...Object.values(mappings.sizeByEffort),
           defaults.size,
           ...issues.map((i) => i.size),
-        ]),
+        ].filter((v) => v !== null)),
       ],
     },
   ];
@@ -674,7 +689,8 @@ export function renderIssue(plan, issue, resolved = {}) {
     };
   }
   const sprint = plan.calendar.find((s) => s.name === issue.sprint);
-  const title = `${issue.sprint ? `[${issue.sprint}]` : ""}[${issue.size}] ${issue.title}`;
+  const prefix = `${issue.sprint ? `[${issue.sprint}]` : ""}${issue.size ? `[${issue.size}]` : ""}`;
+  const title = `${prefix ? prefix + " " : ""}${issue.title}`;
   const section = (name, lines) =>
     lines.length ? `\n\n## ${name}\n\n${lines.join("\n")}` : "";
   const deps = issue.dependsOn.map((k) => resolved[k]?.html_url ?? `@${k}`);
@@ -685,7 +701,7 @@ export function renderIssue(plan, issue, resolved = {}) {
       issue.refs.map((r) => `- ${r}`),
     ) +
     section("Planejamento", [
-      `Tipo: ${issue.type} | Prioridade: ${issue.priority} | Tamanho: ${issue.size}`,
+      [`Tipo: ${issue.type}`, ...(issue.priority ? [`Prioridade: ${issue.priority}`] : []), ...(issue.size ? [`Tamanho: ${issue.size}`] : [])].join(" | "),
       `Sprint: ${issue.sprint ?? "Sem sprint"}${sprint ? ` (${sprint.start} a ${addDays(sprint.start, sprint.days - 1)})` : ""}${issue.area ? ` | Funcionalidade: ${issue.area}` : ""}`,
     ]) +
     section(
