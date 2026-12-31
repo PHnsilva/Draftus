@@ -57,6 +57,10 @@ consulta nem modifica o catálogo global de tipos. `labels` acrescenta rótulos
 específicos e preserva os demais. Tipo, prioridade e tamanho também constam no
 corpo e nos campos próprios.
 
+Se um campo de sistema como Type não tiver ID REST no Project, a view usa os
+campos disponíveis e retorna um aviso em `notices`. Para projetos sem catálogo
+de tipos, selecione `typeMode: "labels"` para rastrear o tipo por rótulo.
+
 Milestones são declarados por chave, separados de sprints:
 
 ```json

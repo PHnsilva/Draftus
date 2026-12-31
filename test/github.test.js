@@ -231,3 +231,11 @@ test("Project pessoal cria view agrupada pela API REST", async () => {
   assert.equal(sent[1], "/users/octocat/projectsV2/13/views");
   assert.deepEqual(sent[2].group_by, [2]);
 });
+test("view pessoal envia somente IDs disponíveis, sem exigir Type", async () => {
+  let sent;
+  const api = new GitHub({ request: async (...args) => { sent = args; return {}; } });
+  await api.createView({ target: { owner: "octocat", ownerType: "user" } }, { number: 1 },
+    { name: "Backlog", layout: "TABLE_LAYOUT", visible: ["Title", "Type", "Labels", "Status"] },
+    [{ name: "Title", databaseId: 1 }, { name: "Labels", databaseId: 2 }, { name: "Status", databaseId: 3 }]);
+  assert.deepEqual(sent[2].visible_fields, [1, 2, 3]);
+});

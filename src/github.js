@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { assert } from "./core.js";
+import { resolveViewFields } from "./view-fields.js";
 
 export class ApiError extends Error {
   constructor(message, status) {
@@ -433,7 +434,7 @@ export class GitHub {
   }
   async createView(plan, project, view, fields) {
     const byName = new Map(fields.map((f) => [f.name, f]));
-    const visible = view.visible.map((n) => byName.get(n)).filter(Boolean);
+    const visible = resolveViewFields(view, fields).view.visible;
     {
       const id = (n) => {
         const v = byName.get(n)?.databaseId;
@@ -446,7 +447,7 @@ export class GitHub {
         filter: view.filter ?? "",
         ...(view.layout === "ROADMAP_LAYOUT"
           ? {}
-          : { visible_fields: visible.map((f) => id(f.name)) }),
+          : { visible_fields: visible.map(id) }),
         ...(view.group ? { group_by: [id(view.group)] } : {}),
         ...(view.columns ? { vertical_group_by: [id(view.columns)] } : {}),
       };

@@ -1,4 +1,5 @@
 import { assert, hash, marker, renderIssue, verifyPlan } from "./core.js";
+import { resolveViewFields } from "./view-fields.js";
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const day = (timestamp) => timestamp?.slice?.(0, 10) ?? null;
@@ -158,6 +159,7 @@ export async function sync(
     );
   const actions = [],
     pending = [],
+    notices = [],
     resolved = {},
     issueStates = {};
   const milestoneSpecs = new Map();
@@ -714,12 +716,18 @@ export async function sync(
     assert(matches.length <= 1, `View duplicada: ${view.name}.`);
     const createdView = matches.length === 0;
     if (!matches.length) {
+      // Na prévia, campos planejados ainda não possuem databaseId.
+      const availableFields = apply ? fields : fields.map(f =>
+        f.id?.startsWith("pending:") ? { ...f, databaseId: 0 } : f);
+      const { view: resolvedView, unavailable } = resolveViewFields(
+        view.layout === "ROADMAP_LAYOUT" ? { ...view, visible: [] } : view, availableFields);
+      const optional = unavailable.filter(n => ["Title", "Type", "Labels"].includes(n));
+      if (optional.length) notices.push({ resource: view.name,
+        reason: `Campos de sistema sem ID REST disponível: ${optional.join(", ")}. A view usa os demais campos; o tipo permanece registrado na issue.` });
       await write(`view:create:${view.name}`, () =>
-        api.createView(plan, project, view, fields),
+        api.createView(plan, project, resolvedView, fields),
       );
-      const missing = view.visible.filter(
-        (name) => !fields.some((f) => f.name === name),
-      );
+      const missing = unavailable.filter(n => !optional.includes(n));
       if (missing.length)
         pending.push({
           resource: view.name,
@@ -760,6 +768,7 @@ export async function sync(
     actions: actions.length,
     operations: actions,
     pending,
+    ...(notices.length ? { notices } : {}),
     issues: Object.fromEntries(
       Object.entries(resolved).map(([k, v]) => [k, v.html_url]),
     ),

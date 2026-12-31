@@ -118,6 +118,36 @@ test("modo por rótulos evita gravar tipo nativo e é idempotente", async () => 
   );
   assert.equal((await sync(plan, api, options)).actions, 0);
 });
+test("Backlog simple pessoal funciona sem Type e mantém tipo por rótulo", async () => {
+  const config = structuredClone(source);
+  config.profile = "simple"; config.typeMode = "labels"; config.views = ["Backlog"];
+  const plan = compile(config), api = new FakeGitHub(plan);
+  const createProject = api.createProject.bind(api);
+  api.createProject = async (...args) => {
+    const project = await createProject(...args);
+    api.state.fields = api.state.fields.filter(f => f.name !== "Type");
+    return project;
+  };
+  const options = { account: "octocat", apply: true, journal: emptyJournal(plan, "octocat") };
+  const result = await sync(plan, api, options);
+  assert.deepEqual(result.pending, []);
+  assert.ok(api.state.views[0].visibleFields.some(f => f.name === "Labels"));
+  assert.ok(api.state.repos["octocat/agenda"].issues.every(i => i.labels.some(l => l.name.startsWith("type:"))));
+  assert.equal((await sync(plan, api, options)).actions, 0);
+});
+test("Type ausente no modo nativo gera aviso sem pendência de view", async () => {
+  const config = structuredClone(source); config.profile = "simple"; config.views = ["Backlog"];
+  const plan = compile(config), api = new FakeGitHub(plan);
+  const createProject = api.createProject.bind(api);
+  api.createProject = async (...args) => {
+    const project = await createProject(...args);
+    api.state.fields = api.state.fields.filter(f => f.name !== "Type");
+    return project;
+  };
+  const result = await sync(plan, api, { account: "octocat", apply: true });
+  assert.deepEqual(result.pending, []);
+  assert.ok(result.notices.some(n => n.reason.includes("Type")));
+});
 test("milestone com metadados divergentes é conflito antes de qualquer escrita", async () => {
   const config = structuredClone(source);
   config.milestones = [
