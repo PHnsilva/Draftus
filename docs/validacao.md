@@ -1,5 +1,14 @@
 # Validação e continuidade
 
+## Integração MyTools na pilha de revisão
+
+O contrato MyTools v1 da revisão `5618f6a44c117f4711032d9d4e9595da87843719`
+é atendido pela prévia `handoff-preview` e pelo retorno de aplicação com
+`organize --work-result --stage-result --project-root`. Os testes locais usam
+dados sintéticos e adaptador simulado. A revisão da referência Triangulum
+consultada foi `42a9c8d7d11754849c920fd345a48081895795e5`.
+Veja [retorno do planejamento](resultado-mytools.md) para comandos e limites.
+
 ## Campos de views sem ID REST
 
 Views usam apenas IDs disponíveis. Campos de sistema ausentes geram avisos em

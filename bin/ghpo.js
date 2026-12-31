@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { resolve, dirname, basename } from "node:path";
+import { resolve, dirname, basename, relative, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
@@ -10,6 +10,11 @@ import { GitHub } from "../src/github.js";
 import { sync, emptyJournal } from "../src/sync.js";
 import { summarizeFlow } from "../src/metrics.js";
 import { reconcile } from "../src/reconcile.js";
+import {handoffPreview} from "../src/handoff.js";
+import {prepareWorkResult, saveWorkResult} from "../src/work-result.js";
+import {stat} from "node:fs/promises";
+import {organizationPreview,organizationMarkdown} from "../src/organization.js";
+import {writeFile} from "node:fs/promises";
 
 const HELP = `Draftus (ghpo) - organização local de GitHub Issues e Projects
 
@@ -25,7 +30,9 @@ add CONFIG --key KEY --title TÍTULO [--kind task|feature|bug|docs|test]
   --task, --accept, --ref e --label podem se repetir. Sem --title, abre menu.
 plan CONFIG --out PLAN     Compila tudo localmente; retorna resumo compacto.
 organize CONFIG --account LOGIN [--yes] [--journal JOURNAL] [--full]
+  [--work-result FILE --stage-result FILE --project-root ROOT]
   Compila e consulta/aplica em uma chamada, sem reescrever os fatos no chat.
+  Com --yes, salva o resultado aplicado e, opcionalmente, o descritor MyTools.
 reconcile CONFIG --account LOGIN [--yes]
   Vincula issues existentes e aplica apenas campos, dependências e views declarados.
 show PLAN [--full]         Mostra resumo ou plano completo.
@@ -36,6 +43,10 @@ apply PLAN --account LOGIN --yes [--journal JOURNAL] [--ack-uncertain] [--adopt-
 metrics CONFIG --account LOGIN
   Consulta métricas de fluxo sob demanda; não cria arquivos nem roda em organize.
 options                   Perfis e convenções disponíveis.
+organization-preview INPUT --snapshot SNAPSHOT --out PREVIEW [--md MARKDOWN --journal JOURNAL]
+  Compara dados locais estruturados; sem autenticação, IA ou escrita no GitHub.
+handoff-preview PASSAGEM --out CONFIG --repo OWNER/REPO --owner-type user|organization
+  [--review-out REVIEW --namespace NOME --result RESULT --project-root ROOT] Prévia local e revisão separada; sem GitHub.
 
 Requer Node >=24. Gravação GitHub: gh autenticado ou GH_TOKEN da própria pessoa.
 Sem API de IA, servidor, telemetria ou dependências npm. Veja docs/uso.md.
@@ -163,9 +174,11 @@ async function wizardConfig(config) {
     rl.close();
   }
 }
-export async function main(args = process.argv.slice(2)) {
+export async function main(args = process.argv.slice(2), {createGitHub = () => new GitHub()} = {}) {
   const { command, flags: f, positionals: p } = parse(args);
   const allowed = {
+    "organization-preview":["snapshot","out","md","journal"],
+    "handoff-preview":["out","repo","owner-type","review-out","namespace","result","project-root"],
     init: [
       "repo",
       "owner-type",
@@ -207,6 +220,9 @@ export async function main(args = process.argv.slice(2)) {
     organize: [
       "account",
       "journal",
+      "work-result",
+      "stage-result",
+      "project-root",
       "yes",
       "full",
       "ack-uncertain",
@@ -260,6 +276,36 @@ export async function main(args = process.argv.slice(2)) {
     };
   assert(p.length === 1, "Informe exatamente um arquivo.");
   const path = resolve(p[0]);
+  if(command==="organization-preview"){
+    assert(f.snapshot&&f.out,"Informe --snapshot e --out.");
+    const targets=[resolve(f.out),...(f.md?[resolve(f.md)]:[])];
+    assert(new Set(targets).size===targets.length&&!targets.some(t=>[path,resolve(f.snapshot),...(f.journal?[resolve(f.journal)]:[])].includes(t)),"Preserve entradas e use saídas distintas.");
+    for(const target of targets)await stat(target).then(()=>{throw Error("Saída já existe.");},e=>{if(e.code!=="ENOENT")throw e;});
+    const preview=organizationPreview(await readJson(path),await readJson(f.snapshot),{journal:f.journal?await readJson(f.journal):undefined});
+    await writeJson(targets[0],preview,{exclusive:true});
+    if(f.md)await writeFile(targets[1],organizationMarkdown(preview),{flag:"wx",mode:0o600});
+    return {preview:targets[0],digest:preview.digest,actions:preview.operations.length,pending:preview.pending.length,githubWrites:0};
+  }
+  if(command==="handoff-preview"){
+    assert(f.out&&f.repo&&f["owner-type"],"Informe --out, --repo e --owner-type; nenhuma autenticação é necessária.");
+    const out=resolve(f.out),review=resolve(f["review-out"]??f.out+".review.json");
+    assert(out!==path&&review!==path&&out!==review,"Preserve a passagem e use saídas separadas.");
+    const resultPath=f.result?resolve(f.result):null,projectRoot=resolve(f["project-root"]??process.cwd());
+    const outputRelative=destination=>{const r=relative(projectRoot,destination);assert(r&&!isAbsolute(r)&&!r.split(/[\\/]/).includes(".."),"Saída do resultado deve estar dentro da pasta do projeto.");return r.replaceAll("\\","/");};
+    if(resultPath){
+      assert(![path,out,review].includes(resultPath),"Resultado deve usar arquivo separado.");[out,review,resultPath].forEach(outputRelative);
+      const actualRoot=await realpath(projectRoot);
+      const futureRealpath=async destination=>{let parent=destination;const suffix=[];for(;;){try{return join(await realpath(parent),...suffix);}catch(e){if(e.code!=="ENOENT")throw e;const next=dirname(parent);assert(next!==parent,"Não foi possível resolver saída.");suffix.unshift(basename(parent));parent=next;}}};
+      const resolved=[];
+      for(const destination of [out,review,resultPath]){const actual=await futureRealpath(destination),r=relative(actualRoot,actual);assert(r&&!isAbsolute(r)&&!r.split(/[\\/]/).includes(".."),"Saída resolve para fora da pasta real do projeto (link/junction).");resolved.push(process.platform==="win32"?actual.toLowerCase():actual);}
+      assert(new Set(resolved).size===resolved.length,"Saídas colidem após resolução de links/junctions.");
+    }
+    for(const destination of [out,review,...(resultPath?[resultPath]:[])]){try{await stat(destination);throw new Error("Saída já existe: escolha outro caminho.");}catch(e){if(e.code!=="ENOENT")throw e;}}
+    const result=handoffPreview(await readJson(path),{target:{owner:f.repo.split("/")[0],ownerType:f["owner-type"],repositories:[f.repo]},namespace:f.namespace,reference:basename(path)});
+    await writeJson(out,result.config,{exclusive:true});await writeJson(review,result.review,{exclusive:true});
+    if(resultPath)await writeJson(resultPath,{stage:"planning",outputs:[{kind:"work-plan",path:outputRelative(out)},{kind:"review",path:outputRelative(review)}],validation:`Passagem MyTools v1 ${result.review.revision} validada estruturalmente; ${result.config.issues.length} itens compilados localmente. Fontes externas não verificadas semanticamente; achados na revisão. Zero escrita GitHub; aplicação exige autorização.`},{exclusive:true});
+    return {config:out,review,...(resultPath?{result:resultPath}:{}),issues:result.config.issues.length,findings:result.review.findings.length,githubWrites:0,requiresApproval:true};
+  }
   if (command === "reconcile") return withLock(path + ".reconcile", async () =>
     reconcile(await readJson(path), new GitHub(), { account: f.account, apply: !!f.yes }));
   if (command === "init") {
@@ -418,6 +464,11 @@ export async function main(args = process.argv.slice(2)) {
     journalPath !== path,
     "Journal deve ser um arquivo separado do plano.",
   );
+  const wantsResult = Boolean(f["work-result"] || f["stage-result"] || f["project-root"]);
+  if (wantsResult) assert(command === "organize" && f.yes && f["work-result"],
+    "Para salvar resultados, use organize --yes --work-result FILE.");
+  const resultPaths = wantsResult ? await prepareWorkResult({ root: f["project-root"] ?? process.cwd(),
+    planPath: path, journalPath, resultPath: f["work-result"], stagePath: f["stage-result"] }) : null;
   return withLock(journalPath, async () => {
     let journal;
     try {
@@ -426,7 +477,7 @@ export async function main(args = process.argv.slice(2)) {
       if (error.code !== "ENOENT") throw error;
       journal = emptyJournal(plan, f.account);
     }
-    const result = await sync(plan, new GitHub(), {
+    const result = await sync(plan, createGitHub(), {
       account: f.account,
       apply: command === "apply" || (command === "organize" && !!f.yes),
       journal,
@@ -434,8 +485,13 @@ export async function main(args = process.argv.slice(2)) {
       ackUncertain: !!f["ack-uncertain"],
       adoptExisting: !!f["adopt-existing"],
     });
+    if (resultPaths) {
+      try { await saveWorkResult(resultPaths, data, plan, result, journal); }
+      catch (error) { throw new Error(`Aplicação concluída. Falha ao salvar resultado local: ${error.message}. Confira o journal ${journalPath} antes de repetir.`); }
+    }
     return {
       ...result,
+      ...(resultPaths ? { workResult: resultPaths.resultPath, stageResult: resultPaths.stagePath } : {}),
       operations: f.full ? result.operations : undefined,
       issues: f.full ? result.issues : Object.keys(result.issues).length,
       journal: journalPath,
