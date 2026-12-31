@@ -181,6 +181,17 @@ Roadmap e os campos DATE, mas não define os campos de início/alvo nem os marca
 Configure-os uma vez no template ou na interface; datas de issues continuam
 explícitas. O programa não apaga views extras nem altera definições globais.
 
+Para criar um Project pessoal, forneça `target.templateId` de um Project privado,
+aberto e do mesmo proprietário. Ative **Workflows → Statuses → Sync with issue
+status** no template e confirme na interface. Declare então
+`target.templateStatusSyncConfirmed: true` na configuração. A prévia verifica
+proprietário, privacidade e opções de Status do template. Sem confirmação, a
+criação é recusada. A confirmação é uma declaração do operador, não uma leitura
+do toggle pela API. Confira a sincronização no novo Project antes de usá-lo.
+O GitHub documenta que cópias preservam essa configuração. Projects existentes
+e de organização não são alterados por essa exigência. A ativação não sincroniza
+imediatamente todos os itens. Veja [automação oficial](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations).
+
 ## Autenticação e recuperação
 
 Para GitHub remoto, use o GitHub CLI instalado e autenticado pela própria pessoa

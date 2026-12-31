@@ -246,3 +246,15 @@ test("vínculo de repositório usa a mutação própria do Project", async () =>
   assert.match(request[0], /linkProjectV2ToRepository/);
   assert.deepEqual(request[1].input, { projectId: "P", repositoryId: "R" });
 });
+test("template de status exige confirmação, propriedade, privacidade e opções compatíveis", async () => {
+  const api = new GitHub({ graphql: async () => ({ node: { id: "PVT_source", public: false, closed: false, owner: { id: "U_1" } } }) });
+  api.connection = async () => [{ name: "Status", dataType: "SINGLE_SELECT", options: [{ name: "Backlog" }, { name: "Done" }] }];
+  const plan = { target: { templateId: "PVT_source", templateStatusSyncConfirmed: true }, fieldNames: { Status: "Status" }, fields: [{ name: "Status", options: ["Backlog", "Done"] }] };
+  assert.equal((await api.validateStatusSyncTemplate(plan, "U_1")).id, "PVT_source");
+  await assert.rejects(api.validateStatusSyncTemplate(plan, "U_2"), /mesmo proprietário/);
+  await assert.rejects(api.validateStatusSyncTemplate({ ...plan, target: { templateId: "PVT_source" } }, "U_1"), /exige templateId/);
+  plan.fields[0].options.push("Ready");
+  await assert.rejects(api.validateStatusSyncTemplate(plan, "U_1"), /opções de Status/);
+  api.transport.graphql = async () => ({ node: { id: "PVT_source", public: true, closed: false, owner: { id: "U_1" } } });
+  await assert.rejects(api.validateStatusSyncTemplate(plan, "U_1"), /privado/);
+});

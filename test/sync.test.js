@@ -33,6 +33,12 @@ test("preview não grava; aplicação e segunda aplicação são idempotentes", 
   assert.equal(api.writes.length, before);
   assert.ok(!second.pending.some((p) => p.resource === "Roadmap"));
 });
+test("novo Project pessoal exige template confirmado antes de qualquer escrita", async () => {
+  const { plan, api, options } = setup();
+  api.validateStatusSyncTemplate = async () => { throw Error("Template não confirmado"); };
+  await assert.rejects(sync(plan, api, options), /Template não confirmado/);
+  assert.equal(api.writes.length, 0);
+});
 test("preview em Project novo projeta opções do Status padrão sem gravá-las", async () => {
   const { plan, api, options } = setup();
   api.state.project = {

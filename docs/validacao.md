@@ -1,5 +1,15 @@
 # Validação e continuidade
 
+## Sincronização em novos Projects pessoais
+
+A API GraphQL não expõe o toggle Sync with issue status no schema consultado.
+O GitHub documenta que cópias preservam a configuração. O Draftus exige template
+privado do mesmo dono e confirmação explícita do operador. Valida as opções de
+Status por leitura e recusa a criação sem essas condições. A confirmação do
+toggle e a verificação final continuam na interface. A suíte usa dados simulados.
+Referência Triangulum consultada `42a9c8d7d11754849c920fd345a48081895795e5`.
+Consulte [uso](uso.md) para o procedimento.
+
 ## Integração MyTools na pilha de revisão
 
 O contrato MyTools v1 da revisão `5618f6a44c117f4711032d9d4e9595da87843719`

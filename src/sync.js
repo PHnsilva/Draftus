@@ -162,6 +162,10 @@ export async function sync(
     notices = [],
     resolved = {},
     issueStates = {};
+  if (!state.project && plan.target.ownerType === "user") {
+    await api.validateStatusSyncTemplate(plan, state.owner.node_id);
+    notices.push({ resource: "project:create", reason: "Sincronização será herdada do template privado confirmado pelo operador. A API não expõe o toggle para verificação automática." });
+  }
   const milestoneSpecs = new Map();
   for (const spec of plan.milestones)
     for (const repo of spec.repositories) {

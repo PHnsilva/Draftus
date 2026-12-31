@@ -37,6 +37,10 @@ export class FakeGitHub {
   id() {
     return String(++this.n);
   }
+  async validateStatusSyncTemplate() {
+    // O adaptador em memória simula um template privado confirmado.
+    return { id: "PVT_test", statusOptions: [] };
+  }
   snapshot() {
     return structuredClone(this.state);
   }
