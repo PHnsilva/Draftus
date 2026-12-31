@@ -1,5 +1,13 @@
 # Validação e continuidade
 
+## Campos de views sem ID REST
+
+Views usam apenas IDs disponíveis. Campos de sistema ausentes geram avisos em
+`notices`, sem pendência falsa. O modo por rótulos mantém o tipo na issue.
+Os testes sintéticos cobrem Backlog pessoal sem Type, reexecução e envio de IDs.
+A API de views recebe `visible_fields` numéricos, não aplicáveis ao Roadmap.
+Consulte a [documentação oficial](https://docs.github.com/en/rest/projects/views).
+
 ## Verificação funcional
 
 Em 19/12/2026, `node --test test/*.test.js` aprovou 197 testes. A cobertura inclui
