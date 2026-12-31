@@ -249,16 +249,27 @@ export function compile(input) {
   if (profile === "sprints")
     assert(calendar.length > 0, "Perfil sprints exige calendário explícito.");
   const milestones = list(input.milestones ?? [], "milestones").map((m) => {
-    keys(m, ["key", "title", "description", "dueOn", "repositories"], "milestone");
+    keys(m, ["key", "title", "description", "dueOn", "repositories", "preserveExisting", "existingNumbers"], "milestone");
+    assert(m.preserveExisting===undefined||typeof m.preserveExisting==="boolean","preserveExisting deve ser booleano.");
     const repositories = strings(m.repositories ?? target.repositories, "milestone.repositories");
     assert(
       repositories.length > 0 && repositories.every((repo) => target.repositories.includes(repo)),
       "Milestone deve apontar para repositórios do alvo.",
     );
+    if(m.existingNumbers!==undefined){
+      assert(m.existingNumbers&&typeof m.existingNumbers==="object"&&!Array.isArray(m.existingNumbers),"existingNumbers deve mapear repositórios para números.");
+      for(const [repo,n] of Object.entries(m.existingNumbers)){
+        assert(repositories.includes(repo),"Repositório do milestone fora do alvo.");
+        integer(n,1,2147483647,"milestone.existingNumbers");
+      }
+      assert(m.preserveExisting===true,"existingNumbers exige preserveExisting: true.");
+    }
     const result = {
       key: text(m.key, "milestone.key", 64),
       title: text(m.title, "milestone.title", 200),
       repositories,
+      ...(m.preserveExisting!==undefined?{preserveExisting:m.preserveExisting}:{}),
+      ...(m.existingNumbers!==undefined?{existingNumbers:m.existingNumbers}:{}),
       ...(m.description !== undefined
         ? { description: text(m.description, "milestone.description", 1000) }
         : {}),

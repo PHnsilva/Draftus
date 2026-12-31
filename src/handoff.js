@@ -25,7 +25,7 @@ export function handoffPreview(input,{target,namespace,reference="passagem.json"
   const data=validateHandoff(input);assert(target,"Informe --repo e --owner-type para definir o alvo da prévia local.");
   assert(["kanban","simple"].includes(profile),"Perfil de passagem deve ser kanban ou simple.");
   assert(planning && typeof planning==="object" && !Array.isArray(planning),"Planejamento deve ser objeto.");
-  for(const k of Object.keys(planning))assert(["milestones","items"].includes(k),`Planejamento: campo desconhecido ${k}.`);
+  for(const k of Object.keys(planning))assert(["milestones","items","preserveMilestones","existingMilestones"].includes(k),`Planejamento: campo desconhecido ${k}.`);
   const annotations=planning.items??{};
   assert(annotations && typeof annotations==="object" && !Array.isArray(annotations),"Planejamento items deve ser objeto por ID.");
   assert(planning.milestones===undefined||Array.isArray(planning.milestones),"Milestones deve ser uma lista explícita.");
@@ -40,6 +40,15 @@ export function handoffPreview(input,{target,namespace,reference="passagem.json"
     if(m.sourceIds!==undefined){strings(m.sourceIds,"Fontes do milestone");for(const s of m.sourceIds)assert(data.sources.some(v=>v.id===s),`Fonte inexistente: ${s}.`);}
   }
   assert(new Set(suppliedMilestones.map(m=>milestoneKey(m.id))).size===suppliedMilestones.length,"Colisão de chaves de milestones.");
+  const preserveMilestones=planning.preserveMilestones??[];
+  strings(preserveMilestones,"preserveMilestones");
+  for(const k of preserveMilestones)assert(milestoneIds.has(k),`Milestone inexistente para preservação: ${k}.`);
+  const existingMilestones=planning.existingMilestones??{};
+  assert(existingMilestones&&typeof existingMilestones==="object"&&!Array.isArray(existingMilestones),"existingMilestones deve mapear IDs para números.");
+  for(const [k,n] of Object.entries(existingMilestones)){
+    assert(milestoneIds.has(k)&&Number.isInteger(n)&&n>0,`Milestone existente inválido: ${k}.`);
+  }
+  assert(new Set(Object.values(existingMilestones)).size===Object.keys(existingMilestones).length,"Milestone existente repetido.");
   for(const w of data.workItems)if(w.milestoneId!==undefined&&w.milestoneId!==null)
     assert(milestoneIds.has(w.milestoneId),`Milestone inexistente em ${w.id}: ${w.milestoneId}.`);
   assert(!suppliedMilestones.length||planning.milestones===undefined,"Declare milestones na passagem ou no planejamento, sem misturar fontes.");
@@ -95,7 +104,7 @@ export function handoffPreview(input,{target,namespace,reference="passagem.json"
     ]};
   });
   const config={version:1,namespace:namespace??nativeKey(data.project.id),target,profile,
-    defaults:{priority:null,size:null},...(suppliedMilestones.length?{milestones:suppliedMilestones.map(m=>({key:milestoneKey(m.id),title:m.title,...(m.description!==undefined?{description:m.description}:{}),...(m.dueDate!==undefined?{dueOn:m.dueDate}:{})}))}:planning.milestones!==undefined?{milestones:planning.milestones}:{}),
+    defaults:{priority:null,size:null},...(suppliedMilestones.length?{milestones:suppliedMilestones.map(m=>({key:milestoneKey(m.id),title:m.title,...(m.description!==undefined?{description:m.description}:{}),...(m.dueDate!=null?{dueOn:m.dueDate}:{}),...(preserveMilestones.includes(m.id)||existingMilestones[m.id]?{preserveExisting:true}:{}),...(existingMilestones[m.id]?{existingNumbers:Object.fromEntries(target.repositories.map(repo=>[repo,existingMilestones[m.id]]))}:{})}))}:planning.milestones!==undefined?{milestones:planning.milestones}:{}),
     ...(profile==="kanban"?{views:["Kanban","Backlog",...(issues.some(i=>i.area)?["Por funcionalidade"]:[])]}:{}),
     ...(target.ownerType==="user"?{typeMode:"labels"}:{}),dependencies:true,issues};
   const plan=compile(config);

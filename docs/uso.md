@@ -172,6 +172,11 @@ opcionais `description`, `dueDate` (YYYY-MM-DD) e `sourceIds`. Use `milestoneId`
 em cada `workItems` para associar o marco. As fontes devem existir em `sources`.
 Sem essa lista, nenhum marco é deduzido. Não misture marcos da passagem com os
 de `--planning`. Os marcos propostos exigem revisão antes de aplicar.
+Para reutilizar marcos existentes com nomes ou descrições diferentes, declare
+`existingMilestones: {"MS-01": 5}` em `--planning`. O número é aplicado a cada
+repositório alvo e precisa existir. O Draftus preserva o marco e avisa sobre
+diferenças. Confirme a correspondência antes de aplicar. `preserveMilestones` pode
+preservar metadados de marcos encontrados pelo título.
 O vínculo do repositório e a inclusão de cada issue são verificados separadamente
 por ID. Views existentes divergentes e ajustes avançados não suportados ficam
 pendentes. Alterar Status no Project depende dos workflows e da sincronização do

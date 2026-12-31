@@ -10,6 +10,10 @@ Uma consulta real somente leitura confirmou que a passagem de validação produz
 Nenhum recurso remoto foi modificado nessa consulta.
 O contrato opcional de milestones da passagem foi validado com dados sintéticos e
 com uma entrada local de 4 marcos sem datas e 12 vínculos. A entrada foi apenas lida.
+A prévia com marcos existentes selecionados por número não propôs criar issues,
+cartões, vínculos de repositório ou marcos. Foram avisadas quatro divergências de
+metadados dos marcos. A associação proposta requer revisão humana.
+`node --test test/*.test.js` aprovou 235 testes, sem falhas ou skips.
 
 ## Sincronização em novos Projects pessoais
 

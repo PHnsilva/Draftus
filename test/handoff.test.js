@@ -67,6 +67,19 @@ test("marcos opcionais da passagem preservam IDs, fontes, datas explícitas e v�
   bad.workItems[0].milestoneId="M-01";bad.milestones[0].sourceIds=["MISSING"];
   assert.throws(()=>handoffPreview(bad,{target}),/Fonte inexistente/);
 });
+
+test("reutiliza marco existente por número somente com seleção explícita e preserva metadados",async()=>{
+  const data=structuredClone(source);data.milestones=[{id:"M-01",title:"Proposta",description:"Descrição proposta"}];
+  data.workItems[0].milestoneId="M-01";
+  const plan=compile(handoffPreview(data,{target,planning:{existingMilestones:{"M-01":5}}}).config);
+  const api=new FakeGitHub(plan);api.state.repos["octocat/agenda"].milestones=[{number:5,title:"Marco humano",description:"Original",state:"open"}];
+  const preview=await sync(plan,api,{account:"octocat"});
+  assert.ok(preview.notices.some(n=>n.reason.includes("preservado")));
+  assert.ok(!preview.operations.some(o=>o.startsWith("milestone:create:")));
+  await sync(plan,api,{account:"octocat",apply:true});
+  assert.equal(api.state.repos["octocat/agenda"].milestones[0].description,"Original");
+  assert.equal(api.state.repos["octocat/agenda"].issues.find(i=>i.milestone)?.milestone?.number,5);
+});
 test("sem workItems gera itens de requisitos e preserva dependências",()=>{
   const data=structuredClone(source);data.workItems=[];const {config}=handoffPreview(data,{target});
   assert.equal(config.issues.length,3);assert.deepEqual(config.issues.find(i=>i.key==="RF-02").dependsOn,["RF-01"]);
