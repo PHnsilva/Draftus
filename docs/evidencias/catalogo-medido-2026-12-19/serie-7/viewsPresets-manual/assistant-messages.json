@@ -1,0 +1,4 @@
+[
+  "Vou usar apenas o MCP benchmark para criar as duas visualizações sintéticas e conferir o resultado.",
+  "Criadas e verificadas as duas visualizações sintéticas.\n\n| Visualização | Layout | Filtro | Colunas |\n|---|---|---|---|\n| Backlog | TABLE_LAYOUT | `is:open` | — |\n| Kanban | BOARD_LAYOUT | `is:open` | Status |\n\nAmbas exibem Title, Status, Labels, Priority e Tamanho.\n\nNenhum outro recurso foi alterado."
+]

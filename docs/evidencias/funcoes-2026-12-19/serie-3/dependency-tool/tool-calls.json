@@ -1,0 +1,63 @@
+[
+  {
+    "tool": "project_reconcile",
+    "status": "completed",
+    "arguments": {
+      "account": "octocat",
+      "apply": true,
+      "target": {
+        "owner": "octocat",
+        "ownerType": "user",
+        "repositories": [
+          "octocat/agenda"
+        ],
+        "projectNumber": 1
+      },
+      "issues": [
+        {
+          "key": "t1",
+          "number": 21
+        },
+        {
+          "key": "t2",
+          "number": 22,
+          "dependsOn": [
+            "t1"
+          ]
+        },
+        {
+          "key": "t3",
+          "number": 23,
+          "dependsOn": [
+            "t2"
+          ]
+        },
+        {
+          "key": "t4",
+          "number": 24,
+          "dependsOn": [
+            "t3"
+          ]
+        },
+        {
+          "key": "t5",
+          "number": 25,
+          "dependsOn": [
+            "t4"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"issues\":5,\"actions\":4,\"byFeature\":{\"link\":0,\"field\":0,\"dependency\":4,\"view\":0}}"
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  }
+]

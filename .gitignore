@@ -1,0 +1,7 @@
+node_modules/
+work/
+.draftus/
+*.journal.json
+*.lock
+.env
+.env.*

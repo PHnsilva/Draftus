@@ -1,0 +1,219 @@
+{
+  "protocol": {
+    "kind": "mcp-simulated-creation",
+    "date": "2026-12-07",
+    "timeZone": "America/Sao_Paulo",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "cliVersion": "codex-cli 0.174.0",
+    "count": 50,
+    "pairs": 3,
+    "profile": "kanban",
+    "inputHash": "2caef983fcb110f9278634ad61ab7faf82fb4e9261623065543a4c4af342a821",
+    "sourceHashes": {
+      "scripts/benchmark-mcp.js": "8400bb57769da700a114a4d72d4cc486daf708dcd34a1d05e5aea0b708a9e558",
+      "scripts/comparison-fixture.js": "01b0009de8637a191b6483b6647e75c716b306d992a0461b955769fdc82557f3",
+      "scripts/comparison-mcp.js": "5f8ec92a4d26d46af77bf8fae029c6f0ae10e8c242bf1e2e4ae9bc6a0e476a07",
+      "scripts/benchmark-workflow.js": "f438916bd5e65f34106da677a18fa671905d4b2c3fe27e5a4c3be0fdd98e16ce",
+      "scripts/usage-check.js": "15a419bb73c5cb5e0328915782f7bdcbc69d368d7a5ccacd8c7a85dc13248bc1",
+      "src/core.js": "db4fa6cb92e6f2324d3df9c75f1bc017809962923c37259f2a02df21d1e59cf6",
+      "src/sync.js": "940c3c5007ab268d6422ae719ee5b948be93dacf88fe027b6ffbec179e25cdfc",
+      "test/fake-github.js": "ef3ed81465aa52b67844e2e2e0c39de80d26518eb3e8f9f7cdca2d2d6cc30121"
+    },
+    "quality": "Títulos, objetivos, checklists, tipos, rótulos, prioridade, tamanho, Status, áreas, sprints/períodos, dependências/URLs, campos, views e agrupamentos; verificador externo ao modelo.",
+    "routes": {
+      "manual": "MCP genérico com importação em lote de payload expandido e resolução de IDs/referências",
+      "tool": "Mesmo MCP genérico mais project_organize, que executa o núcleo real compile/sync sobre o mesmo fixture"
+    },
+    "limits": [
+      "GitHub em memória; sem latência, autorização ou erros reais da API.",
+      "Criação inicial apenas, com configuração factual já preparada igualmente para as duas rotas.",
+      "Rota manual usa importador genérico em lote; não mede scripts arbitrários via shell, indisponível neste ambiente.",
+      "Não comprova a meta original nem generaliza para todo modelo, método ou tipo de projeto."
+    ],
+    "order": [
+      [
+        "manual",
+        "tool"
+      ],
+      [
+        "tool",
+        "manual"
+      ],
+      [
+        "manual",
+        "tool"
+      ]
+    ]
+  },
+  "results": [
+    {
+      "pair": 0,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 252347,
+        "cached_input_tokens": 221056,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1403,
+        "reasoning_output_tokens": 121
+      },
+      "totalTokens": 253750,
+      "elapsedMs": 40053,
+      "mcpCalls": [
+        "scenario_read",
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "benchmark_reset",
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [
+        {
+          "name": "result_check",
+          "error": "Views duplicadas; {\"missing\":[],\"extraViews\":[\"Backlog\"],\"recovery\":\"Use benchmark_reset para refazer a importação sem views indevidas.\"}"
+        }
+      ],
+      "includedUsage": true
+    },
+    {
+      "pair": 0,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 132513,
+        "cached_input_tokens": 103040,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 246,
+        "reasoning_output_tokens": 20
+      },
+      "totalTokens": 132759,
+      "elapsedMs": 15286,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    },
+    {
+      "pair": 1,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 286614,
+        "cached_input_tokens": 254464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1798,
+        "reasoning_output_tokens": 412
+      },
+      "totalTokens": 288412,
+      "elapsedMs": 50004,
+      "mcpCalls": [
+        "scenario_read",
+        "scenario_read",
+        "github_import_batch",
+        "scenario_read",
+        "github_import_batch",
+        "project_organize",
+        "benchmark_reset",
+        "scenario_read",
+        "github_import_batch",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [
+        {
+          "name": "github_import_batch",
+          "error": "Opção ausente: Priority/high"
+        },
+        {
+          "name": "project_organize",
+          "error": "Issue t1 já existe sem baseline e tem conteúdo divergente. Preserve-a e recupere o journal anterior."
+        }
+      ],
+      "includedUsage": true
+    },
+    {
+      "pair": 1,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 224246,
+        "cached_input_tokens": 182784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1504,
+        "reasoning_output_tokens": 304
+      },
+      "totalTokens": 225750,
+      "elapsedMs": 57423,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "benchmark_reset",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [
+        {
+          "name": "result_check",
+          "error": "Título divergente: t1; {\"missing\":[{\"key\":\"t5\",\"missingPlanningText\":\"Feature\"},{\"key\":\"t7\",\"missingPlanningText\":\"Task\"},{\"key\":\"t8\",\"missingPlanningText\":\"Feature\"},{\"key\":\"t9\",\"missingPlanningText\":\"Feature\"},{\"key\":\"t10\",\"missingPlanningText\":\"Task\"},{\"key\":\"t12\",\"missingPlanningText\":\"Feature\"},{\"key\":\"t17\",\"missingPlanningText\":\"Feature\"},{\"key\":\"t19\",\"missingPlanningText\":\"Task\"}],\"extraViews\":[]}"
+        }
+      ],
+      "includedUsage": true
+    },
+    {
+      "pair": 2,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 134462,
+        "cached_input_tokens": 111488,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 819,
+        "reasoning_output_tokens": 190
+      },
+      "totalTokens": 135281,
+      "elapsedMs": 25261,
+      "mcpCalls": [
+        "scenario_read",
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    },
+    {
+      "pair": 2,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 162694,
+        "cached_input_tokens": 132736,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 334,
+        "reasoning_output_tokens": 87
+      },
+      "totalTokens": 163028,
+      "elapsedMs": 16398,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true
+    }
+  ]
+}

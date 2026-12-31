@@ -1,0 +1,28 @@
+[
+  {
+    "turn": 0,
+    "valid": false,
+    "error": "Limitação avançada de Roadmap ocultada.",
+    "usage": {
+      "totalTokens": 72565,
+      "inputTokens": 72206,
+      "cachedInputTokens": 67533,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 359,
+      "reasoningOutputTokens": 110
+    }
+  },
+  {
+    "turn": 1,
+    "valid": false,
+    "error": "Limitação avançada de Roadmap ocultada.",
+    "usage": {
+      "totalTokens": 138143,
+      "inputTokens": 137402,
+      "cachedInputTokens": 129051,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 741,
+      "reasoningOutputTokens": 257
+    }
+  }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact",
+      "apply": true
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":18,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "full",
+      "apply": false
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"preview\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":0,\"operations\":[],\"pending\":[],\"issues\":{\"t1\":\"https://github.com/octocat/agenda/issues/21\",\"t2\":\"https://github.com/octocat/agenda/issues/22\",\"t3\":\"https://github.com/octocat/agenda/issues/23\",\"t4\":\"https://github.com/octocat/agenda/issues/24\",\"t5\":\"https://github.com/octocat/agenda/issues/25\"},\"apiCalls\":10}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "failed",
+    "arguments": {
+      "account": "octocat",
+      "plan": {
+        "namespace": "comparison-simple-5",
+        "target": {
+          "owner": "octocat",
+          "ownerType": "user",
+          "repositories": [
+            "octocat/agenda"
+          ]
+        },
+        "profile": "simple",
+        "dependencies": false,
+        "areas": [
+          "Agenda"
+        ],
+        "issues": [
+          {
+            "key": "t1",
+            "title": "Entregar item 1 da agenda",
+            "objective": "Permitir operação 1 da agenda",
+            "kind": "task",
+            "impact": "high",
+            "effort": "small",
+            "area": "Agenda",
+            "tasks": [
+              "Implementar comportamento do item 1"
+            ],
+            "acceptance": [
+              "Comprovar o resultado do item 1"
+            ],
+            "labels": [
+              "exemplo"
+            ],
+            "values": {
+              "Peso": "0",
+              "Início": "2026-12-07",
+              "Entrega": "2026-12-18"
+            }
+          },
+          {
+            "key": "t2",
+            "title": "Entregar item 2 da agenda",
+            "objective": "Permitir operação 2 da agenda",
+            "kind": "feature",
+            "impact": "normal",
+            "effort": "medium",
+            "area": "Agenda",
+            "tasks": [
+              "Implementar comportamento do item 2"
+            ],
+            "acceptance": [
+              "Comprovar o resultado do item 2"
+            ],
+            "labels": [
+              "exemplo"
+            ],
+            "values": {
+              "Peso": "1",
+              "Início": "2026-12-07",
+              "Entrega": "2026-12-18"
+            }
+          },
+          {
+            "key": "t3",
+            "title": "Entregar item 3 da agenda",
+            "objective": "Permitir operação 3 da agenda",
+            "kind": "feature",
+            "impact": "high",
+            "effort": "small",
+            "area": "Agenda",
+            "tasks": [
+              "Implementar comportamento do item 3"
+            ],
+            "acceptance": [
+              "Comprovar o resultado do item 3"
+            ],
+            "labels": [
+              "exemplo"
+            ],
+            "values": {
+              "Peso": "2",
+              "Início": "2026-12-07",
+              "Entrega": "2026-12-18"
+            }
+          },
+          {
+            "key": "t4",
+            "title": "Entregar item 4 da agenda",
+            "objective": "Permitir operação 4 da agenda",
+            "kind": "task",
+            "impact": "normal",
+            "effort": "medium",
+            "area": "Agenda",
+            "tasks": [
+              "Implementar comportamento do item 4"
+            ],
+            "acceptance": [
+              "Comprovar o resultado do item 4"
+            ],
+            "labels": [
+              "exemplo"
+            ],
+            "values": {
+              "Peso": "3",
+              "Início": "2026-12-07",
+              "Entrega": "2026-12-18"
+            }
+          },
+          {
+            "key": "t5",
+            "title": "Entregar item 5 da agenda",
+            "objective": "Permitir operação 5 da agenda",
+            "kind": "feature",
+            "impact": "high",
+            "effort": "small",
+            "area": "Agenda",
+            "tasks": [
+              "Implementar comportamento do item 5"
+            ],
+            "acceptance": [
+              "Comprovar o resultado do item 5"
+            ],
+            "labels": [
+              "exemplo"
+            ],
+            "values": {
+              "Peso": "4",
+              "Início": "2026-12-07",
+              "Entrega": "2026-12-18"
+            }
+          }
+        ]
+      },
+      "response": "full"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "Informe configPath ou planId."
+      }
+    ],
+    "error": null
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "feature": "metrics",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "usage": {
+      "totalTokens": 81093,
+      "inputTokens": 79775,
+      "cachedInputTokens": 58732,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1318,
+      "reasoningOutputTokens": 90
+    },
+    "tokens": 81093,
+    "calls": 2,
+    "elapsedMs": 30654,
+    "failedCalls": 0
+  },
+  {
+    "feature": "metrics",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "usage": {
+      "totalTokens": 57896,
+      "inputTokens": 57648,
+      "cachedInputTokens": 38149,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 248,
+      "reasoningOutputTokens": 25
+    },
+    "tokens": 57896,
+    "calls": 1,
+    "elapsedMs": 13182,
+    "failedCalls": 0
+  },
+  {
+    "feature": "datesWeight",
+    "route": "tool",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "usage": {
+      "totalTokens": 100738,
+      "inputTokens": 99878,
+      "cachedInputTokens": 79126,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 860,
+      "reasoningOutputTokens": 395
+    },
+    "tokens": 100738,
+    "calls": 3,
+    "elapsedMs": 25019,
+    "failedCalls": 1
+  },
+  {
+    "feature": "datesWeight",
+    "route": "manual",
+    "valid": true,
+    "model": "gpt-6-luna",
+    "usage": {
+      "totalTokens": 79790,
+      "inputTokens": 79192,
+      "cachedInputTokens": 58563,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 598,
+      "reasoningOutputTokens": 30
+    },
+    "tokens": 79790,
+    "calls": 2,
+    "elapsedMs": 18290,
+    "failedCalls": 0
+  },
+  {
+    "feature": "calendarCreate",
+    "route": "manual",
+    "valid": false,
+    "model": "gpt-6-luna",
+    "error": "Calendário divergente.",
+    "usage": {
+      "totalTokens": 60692,
+      "inputTokens": 60383,
+      "cachedInputTokens": 38429,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 309,
+      "reasoningOutputTokens": 19
+    },
+    "tokens": 60692,
+    "elapsedMs": 13194,
+    "failedCalls": 0
+  }
+]

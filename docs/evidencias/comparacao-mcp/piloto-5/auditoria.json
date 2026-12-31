@@ -1,0 +1,68 @@
+{
+  "kind": "mcp-simulated-creation",
+  "count": 5,
+  "profile": "simple",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "codex-cli 0.174.0",
+  "completeQualityPassed": true,
+  "manualTokens": 178129,
+  "toolTokens": 122257,
+  "reductionPercent": 31.3660324820776,
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "manualTokens": 178129,
+      "toolTokens": 122257,
+      "reductionPercent": 31.3660324820776
+    }
+  ],
+  "samples": [
+    {
+      "pair": 0,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 176297,
+        "cached_input_tokens": 155776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1832,
+        "reasoning_output_tokens": 118
+      },
+      "totalTokens": 178129,
+      "elapsedMs": 43422,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "github_import_batch",
+        "result_check"
+      ],
+      "includedUsage": true,
+      "eventsSha256": "4874c6cb7f3ddf649158a6b1aa6f4d1378ee38ece7220fef15b950bc2137d4e2"
+    },
+    {
+      "pair": 0,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 122029,
+        "cached_input_tokens": 96384,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 228,
+        "reasoning_output_tokens": 27
+      },
+      "totalTokens": 122257,
+      "elapsedMs": 12353,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "includedUsage": true,
+      "eventsSha256": "0d97087a937f2ba8f8411535ee891217ad7008b948b1d2ad680a2cb47bae4b61"
+    }
+  ]
+}

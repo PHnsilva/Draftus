@@ -1,0 +1,41 @@
+[
+  {
+    "tool": "github_batch",
+    "status": "completed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "addItem",
+          "contentId": "I_21"
+        },
+        {
+          "method": "addItem",
+          "contentId": "I_22"
+        },
+        {
+          "method": "addItem",
+          "contentId": "I_23"
+        },
+        {
+          "method": "addItem",
+          "contentId": "I_24"
+        },
+        {
+          "method": "addItem",
+          "contentId": "I_25"
+        }
+      ]
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"actions\":5}"
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  }
+]

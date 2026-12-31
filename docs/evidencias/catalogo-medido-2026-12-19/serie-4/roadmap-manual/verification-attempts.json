@@ -1,0 +1,28 @@
+[
+  {
+    "turn": 0,
+    "valid": false,
+    "error": "Cannot read properties of undefined (reading 'some')",
+    "usage": {
+      "totalTokens": 186236,
+      "inputTokens": 184342,
+      "cachedInputTokens": 160978,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1894,
+      "reasoningOutputTokens": 351
+    }
+  },
+  {
+    "turn": 1,
+    "valid": false,
+    "error": "Cannot read properties of undefined (reading 'some')",
+    "usage": {
+      "totalTokens": 241819,
+      "inputTokens": 239397,
+      "cachedInputTokens": 210318,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2422,
+      "reasoningOutputTokens": 712
+    }
+  }
+]

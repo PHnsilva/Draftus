@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "project": { "id": "agenda", "name": "Agenda de salas" },
+  "revision": "exemplo-r1",
+  "sources": [
+    { "id": "SRC-01", "reference": "escopo.md, seção Regras" },
+    { "id": "SRC-02", "reference": "escopo.md, seção Limites" }
+  ],
+  "requirements": [
+    {
+      "id": "RF-01",
+      "statement": "Consultar horários livres de uma sala.",
+      "acceptance": ["A consulta apresenta os horários disponíveis da sala."],
+      "sourceIds": ["SRC-01"],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-02",
+      "statement": "Reservar um horário livre para uma pessoa identificada.",
+      "acceptance": ["A reserva é confirmada para a pessoa identificada."],
+      "sourceIds": ["SRC-01"],
+      "dependsOn": ["RF-01"]
+    },
+    {
+      "id": "RF-03",
+      "statement": "Indicar horários ocupados.",
+      "acceptance": ["A interface sinaliza o horário ocupado."],
+      "sourceIds": ["SRC-01"],
+      "dependsOn": []
+    }
+  ],
+  "useCases": [
+    {
+      "id": "UC-01",
+      "name": "Consultar disponibilidade",
+      "steps": ["Escolher uma sala.", "Consultar os horários disponíveis."],
+      "requirementIds": ["RF-01"]
+    }
+  ],
+  "architecture": [],
+  "workItems": [
+    { "id": "WI-01", "title": "Consultar disponibilidade", "requirementIds": ["RF-01"], "dependsOn": [] },
+    { "id": "WI-02", "title": "Reservar horário", "requirementIds": ["RF-02", "RF-03"], "dependsOn": ["WI-01"] }
+  ],
+  "uiFlows": [
+    {
+      "id": "UI-01",
+      "name": "Consulta de sala",
+      "useCaseIds": ["UC-01"],
+      "steps": ["Selecionar sala.", "Ver horários disponíveis."]
+    }
+  ],
+  "openQuestions": [
+    { "id": "Q-01", "question": "Qual é a duração dos horários?", "sourceIds": ["SRC-02"] }
+  ]
+}

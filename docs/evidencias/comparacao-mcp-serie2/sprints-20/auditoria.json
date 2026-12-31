@@ -1,0 +1,175 @@
+{
+  "kind": "mcp-simulated-creation",
+  "count": 20,
+  "profile": "sprints",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "codex-cli 0.174.0",
+  "completeQualityPassed": true,
+  "manualTokens": 387742,
+  "toolTokens": 381826,
+  "reductionPercent": 1.525756817677737,
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "manualTokens": 129205,
+      "toolTokens": 127336,
+      "reductionPercent": 1.446538446654544
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "manualTokens": 129319,
+      "toolTokens": 127191,
+      "reductionPercent": 1.6455431916423735
+    },
+    {
+      "pair": 2,
+      "valid": true,
+      "manualTokens": 129218,
+      "toolTokens": 127299,
+      "reductionPercent": 1.4850872169511975
+    }
+  ],
+  "samples": [
+    {
+      "pair": 0,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 128165,
+        "cached_input_tokens": 107264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1040,
+        "reasoning_output_tokens": 168
+      },
+      "totalTokens": 129205,
+      "elapsedMs": 29267,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "600d4666803fda16c6e6d018b110c99e3e9bfa47fc8ac85def087bba746dd875"
+    },
+    {
+      "pair": 0,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 127057,
+        "cached_input_tokens": 99840,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 279,
+        "reasoning_output_tokens": 19
+      },
+      "totalTokens": 127336,
+      "elapsedMs": 14799,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "5fbecfd1b113b927f359ed4ab4f9339be66ac44900a684f6b0b5fa96dab9bf9f"
+    },
+    {
+      "pair": 1,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 126955,
+        "cached_input_tokens": 99712,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 236,
+        "reasoning_output_tokens": 42
+      },
+      "totalTokens": 127191,
+      "elapsedMs": 14270,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "0795a67b31f8fa9873943c5cc4d23e8c540f0372e669a6a95daedbbac494a733"
+    },
+    {
+      "pair": 1,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 128253,
+        "cached_input_tokens": 100352,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1066,
+        "reasoning_output_tokens": 160
+      },
+      "totalTokens": 129319,
+      "elapsedMs": 28209,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "8fc36dd7fcca9cd3db0da189d0e15468739acae9cdb7cc13bd0bd88c070dafec"
+    },
+    {
+      "pair": 2,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 128175,
+        "cached_input_tokens": 107264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1043,
+        "reasoning_output_tokens": 125
+      },
+      "totalTokens": 129218,
+      "elapsedMs": 27689,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "f133722199997f2b92c638eb89104ffe7222cc137fb8966c331bbae582489b78"
+    },
+    {
+      "pair": 2,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 127036,
+        "cached_input_tokens": 99840,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 263,
+        "reasoning_output_tokens": 33
+      },
+      "totalTokens": 127299,
+      "elapsedMs": 13615,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "3796778cbfd4c957918d24253e95712faf71f6a7a4dec2e13695d07fcedfe704"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); return {state:s.state, itemList:s.itemList, deps:s.deps};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"state\":{\"viewer\":\"octocat\",\"owner\":{\"node_id\":\"U_1\"},\"project\":null,\"fields\":[],\"views\":[],\"types\":[{\"name\":\"Task\",\"is_enabled\":true},{\"name\":\"Feature\",\"is_enabled\":true},{\"name\":\"Bug\",\"is_enabled\":true}],\"repos\":{\"octocat/agenda\":{\"meta\":{},\"issues\":[],\"labels\":[],\"milestones\":[]}}},\"itemList\":[],\"deps\":[]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const c=facts.config; const types={feature:'Feature',bug:'Bug'}; const priorities={high:'High',normal:'Medium',critical:'Urgent',low:'Low'}; const sizes={small:'S',medium:'M',large:'L'}; const actions=c.issues.map(i=>{const type=types[i.kind]||'Task'; const size=sizes[i.effort]; const priority=priorities[i.impact]; return {action:'createIssue',repo:c.target.repositories[0],title:'['+size+'] '+i.title,labels:[...(i.labels||[]),'type:'+type.toLowerCase()],body:['<!-- ghpo:'+c.namespace+':'+i.key+' -->','','## Objetivo',i.objective,'','## Planejamento','- Tipo: '+type,'- Prioridade: '+priority,'- Tamanho: '+size,'- Área: '+i.area,'','## Tarefas',...i.tasks.map(x=>'- [ ] '+x),'','## Critérios de aceitação',...i.acceptance.map(x=>'- [ ] '+x),'','## Dependências','Nenhuma.'].join('\\n'),fields:{Status:'Backlog',Priority:priority,Tamanho:size,Funcionalidade:i.area}}}); return {mode:'preview',summary:{issues:actions.length,project:'novo',profile:c.profile},actions:[{action:'createProject',owner:'octocat'},{action:'createFields',fields:{Status:['Backlog','Ready','In progress','In review','Done'],Priority:['Urgent','High','Medium','Low'],Tamanho:['S','M','L'],Funcionalidade:c.areas}},...actions,{action:'addItemsAndSetFields',count:actions.length},{action:'createView',name:'Backlog',layout:'TABLE_LAYOUT',visible:['Title','Status','Labels','Priority','Tamanho','Funcionalidade']}],pending:[]};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"preview\",\"summary\":{\"issues\":5,\"project\":\"novo\",\"profile\":\"simple\"},\"actions\":[{\"action\":\"createProject\",\"owner\":\"octocat\"},{\"action\":\"createFields\",\"fields\":{\"Status\":[\"Backlog\",\"Ready\",\"In progress\",\"In review\",\"Done\"],\"Priority\":[\"Urgent\",\"High\",\"Medium\",\"Low\"],\"Tamanho\":[\"S\",\"M\",\"L\"],\"Funcionalidade\":[\"Agenda\"]}},{\"action\":\"createIssue\",\"repo\":\"octocat/agenda\",\"title\":\"[S] Entregar item 1 da agenda\",\"labels\":[\"exemplo\",\"type:task\"],\"body\":\"<!-- ghpo:comparison-simple-5:t1 -->\\n\\n## Objetivo\\nPermitir operação 1 da agenda\\n\\n## Planejamento\\n- Tipo: Task\\n- Prioridade: High\\n- Tamanho: S\\n- Área: Agenda\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 1\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 1\\n\\n## Dependências\\nNenhuma.\",\"fields\":{\"Status\":\"Backlog\",\"Priority\":\"High\",\"Tamanho\":\"S\",\"Funcionalidade\":\"Agenda\"}},{\"action\":\"createIssue\",\"repo\":\"octocat/agenda\",\"title\":\"[M] Entregar item 2 da agenda\",\"labels\":[\"exemplo\",\"type:feature\"],\"body\":\"<!-- ghpo:comparison-simple-5:t2 -->\\n\\n## Objetivo\\nPermitir operação 2 da agenda\\n\\n## Planejamento\\n- Tipo: Feature\\n- Prioridade: Medium\\n- Tamanho: M\\n- Área: Agenda\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 2\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 2\\n\\n## Dependências\\nNenhuma.\",\"fields\":{\"Status\":\"Backlog\",\"Priority\":\"Medium\",\"Tamanho\":\"M\",\"Funcionalidade\":\"Agenda\"}},{\"action\":\"createIssue\",\"repo\":\"octocat/agenda\",\"title\":\"[S] Entregar item 3 da agenda\",\"labels\":[\"exemplo\",\"type:feature\"],\"body\":\"<!-- ghpo:comparison-simple-5:t3 -->\\n\\n## Objetivo\\nPermitir operação 3 da agenda\\n\\n## Planejamento\\n- Tipo: Feature\\n- Prioridade: High\\n- Tamanho: S\\n- Área: Agenda\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 3\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 3\\n\\n## Dependências\\nNenhuma.\",\"fields\":{\"Status\":\"Backlog\",\"Priority\":\"High\",\"Tamanho\":\"S\",\"Funcionalidade\":\"Agenda\"}},{\"action\":\"createIssue\",\"repo\":\"octocat/agenda\",\"title\":\"[M] Entregar item 4 da agenda\",\"labels\":[\"exemplo\",\"type:task\"],\"body\":\"<!-- ghpo:comparison-simple-5:t4 -->\\n\\n## Objetivo\\nPermitir operação 4 da agenda\\n\\n## Planejamento\\n- Tipo: Task\\n- Prioridade: Medium\\n- Tamanho: M\\n- Área: Agenda\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 4\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 4\\n\\n## Dependências\\nNenhuma.\",\"fields\":{\"Status\":\"Backlog\",\"Priority\":\"Medium\",\"Tamanho\":\"M\",\"Funcionalidade\":\"Agenda\"}},{\"action\":\"createIssue\",\"repo\":\"octocat/agenda\",\"title\":\"[S] Entregar item 5 da agenda\",\"labels\":[\"exemplo\",\"type:feature\"],\"body\":\"<!-- ghpo:comparison-simple-5:t5 -->\\n\\n## Objetivo\\nPermitir operação 5 da agenda\\n\\n## Planejamento\\n- Tipo: Feature\\n- Prioridade: High\\n- Tamanho: S\\n- Área: Agenda\\n\\n## Tarefas\\n- [ ] Implementar comportamento do item 5\\n\\n## Critérios de aceitação\\n- [ ] Comprovar o resultado do item 5\\n\\n## Dependências\\nNenhuma.\",\"fields\":{\"Status\":\"Backlog\",\"Priority\":\"High\",\"Tamanho\":\"S\",\"Funcionalidade\":\"Agenda\"}},{\"action\":\"addItemsAndSetFields\",\"count\":5},{\"action\":\"createView\",\"name\":\"Backlog\",\"layout\":\"TABLE_LAYOUT\",\"visible\":[\"Title\",\"Status\",\"Labels\",\"Priority\",\"Tamanho\",\"Funcionalidade\"]}],\"pending\":[]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); if(s.state.viewer!==facts.config.target.owner) throw Error('Conta divergente'); const p=s.state.project||await api.createProject(); return p;"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"id\":\"PVT_1\",\"number\":1,\"url\":\"https://github.com/users/octocat/projects/1\"}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "return await api.snapshot();"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"n\":3,\"state\":{\"viewer\":\"octocat\",\"owner\":{\"node_id\":\"U_1\"},\"project\":{\"id\":\"PVT_1\",\"number\":1,\"url\":\"https://github.com/users/octocat/projects/1\"},\"fields\":[{\"id\":\"1\",\"databaseId\":1,\"name\":\"Title\",\"dataType\":\"TITLE\"},{\"id\":\"2\",\"databaseId\":2,\"name\":\"Type\",\"dataType\":\"ISSUE_TYPE\"},{\"id\":\"3\",\"databaseId\":3,\"name\":\"Labels\",\"dataType\":\"LABELS\"}],\"views\":[],\"types\":[{\"name\":\"Task\",\"is_enabled\":true},{\"name\":\"Feature\",\"is_enabled\":true},{\"name\":\"Bug\",\"is_enabled\":true}],\"repos\":{\"octocat/agenda\":{\"meta\":{},\"issues\":[],\"labels\":[],\"milestones\":[]}}},\"itemList\":[],\"deps\":[],\"writes\":[\"project\"]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const p=(await api.snapshot()).state.project; const defs={Status:['Backlog','Ready','In progress','In review','Done'],Priority:['Urgent','High','Medium','Low'],Tamanho:['S','M','L'],Funcionalidade:facts.config.areas}; for(const [name,opts] of Object.entries(defs)){await api.createField(p.id,{name,dataType:'SINGLE_SELECT',options:opts.map(name=>({name,color:'GRAY',description:''}))});} return (await api.snapshot()).state.fields;"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "[{\"id\":\"1\",\"databaseId\":1,\"name\":\"Title\",\"dataType\":\"TITLE\"},{\"id\":\"2\",\"databaseId\":2,\"name\":\"Type\",\"dataType\":\"ISSUE_TYPE\"},{\"id\":\"3\",\"databaseId\":3,\"name\":\"Labels\",\"dataType\":\"LABELS\"},{\"id\":\"4\",\"databaseId\":4,\"name\":\"Status\",\"dataType\":\"SINGLE_SELECT\",\"isIssueField\":false,\"options\":[{\"id\":\"5\",\"name\":{\"name\":\"Backlog\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"6\",\"name\":{\"name\":\"Ready\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"7\",\"name\":{\"name\":\"In progress\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"8\",\"name\":{\"name\":\"In review\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"9\",\"name\":{\"name\":\"Done\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"}],\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}},{\"id\":\"10\",\"databaseId\":10,\"name\":\"Priority\",\"dataType\":\"SINGLE_SELECT\",\"isIssueField\":false,\"options\":[{\"id\":\"11\",\"name\":{\"name\":\"Urgent\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"12\",\"name\":{\"name\":\"High\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"13\",\"name\":{\"name\":\"Medium\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"14\",\"name\":{\"name\":\"Low\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"}],\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}},{\"id\":\"15\",\"databaseId\":15,\"name\":\"Tamanho\",\"dataType\":\"SINGLE_SELECT\",\"isIssueField\":false,\"options\":[{\"id\":\"16\",\"name\":{\"name\":\"S\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"17\",\"name\":{\"name\":\"M\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"},{\"id\":\"18\",\"name\":{\"name\":\"L\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"}],\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}},{\"id\":\"19\",\"databaseId\":19,\"name\":\"Funcionalidade\",\"dataType\":\"SINGLE_SELECT\",\"isIssueField\":false,\"options\":[{\"id\":\"20\",\"name\":{\"name\":\"Agenda\",\"color\":\"GRAY\",\"description\":\"\"},\"color\":\"GRAY\",\"description\":\"\"}],\"configuration\":{\"duration\":14,\"iterations\":[],\"completedIterations\":[]}}]"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const c=facts.config; const repo=c.target.repositories[0]; for(const name of ['exemplo','type:task','type:feature']) {await api.request('POST','/repos/'+repo+'/labels',{name,color:'64748b'});} const p=(await api.snapshot()).state.project; const fields=(await api.snapshot()).state.fields; const priority={high:'High',normal:'Medium',critical:'Urgent',low:'Low'}; const size={small:'S',medium:'M',large:'L'}; const out=[]; for(const i of c.issues){const type=({feature:'Feature',bug:'Bug'})[i.kind]||'Task'; const pr=priority[i.impact], sz=size[i.effort]; const body=['<!-- ghpo:'+c.namespace+':'+i.key+' -->','','## Objetivo',i.objective,'','## Planejamento','- Tipo: '+type,'- Prioridade: '+pr,'- Tamanho: '+sz,'- Área: '+i.area,'','## Tarefas',...i.tasks.map(x=>'- [ ] '+x),'','## Critérios de aceitação',...i.acceptance.map(x=>'- [ ] '+x),'','## Dependências','Nenhuma.'].join('\\n'); const issue=await api.request('POST','/repos/'+repo+'/issues',{title:'['+sz+'] '+i.title,body,labels:[...i.labels,'type:'+type.toLowerCase()]}); const obj=issue.data||issue; out.push({key:i.key,issue:obj}); const item=await api.addItem(p.id,obj.node_id); const itemId=(item.data||item).id; for(const [name,val] of Object.entries({Status:'Backlog',Priority:pr,Tamanho:sz,Funcionalidade:i.area})){const f=fields.find(f=>f.name===name); const opt=f.options.find(o=>(typeof o.name==='string'?o.name:o.name.name)===val); await api.setValue(p.id,itemId,f.id,{singleSelectOptionId:opt.id});} } return out.map(x=>({key:x.key,number:x.issue.number}));"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "[{\"key\":\"t1\",\"number\":21},{\"key\":\"t2\",\"number\":23},{\"key\":\"t3\",\"number\":25},{\"key\":\"t4\",\"number\":27},{\"key\":\"t5\",\"number\":29}]"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "failed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const p=s.state.project; const names=['Title','Status','Labels','Priority','Tamanho','Funcionalidade']; const ids=names.map(n=>s.state.fields.find(f=>f.name===n).id); await api.createView(null,p,{name:'Backlog',layout:'TABLE_LAYOUT'},ids); return (await api.snapshot()).state.views;"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "Cannot read properties of undefined (reading 'map')"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const p=s.state.project; const visible=['Title','Status','Labels','Priority','Tamanho','Funcionalidade']; await api.createView(null,p,{name:'Backlog',layout:'TABLE_LAYOUT',visible},s.state.fields); return (await api.snapshot()).state.views;"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "[{\"id\":\"32\",\"name\":\"Backlog\",\"layout\":\"TABLE_LAYOUT\",\"filter\":\"\",\"groupByFields\":{\"nodes\":[]},\"verticalGroupByFields\":{\"nodes\":[]},\"visibleFields\":[{\"id\":\"1\",\"name\":\"Title\"},{\"id\":\"4\",\"name\":\"Status\"},{\"id\":\"3\",\"name\":\"Labels\"},{\"id\":\"10\",\"name\":\"Priority\"},{\"id\":\"15\",\"name\":\"Tamanho\"},{\"id\":\"19\",\"name\":\"Funcionalidade\"}]}]"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); return {project:s.state.project,issues:s.state.repos[facts.config.target.repositories[0]].issues.map(i=>({number:i.number,title:i.title,labels:i.labels})),items:s.itemList,views:s.state.views.map(v=>v.name)};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"project\":{\"id\":\"PVT_1\",\"number\":1,\"url\":\"https://github.com/users/octocat/projects/1\"},\"issues\":[{\"number\":21,\"title\":\"[S] Entregar item 1 da agenda\",\"labels\":[{\"name\":\"exemplo\"},{\"name\":\"type:task\"}]},{\"number\":23,\"title\":\"[M] Entregar item 2 da agenda\",\"labels\":[{\"name\":\"exemplo\"},{\"name\":\"type:feature\"}]},{\"number\":25,\"title\":\"[S] Entregar item 3 da agenda\",\"labels\":[{\"name\":\"exemplo\"},{\"name\":\"type:feature\"}]},{\"number\":27,\"title\":\"[M] Entregar item 4 da agenda\",\"labels\":[{\"name\":\"exemplo\"},{\"name\":\"type:task\"}]},{\"number\":29,\"title\":\"[S] Entregar item 5 da agenda\",\"labels\":[{\"name\":\"exemplo\"},{\"name\":\"type:feature\"}]}],\"items\":[{\"id\":\"22\",\"content\":{\"id\":\"I_21\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"12\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"16\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"}],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"24\",\"content\":{\"id\":\"I_23\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"13\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"17\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"}],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"26\",\"content\":{\"id\":\"I_25\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"12\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"16\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"}],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"28\",\"content\":{\"id\":\"I_27\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"13\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"17\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"}],\"pageInfo\":{\"hasNextPage\":false}}},{\"id\":\"30\",\"content\":{\"id\":\"I_29\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"5\"},{\"field\":{\"name\":\"Priority\"},\"optionId\":\"12\"},{\"field\":{\"name\":\"Tamanho\"},\"optionId\":\"16\"},{\"field\":{\"name\":\"Funcionalidade\"},\"optionId\":\"20\"}],\"pageInfo\":{\"hasNextPage\":false}}}],\"views\":[\"Backlog\"]}"
+      }
+    ],
+    "error": null
+  }
+]

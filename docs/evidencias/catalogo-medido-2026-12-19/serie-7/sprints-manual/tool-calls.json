@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const field=s.state.fields.find(f=>f.name==='Sprint'); const target=field.configuration.iterations.find(i=>i.title==='S2'); const issues=s.state.repos['octocat/agenda'].issues.filter(i=>/<!-- ghpo:comparison-sprints-5:t[1-5] -->/.test(i.body)); if(issues.length!==5||!target) throw Error('Seleção inválida'); for(const i of issues){const item=s.itemList.find(x=>x.content.id===i.node_id); if(!item||!i.title.startsWith('[S1]')||!/^Sprint: S1 \\(2026-12-07 a 2026-12-20\\)/m.test(i.body)) throw Error('Estado inesperado'); } for(const i of issues){const item=s.itemList.find(x=>x.content.id===i.node_id); await api.setValue(s.state.project.id,item.id,field.id,{iterationId:target.id}); await api.request('PATCH','/repos/octocat/agenda/issues/'+i.number,{title:i.title.replace(/^\\[S1\\]/,'[S2]'),body:i.body.replace(/^Sprint: S1 \\(2026-12-07 a 2026-12-20\\)/m,'Sprint: S2 (2026-12-21 a 2027-01-03)')}); } const v=await api.snapshot(); return issues.map(i=>{const n=v.state.repos['octocat/agenda'].issues.find(x=>x.number===i.number); const it=v.itemList.find(x=>x.content.id===i.node_id);return {number:i.number,title:n.title,sprint:it.fieldValues.nodes.find(x=>x.field.name==='Sprint').iterationId,line:n.body.split('\\n').find(x=>x.startsWith('Sprint:'))}});"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "[{\"number\":26,\"title\":\"[S2][S] Entregar item 1 da agenda\",\"sprint\":\"23\",\"line\":\"Sprint: S2 (2026-12-21 a 2027-01-03) | Funcionalidade: Agenda\"},{\"number\":27,\"title\":\"[S2][M] Entregar item 2 da agenda\",\"sprint\":\"23\",\"line\":\"Sprint: S2 (2026-12-21 a 2027-01-03) | Funcionalidade: Agenda\"},{\"number\":28,\"title\":\"[S2][S] Entregar item 3 da agenda\",\"sprint\":\"23\",\"line\":\"Sprint: S2 (2026-12-21 a 2027-01-03) | Funcionalidade: Agenda\"},{\"number\":29,\"title\":\"[S2][M] Entregar item 4 da agenda\",\"sprint\":\"23\",\"line\":\"Sprint: S2 (2026-12-21 a 2027-01-03) | Funcionalidade: Agenda\"},{\"number\":30,\"title\":\"[S2][S] Entregar item 5 da agenda\",\"sprint\":\"23\",\"line\":\"Sprint: S2 (2026-12-21 a 2027-01-03) | Funcionalidade: Agenda\"}]"
+      }
+    ],
+    "error": null
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "failed",
+    "arguments": {
+      "account": "octocat",
+      "response": "compact",
+      "apply": false,
+      "plan": {
+        "namespace": "comparison-simple-5",
+        "target": {
+          "owner": "octocat",
+          "ownerType": "user",
+          "projectNumber": 1,
+          "repositories": [
+            "octocat/agenda"
+          ]
+        },
+        "profile": "simple",
+        "dependencies": false,
+        "issues": [],
+        "sprints": {
+          "start": "2026-12-07",
+          "days": 14,
+          "count": 2
+        }
+      }
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "Informe configPath ou planId."
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact",
+      "apply": false
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"preview\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":1,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact",
+      "apply": true
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":1,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact",
+      "apply": false
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"preview\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":0,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  }
+]

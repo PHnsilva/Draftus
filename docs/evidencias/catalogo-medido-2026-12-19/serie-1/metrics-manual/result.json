@@ -1,0 +1,35 @@
+{
+  "metrics": {
+    "throughputByMonth": {
+      "2026-12": 3
+    },
+    "cycleMedianDays": 5,
+    "leadMedianDays": 7,
+    "wip": 2,
+    "aging": [
+      {
+        "id": "I_4",
+        "days": 16
+      },
+      {
+        "id": "I_5",
+        "days": 16
+      }
+    ],
+    "currentStatusCounts": {
+      "Done": 3,
+      "In progress": 2
+    },
+    "transitionCount": 8,
+    "cycleSamples": 3,
+    "leadSamples": 3
+  },
+  "coverage": {
+    "items": 5,
+    "completeHistories": 5,
+    "ratio": 1
+  },
+  "mode": "preview",
+  "actions": [],
+  "pending": []
+}

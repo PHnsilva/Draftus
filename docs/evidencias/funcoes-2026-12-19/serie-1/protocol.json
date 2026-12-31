@@ -1,0 +1,22 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cli": "codex-cli 0.179.0-alpha.5.1",
+  "features": [
+    "link",
+    "field",
+    "dependency",
+    "view"
+  ],
+  "sources": {
+    "scripts/benchmark-features.js": "ae1f00f545c4dfdf27a7b9a2a21ff1458f2176fcc1cfa562a90194389793b378",
+    "scripts/feature-mcp.js": "d8fe95138461a88b247a0a50b4b9346213a6a513e3bd9dac8ed4d17a75ddd9f4",
+    "scripts/feature-fixture.js": "a60def69f05716fbe63b7cfea4fd0df2c2bb843ff87e31e2d4a21dc8bc201261",
+    "src/reconcile.js": "90df44911b51ecbfcba47e7e29dd2ad03f519d29825df3e210f001dc7f3d0c1c",
+    "bin/ghpo-mcp.js": "b4f299c2ddad6d96b0a5703fea1523105c5693e68d381cb2623316d3bcbed050",
+    "src/core.js": "15d0b7816a261984b9be071a76421ff728c1172f13b3f384cb877f6e0a14f3d2",
+    "src/github.js": "fa0d961318010baab50948f9cb4b7ff9bab4631b20033265d09a317cff228657",
+    "test/fake-github.js": "bba4a8411b5c5d83f3d251274142c3579c201b5cca4e045e45c5eb1cb1c07333"
+  },
+  "scope": "Um par por funcionalidade, cinco issues existentes. Mesmos fatos e IDs acessíveis às duas rotas. Preparação de argumentos na sessão, aplicação e conferência externa do resultado. GitHub em memória. Controle manual pode agrupar operações. Sem scripts auxiliares de agentes ou IA interna. Sem aceite geral."
+}

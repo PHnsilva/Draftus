@@ -1,0 +1,115 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "failed",
+    "arguments": {
+      "account": "octocat",
+      "planId": "agenda",
+      "apply": true,
+      "response": "compact",
+      "changes": {
+        "milestones": [
+          {
+            "key": "release",
+            "title": "Entrega inicial",
+            "description": "Agenda utilizável",
+            "dueOn": "2027-01-15"
+          }
+        ],
+        "issues": [
+          {
+            "key": "t1",
+            "milestone": "release",
+            "preserveContent": true
+          },
+          {
+            "key": "t2",
+            "milestone": "release",
+            "preserveContent": true
+          },
+          {
+            "key": "t3",
+            "milestone": "release",
+            "preserveContent": true
+          },
+          {
+            "key": "t4",
+            "milestone": "release",
+            "preserveContent": true
+          },
+          {
+            "key": "t5",
+            "milestone": "release",
+            "preserveContent": true
+          }
+        ]
+      }
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "preserveContent exige número explícito de issue."
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "account": "octocat",
+      "planId": "agenda",
+      "apply": true,
+      "response": "compact",
+      "changes": {
+        "milestones": [
+          {
+            "key": "release",
+            "title": "Entrega inicial",
+            "description": "Agenda utilizável",
+            "dueOn": "2027-01-15"
+          }
+        ],
+        "issues": [
+          {
+            "key": "t1",
+            "number": 21,
+            "milestone": "release",
+            "preserveContent": true
+          },
+          {
+            "key": "t2",
+            "number": 22,
+            "milestone": "release",
+            "preserveContent": true
+          },
+          {
+            "key": "t3",
+            "number": 23,
+            "milestone": "release",
+            "preserveContent": true
+          },
+          {
+            "key": "t4",
+            "number": 24,
+            "milestone": "release",
+            "preserveContent": true
+          },
+          {
+            "key": "t5",
+            "number": 25,
+            "milestone": "release",
+            "preserveContent": true
+          }
+        ]
+      }
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":6,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  }
+]

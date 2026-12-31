@@ -1,0 +1,34 @@
+[
+  {
+    "feature": "field",
+    "route": "manual",
+    "valid": true,
+    "usage": {
+      "totalTokens": 53291,
+      "inputTokens": 53102,
+      "cachedInputTokens": 49039,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 189,
+      "reasoningOutputTokens": 0
+    },
+    "tokens": 53291,
+    "calls": 1,
+    "elapsedMs": 10027
+  },
+  {
+    "feature": "field",
+    "route": "tool",
+    "valid": true,
+    "usage": {
+      "totalTokens": 53438,
+      "inputTokens": 53236,
+      "cachedInputTokens": 49096,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 202,
+      "reasoningOutputTokens": 13
+    },
+    "tokens": 53438,
+    "calls": 1,
+    "elapsedMs": 12626
+  }
+]

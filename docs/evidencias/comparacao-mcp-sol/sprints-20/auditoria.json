@@ -1,0 +1,121 @@
+{
+  "kind": "mcp-simulated-creation",
+  "count": 20,
+  "profile": "sprints",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "cliVersion": "codex-cli 0.174.0",
+  "completeQualityPassed": true,
+  "manualTokens": 288137,
+  "toolTokens": 221012,
+  "reductionPercent": 23.296209789093382,
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "manualTokens": 143988,
+      "toolTokens": 112544,
+      "reductionPercent": 21.837930938689333
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "manualTokens": 144149,
+      "toolTokens": 108468,
+      "reductionPercent": 24.752859888032518
+    }
+  ],
+  "samples": [
+    {
+      "pair": 0,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 112335,
+        "cached_input_tokens": 89856,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 209,
+        "reasoning_output_tokens": 0
+      },
+      "totalTokens": 112544,
+      "elapsedMs": 14565,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "3e87eb4c20e36feea395d0f004f4a0d8e5e2858a65cd7bb962422adf4ad7030e"
+    },
+    {
+      "pair": 0,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 142966,
+        "cached_input_tokens": 119936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1022,
+        "reasoning_output_tokens": 0
+      },
+      "totalTokens": 143988,
+      "elapsedMs": 30304,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "4df4767586f3867bdd5eaefb2265dda695aa4358dc96545d3e6408fc88b07f30"
+    },
+    {
+      "pair": 1,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 143062,
+        "cached_input_tokens": 119936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1087,
+        "reasoning_output_tokens": 0
+      },
+      "totalTokens": 144149,
+      "elapsedMs": 31662,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "3ef3373b567f290962e3b2e8365bf5c43ddf2b3bbfb275be9c9994f5b536e92a"
+    },
+    {
+      "pair": 1,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 108290,
+        "cached_input_tokens": 88064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 178,
+        "reasoning_output_tokens": 0
+      },
+      "totalTokens": 108468,
+      "elapsedMs": 13963,
+      "mcpCalls": [
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "79aa112c6881e804bec883e49406413b06b67e64839d7dae9d1e87ac7f33bfa9"
+    }
+  ]
+}

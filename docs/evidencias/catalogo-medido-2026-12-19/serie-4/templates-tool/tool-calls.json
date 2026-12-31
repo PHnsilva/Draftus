@@ -1,0 +1,113 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "account": "octocat",
+      "planId": "agenda",
+      "apply": true,
+      "response": "compact",
+      "plan": {
+        "namespace": "comparison-simple-5",
+        "target": {
+          "owner": "octocat",
+          "ownerType": "user",
+          "repositories": [
+            "octocat/agenda"
+          ]
+        },
+        "profile": "simple",
+        "dependencies": true,
+        "areas": [
+          "Agenda"
+        ],
+        "common": {
+          "area": "Agenda",
+          "labels": [
+            "exemplo"
+          ]
+        },
+        "templates": {
+          "item": {
+            "title": "Entregar item {{n}} da agenda",
+            "objective": "Permitir operação {{n}} da agenda",
+            "tasks": [
+              "Implementar comportamento do item {{n}}"
+            ],
+            "acceptance": [
+              "Comprovar o resultado do item {{n}}"
+            ]
+          }
+        },
+        "chains": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        ],
+        "issues": [
+          {
+            "key": "t1",
+            "template": "item",
+            "values": {
+              "n": "1"
+            },
+            "kind": "task",
+            "impact": "high",
+            "effort": "small"
+          },
+          {
+            "key": "t2",
+            "template": "item",
+            "values": {
+              "n": "2"
+            },
+            "kind": "feature",
+            "impact": "normal",
+            "effort": "medium"
+          },
+          {
+            "key": "t3",
+            "template": "item",
+            "values": {
+              "n": "3"
+            },
+            "kind": "feature",
+            "impact": "high",
+            "effort": "small"
+          },
+          {
+            "key": "t4",
+            "template": "item",
+            "values": {
+              "n": "4"
+            },
+            "kind": "task",
+            "impact": "normal",
+            "effort": "medium"
+          },
+          {
+            "key": "t5",
+            "template": "item",
+            "values": {
+              "n": "5"
+            },
+            "kind": "feature",
+            "impact": "high",
+            "effort": "small"
+          }
+        ]
+      }
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":41,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const h=await api.history(); return {keys:Object.keys(h),projectKeys:Object.keys(h.project||{}),statusField:h.statusField,itemsShape:h.items?.slice(0,1),histShape:Array.isArray(h.histories)?h.histories.slice(0,1):Object.entries(h.histories||{}).slice(0,1)};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"keys\":[\"project\",\"statusField\",\"items\",\"histories\",\"apiCalls\"],\"projectKeys\":[\"id\",\"number\",\"title\",\"url\"],\"statusField\":{\"name\":\"Status\",\"options\":[{\"id\":\"active\",\"name\":\"In progress\"},{\"id\":\"done\",\"name\":\"Done\"}]},\"itemsShape\":[{\"content\":{\"__typename\":\"Issue\",\"id\":\"I_1\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"done\"}]}}],\"histShape\":[{\"id\":\"I_1\",\"createdAt\":\"2026-12-01T00:00:00Z\",\"truncated\":false,\"events\":[{\"previousStatus\":\"Backlog\",\"status\":\"In progress\",\"createdAt\":\"2026-12-03T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}},{\"previousStatus\":\"In progress\",\"status\":\"Done\",\"createdAt\":\"2026-12-08T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}}]}]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const h=await api.history(); const opts=new Map(h.statusField.options.map(o=>[String(o.id),o.name])); const hs=new Map(h.histories.map(x=>[x.id,x])); const m={items:0,workInProgress:0,completionTransitions:0,completionsByMonth:{},medianCycleTimeDays:null,medianLeadTimeDays:null,medianWipAgeDays:null,oldestWipAgeDays:null,currentItemsByStatus:{},transitions:{}}; const c={issuesWithStatusHistory:0,issuesWithoutHistory:0,issuesWithoutStatus:0,activeIssuesWithoutAgeStart:0,doneIssuesWithoutHistory:0,doneIssuesWithStatusMismatch:0,historiesOver100Events:0,nonIssueItemsIgnored:0,complete:true};const cycles=[],leads=[],ages=[];const day=86400000;const inc=(o,k)=>o[k]=(o[k]||0)+1;for(const item of h.items){if(item.content?.__typename!=='Issue'){c.nonIssueItemsIgnored++;continue;}m.items++;const v=item.fieldValues?.nodes?.find(v=>v.field?.name==='Status');const s=opts.get(String(v?.optionId));if(!s)c.issuesWithoutStatus++;else inc(m.currentItemsByStatus,s);if(s==='In progress')m.workInProgress++;const hist=hs.get(item.content.id);const ev=(hist?.events||[]).filter(e=>e.project?.id===h.project.id&&e.status).sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt));if(hist?.truncated||hist?.events?.length>100)c.historiesOver100Events++;if(ev.length)c.issuesWithStatusHistory++;else c.issuesWithoutHistory++;if(s==='Done'&&!ev.length)c.doneIssuesWithoutHistory++;if(s==='Done'&&ev.length&&ev.at(-1).status!==s)c.doneIssuesWithStatusMismatch++;let first=null,active=null;for(const e of ev){const t=Date.parse(e.createdAt);if(e.previousStatus&&e.previousStatus!==e.status){inc(m.transitions,e.previousStatus+' → '+e.status);if(e.status==='In progress'){if(first===null)first=t;active=t;}if(e.status==='Done'){m.completionTransitions++;inc(m.completionsByMonth,new Date(t).toISOString().slice(0,7));if(first!==null&&t>=first)cycles.push((t-first)/day);const created=Date.parse(hist.createdAt);if(Number.isFinite(created)&&t>=created)leads.push((t-created)/day);}if(e.status!=='In progress')active=null;}}if(s==='In progress'){if(active===null||ev.at(-1)?.status!==s)c.activeIssuesWithoutAgeStart++;else ages.push((Date.parse(facts.now)-active)/day);}if(s&&ev.length&&ev.at(-1).status!==s)c.complete=false;}const median=a=>{if(!a.length)return null;a.sort((x,y)=>x-y);const n=a.length;return Math.round((n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2)*10)/10;};m.medianCycleTimeDays=median(cycles);m.medianLeadTimeDays=median(leads);m.medianWipAgeDays=median(ages);m.oldestWipAgeDays=ages.length?Math.round(Math.max(...ages)*10)/10:null;if(c.issuesWithoutHistory||c.issuesWithoutStatus||c.activeIssuesWithoutAgeStart||c.doneIssuesWithoutHistory||c.doneIssuesWithStatusMismatch||c.historiesOver100Events)c.complete=false;return {metrics:m,coverage:c};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"metrics\":{\"items\":5,\"workInProgress\":2,\"completionTransitions\":3,\"completionsByMonth\":{\"2026-12\":3},\"medianCycleTimeDays\":5,\"medianLeadTimeDays\":7,\"medianWipAgeDays\":16,\"oldestWipAgeDays\":16,\"currentItemsByStatus\":{\"Done\":3,\"In progress\":2},\"transitions\":{\"Backlog → In progress\":5,\"In progress → Done\":3}},\"coverage\":{\"issuesWithStatusHistory\":5,\"issuesWithoutHistory\":0,\"issuesWithoutStatus\":0,\"activeIssuesWithoutAgeStart\":0,\"doneIssuesWithoutHistory\":0,\"doneIssuesWithStatusMismatch\":0,\"historiesOver100Events\":0,\"nonIssueItemsIgnored\":0,\"complete\":true}}"
+      }
+    ],
+    "error": null
+  }
+]

@@ -1,0 +1,550 @@
+{
+  "n": 31,
+  "state": {
+    "viewer": "octocat",
+    "owner": {
+      "node_id": "U_1"
+    },
+    "project": {
+      "id": "PVT_1",
+      "number": 1,
+      "url": "https://github.com/users/octocat/projects/1"
+    },
+    "fields": [
+      {
+        "id": "1",
+        "databaseId": 1,
+        "name": "Title",
+        "dataType": "TITLE"
+      },
+      {
+        "id": "2",
+        "databaseId": 2,
+        "name": "Type",
+        "dataType": "ISSUE_TYPE"
+      },
+      {
+        "id": "3",
+        "databaseId": 3,
+        "name": "Labels",
+        "dataType": "LABELS"
+      },
+      {
+        "id": "4",
+        "databaseId": 4,
+        "name": "Status",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "5",
+            "name": "Backlog",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "6",
+            "name": "Ready",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "7",
+            "name": "In progress",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "8",
+            "name": "In review",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "9",
+            "name": "Done",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "10",
+        "databaseId": 10,
+        "name": "Priority",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "11",
+            "name": "Urgent",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "12",
+            "name": "High",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "13",
+            "name": "Medium",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "14",
+            "name": "Low",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "15",
+        "databaseId": 15,
+        "name": "Tamanho",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "16",
+            "name": "S",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "17",
+            "name": "M",
+            "color": "GRAY",
+            "description": ""
+          },
+          {
+            "id": "18",
+            "name": "L",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      },
+      {
+        "id": "19",
+        "databaseId": 19,
+        "name": "Funcionalidade",
+        "dataType": "SINGLE_SELECT",
+        "isIssueField": false,
+        "options": [
+          {
+            "id": "20",
+            "name": "Agenda",
+            "color": "GRAY",
+            "description": ""
+          }
+        ],
+        "configuration": {
+          "duration": 14,
+          "iterations": [],
+          "completedIterations": []
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "31",
+        "name": "Backlog",
+        "layout": "TABLE_LAYOUT",
+        "filter": "",
+        "groupByFields": {
+          "nodes": []
+        },
+        "verticalGroupByFields": {
+          "nodes": []
+        },
+        "visibleFields": [
+          {
+            "id": "1",
+            "name": "Title"
+          },
+          {
+            "id": "4",
+            "name": "Status"
+          },
+          {
+            "id": "3",
+            "name": "Labels"
+          },
+          {
+            "id": "10",
+            "name": "Priority"
+          },
+          {
+            "id": "15",
+            "name": "Tamanho"
+          },
+          {
+            "id": "19",
+            "name": "Funcionalidade"
+          }
+        ]
+      }
+    ],
+    "types": [
+      {
+        "name": "Task",
+        "is_enabled": true
+      },
+      {
+        "name": "Feature",
+        "is_enabled": true
+      },
+      {
+        "name": "Bug",
+        "is_enabled": true
+      }
+    ],
+    "repos": {
+      "octocat/agenda": {
+        "meta": {},
+        "issues": [
+          {
+            "title": "[S] Entregar item 1 da agenda",
+            "body": "<!-- ghpo:comparison-simple-5:t1 -->\n\n## Objetivo\nPermitir operação 1 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 1\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 1\n\n## Dependências\nNenhuma.",
+            "labels": [
+              {
+                "name": "exemplo"
+              },
+              {
+                "name": "type:task"
+              }
+            ],
+            "id": 21,
+            "node_id": "I_21",
+            "number": 21,
+            "html_url": "https://github.com/octocat/agenda/issues/21"
+          },
+          {
+            "title": "[M] Entregar item 2 da agenda",
+            "body": "<!-- ghpo:comparison-simple-5:t2 -->\n\n## Objetivo\nPermitir operação 2 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 2\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 2\n\n## Dependências\nNenhuma.",
+            "labels": [
+              {
+                "name": "exemplo"
+              },
+              {
+                "name": "type:feature"
+              }
+            ],
+            "id": 23,
+            "node_id": "I_23",
+            "number": 23,
+            "html_url": "https://github.com/octocat/agenda/issues/23"
+          },
+          {
+            "title": "[S] Entregar item 3 da agenda",
+            "body": "<!-- ghpo:comparison-simple-5:t3 -->\n\n## Objetivo\nPermitir operação 3 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 3\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 3\n\n## Dependências\nNenhuma.",
+            "labels": [
+              {
+                "name": "exemplo"
+              },
+              {
+                "name": "type:feature"
+              }
+            ],
+            "id": 25,
+            "node_id": "I_25",
+            "number": 25,
+            "html_url": "https://github.com/octocat/agenda/issues/25"
+          },
+          {
+            "title": "[M] Entregar item 4 da agenda",
+            "body": "<!-- ghpo:comparison-simple-5:t4 -->\n\n## Objetivo\nPermitir operação 4 da agenda\n\n## Planejamento\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Área: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 4\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 4\n\n## Dependências\nNenhuma.",
+            "labels": [
+              {
+                "name": "exemplo"
+              },
+              {
+                "name": "type:task"
+              }
+            ],
+            "id": 27,
+            "node_id": "I_27",
+            "number": 27,
+            "html_url": "https://github.com/octocat/agenda/issues/27"
+          },
+          {
+            "title": "[S] Entregar item 5 da agenda",
+            "body": "<!-- ghpo:comparison-simple-5:t5 -->\n\n## Objetivo\nPermitir operação 5 da agenda\n\n## Planejamento\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Área: Agenda\n\n## Tarefas\n- [ ] Implementar comportamento do item 5\n\n## Critérios de aceitação\n- [ ] Comprovar o resultado do item 5\n\n## Dependências\nNenhuma.",
+            "labels": [
+              {
+                "name": "exemplo"
+              },
+              {
+                "name": "type:feature"
+              }
+            ],
+            "id": 29,
+            "node_id": "I_29",
+            "number": 29,
+            "html_url": "https://github.com/octocat/agenda/issues/29"
+          }
+        ],
+        "labels": [
+          {
+            "name": "exemplo"
+          },
+          {
+            "name": "type:task"
+          },
+          {
+            "name": "type:feature"
+          }
+        ],
+        "milestones": []
+      }
+    }
+  },
+  "itemList": [
+    {
+      "id": "22",
+      "content": {
+        "id": "I_21"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "24",
+      "content": {
+        "id": "I_23"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "13"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "17"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "26",
+      "content": {
+        "id": "I_25"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "28",
+      "content": {
+        "id": "I_27"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "13"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "17"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "id": "30",
+      "content": {
+        "id": "I_29"
+      },
+      "fieldValues": {
+        "nodes": [
+          {
+            "field": {
+              "name": "Status"
+            },
+            "optionId": "5"
+          },
+          {
+            "field": {
+              "name": "Priority"
+            },
+            "optionId": "12"
+          },
+          {
+            "field": {
+              "name": "Tamanho"
+            },
+            "optionId": "16"
+          },
+          {
+            "field": {
+              "name": "Funcionalidade"
+            },
+            "optionId": "20"
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false
+        }
+      }
+    }
+  ],
+  "deps": [],
+  "writes": [
+    "project",
+    "field",
+    "field",
+    "field",
+    "field",
+    "POST /repos/octocat/agenda/labels",
+    "POST /repos/octocat/agenda/labels",
+    "POST /repos/octocat/agenda/labels",
+    "POST /repos/octocat/agenda/issues",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "POST /repos/octocat/agenda/issues",
+    "item",
+    "value",
+    "value",
+    "value",
+    "value",
+    "view"
+  ]
+}

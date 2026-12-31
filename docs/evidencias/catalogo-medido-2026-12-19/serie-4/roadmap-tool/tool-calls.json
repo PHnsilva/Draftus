@@ -1,0 +1,53 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "compact",
+      "apply": true
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":56,\"issues\":5,\"pending\":[{\"resource\":\"Roadmap\",\"reason\":\"Conferir datas e marcadores do Roadmap na interface ou usar template configurado.\"}]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "full",
+      "apply": false
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"preview\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":0,\"operations\":[],\"pending\":[],\"issues\":{\"t1\":\"https://github.com/octocat/agenda/issues/27\",\"t2\":\"https://github.com/octocat/agenda/issues/28\",\"t3\":\"https://github.com/octocat/agenda/issues/29\",\"t4\":\"https://github.com/octocat/agenda/issues/30\",\"t5\":\"https://github.com/octocat/agenda/issues/31\"},\"apiCalls\":11}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "configPath": "config.json",
+      "account": "octocat",
+      "response": "full",
+      "apply": true
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":0,\"operations\":[],\"pending\":[],\"issues\":{\"t1\":\"https://github.com/octocat/agenda/issues/27\",\"t2\":\"https://github.com/octocat/agenda/issues/28\",\"t3\":\"https://github.com/octocat/agenda/issues/29\",\"t4\":\"https://github.com/octocat/agenda/issues/30\",\"t5\":\"https://github.com/octocat/agenda/issues/31\"},\"apiCalls\":16}"
+      }
+    ],
+    "error": null
+  }
+]

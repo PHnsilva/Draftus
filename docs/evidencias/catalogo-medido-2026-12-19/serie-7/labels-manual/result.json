@@ -1,0 +1,46 @@
+{
+  "patched": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "issues": [
+    {
+      "number": 21,
+      "labels": [
+        "exemplo",
+        "triagem"
+      ]
+    },
+    {
+      "number": 22,
+      "labels": [
+        "exemplo",
+        "triagem"
+      ]
+    },
+    {
+      "number": 23,
+      "labels": [
+        "exemplo",
+        "triagem"
+      ]
+    },
+    {
+      "number": 24,
+      "labels": [
+        "exemplo",
+        "triagem"
+      ]
+    },
+    {
+      "number": 25,
+      "labels": [
+        "exemplo",
+        "triagem"
+      ]
+    }
+  ]
+}

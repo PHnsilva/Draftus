@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07",
+  "frozenBeforeRuns": true,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "0.174.0",
+  "pairsPerScenario": 3,
+  "scenarios": [
+    {
+      "count": 20,
+      "profile": "sprints",
+      "first": "manual",
+      "inputHash": "a67c88897348cfd4265459fcc2ef0d48342121a5c6f9db951f5352b1aeab840c"
+    },
+    {
+      "count": 50,
+      "profile": "kanban",
+      "first": "tool",
+      "inputHash": "2caef983fcb110f9278634ad61ab7faf82fb4e9261623065543a4c4af342a821"
+    }
+  ],
+  "changesFromSeries1": "Schema agora tipa group/columns como string; importador permite corrigir views existentes. Nenhuma mudança nas regras do produto.",
+  "rule": "Executar todos os pares com ordem alternada; preservar correções, falhas e resultados negativos. Interromper apenas por infraestrutura ou franquia.",
+  "scope": "Criação inicial, núcleo real com GitHub em memória; mesmos fatos e verificação externa. Não mede manutenção ou API real."
+}
