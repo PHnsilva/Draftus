@@ -11,6 +11,7 @@ export class FakeGitHub {
       project: null,
       fields: [],
       views: [],
+      linkedRepositories: [],
       types: ["Task", "Feature", "Bug"].map((name) => ({
         name,
         is_enabled: true,
@@ -18,7 +19,7 @@ export class FakeGitHub {
       repos: Object.fromEntries(
         plan.target.repositories.map((r) => [
           r,
-          { meta: {}, issues: [], labels: [], milestones: [] },
+            { meta: { node_id: `R_${r}` }, issues: [], labels: [], milestones: [] },
         ]),
       ),
     };
@@ -58,6 +59,10 @@ export class FakeGitHub {
       { id: this.id(), databaseId: this.n, name: "Labels", dataType: "LABELS" },
     );
     return structuredClone(this.state.project);
+  }
+  async linkRepository(projectId, repositoryId) {
+    this.writes.push("repository:link");
+    this.state.linkedRepositories.push({ id: repositoryId });
   }
   connection(id, field) {
     return structuredClone(this.state[field]);

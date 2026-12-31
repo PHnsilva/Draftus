@@ -256,6 +256,9 @@ export class GitHub {
     const fields = project
       ? await this.connection(project.id, "fields", FIELD_FRAGMENT)
       : [];
+    const linkedRepositories = project
+      ? await this.connection(project.id, "repositories", "id nameWithOwner")
+      : [];
     if (fields.some((f) => f.isIssueField)) {
       const native = await this.transport.request(
         "GET",
@@ -292,6 +295,7 @@ export class GitHub {
       types,
       project,
       fields,
+      linkedRepositories,
       views,
     };
   }
@@ -333,6 +337,10 @@ export class GitHub {
       "projectV2{id}",
     );
     return project;
+  }
+  async linkRepository(projectId, repositoryId) {
+    return this.mutate("linkProjectV2ToRepository", { projectId, repositoryId },
+      "LinkProjectV2ToRepositoryInput", "repository{id}");
   }
   async createMilestone(repo, spec) {
     return this.transport.request("POST", `/repos/${repo}/milestones`, {

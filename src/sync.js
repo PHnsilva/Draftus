@@ -420,7 +420,15 @@ export async function sync(
       const refreshed = await api.snapshot(plan, account);
       state.fields = refreshed.fields;
       state.views = refreshed.views;
+      state.linkedRepositories = refreshed.linkedRepositories;
     }
+  }
+  // Vincular o repositório ao Project é independente de adicionar seus cartões.
+  for (const repo of plan.target.repositories) {
+    const repositoryId = state.repos[repo].meta.node_id;
+    assert(repositoryId, `ID nativo do repositório ${repo} indisponível.`);
+    if (!(state.linkedRepositories ?? []).some(r => r.id === repositoryId))
+      await write(`repository:link:${repo}`, () => api.linkRepository(project.id, repositoryId));
   }
   if (apply && project.id) {
     if (projectChanged) journal.projectResetRequired = true;

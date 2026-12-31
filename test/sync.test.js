@@ -148,6 +148,32 @@ test("Type ausente no modo nativo gera aviso sem pendência de view", async () =
   assert.deepEqual(result.pending, []);
   assert.ok(result.notices.some(n => n.reason.includes("Type")));
 });
+test("Kanban com 12 issues existentes vincula cartões e milestones sem inventar datas", async () => {
+  const input = structuredClone(source);
+  input.profile = "kanban"; input.typeMode = "labels"; input.dependencies = false;
+  delete input.sprints; delete input.views;
+  input.milestones = [{ key: "base", title: "Entrega base" }, { key: "extra", title: "Entrega adicional" }];
+  input.issues = Array.from({ length: 12 }, (_, n) => ({ key: `i${n+1}`, number: n+101,
+    title: `Entrega ${n+1}`, preserveContent: true, milestone: n < 6 ? "base" : "extra" }));
+  const plan = compile(input), api = new FakeGitHub(plan), journal = emptyJournal(plan, "octocat");
+  const repo = api.state.repos["octocat/agenda"];
+  repo.issues = input.issues.map((i,n) => ({ id: i.number, node_id: `I_${i.number}`, number: i.number,
+    title: i.title, body: `Conteúdo ${n+1}`, state: "open", labels: [] }));
+  const options = { account: "octocat", apply: true, journal, adoptExisting: true };
+  const preview = await sync(plan, api, { ...options, apply: false, journal: emptyJournal(plan, "octocat") });
+  assert.ok(preview.actions > 0); assert.equal(api.writes.length, 0);
+  const applied = await sync(plan, api, options);
+  assert.ok(applied.operations.includes("repository:link:octocat/agenda"));
+  assert.equal(api.state.linkedRepositories.length, 1);
+  assert.equal(repo.issues.length, 12); assert.equal(api.itemList.length, 12);
+  assert.equal(repo.milestones.length, 2); assert.ok(repo.milestones.every(m => !m.due_on));
+  assert.equal(repo.issues.filter(i => i.milestone?.number === repo.milestones[0].number).length, 6);
+  assert.ok(repo.issues.every((i,n) => i.title === input.issues[n].title && i.body.includes(`Conteúdo ${n+1}`)));
+  const board = api.state.views.find(v => v.name === "Kanban");
+  assert.equal(board.layout, "BOARD_LAYOUT");
+  assert.ok(board.verticalGroupByFields.nodes.some(f => f.name === "Status"));
+  assert.equal((await sync(plan, api, options)).actions, 0);
+});
 test("milestone com metadados divergentes é conflito antes de qualquer escrita", async () => {
   const config = structuredClone(source);
   config.milestones = [

@@ -239,3 +239,10 @@ test("view pessoal envia somente IDs disponíveis, sem exigir Type", async () =>
     [{ name: "Title", databaseId: 1 }, { name: "Labels", databaseId: 2 }, { name: "Status", databaseId: 3 }]);
   assert.deepEqual(sent[2].visible_fields, [1, 2, 3]);
 });
+test("vínculo de repositório usa a mutação própria do Project", async () => {
+  let request;
+  const api = new GitHub({ graphql: async (...args) => { request = args; return { linkProjectV2ToRepository: { repository: { id: "R" } } }; } });
+  await api.linkRepository("P", "R");
+  assert.match(request[0], /linkProjectV2ToRepository/);
+  assert.deepEqual(request[1].input, { projectId: "P", repositoryId: "R" });
+});

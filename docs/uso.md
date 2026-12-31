@@ -47,6 +47,29 @@ dias; um calendário explícito em `sprints.calendar` aceita durações variadas
 `sprint: null` mantém uma issue sem agendamento. Dependências são opcionais e não
 são deduzidas de títulos. Critérios e tarefas específicos não são inventados.
 
+Para fluxo contínuo, `profile: "kanban"` cria a view Kanban com colunas por
+Status e, quando há áreas, Por funcionalidade. Use `views: ["Kanban", "Backlog"]`
+para incluir também uma tabela. Milestones independem de sprints e podem omitir
+`dueOn` quando não há data aprovada. Para issues existentes, informe `number` e
+`preserveContent: true` em cada item, com o milestone desejado. Cartões novos
+recebem Backlog ou Done se a issue estiver fechada. O status de cartões já
+existentes é preservado. Revise os demais metadados na prévia.
+
+```powershell
+node bin/ghpo.js organize PLANO.json --account LOGIN --adopt-existing
+node bin/ghpo.js organize PLANO.json --account LOGIN --adopt-existing --yes
+```
+
+Use `typeMode: "labels"` para tipos por rótulos. O destino e os números devem
+constar no plano. A API REST permite criar views pessoais com layout, filtro e
+agrupamento, mas não aceita `visible_fields` para Roadmap. A seleção avançada de
+datas e marcadores exige configuração na interface ou template. Tokens de GitHub
+App e PAT fine-grained não são aceitos no endpoint de criação de views pessoais.
+Consulte a [referência de views](https://docs.github.com/en/rest/projects/views).
+`organize` também vincula cada repositório ao Project quando o vínculo ainda
+não existe. Essa operação é distinta da inclusão dos cartões das issues. A API
+GraphQL expõe [linkProjectV2ToRepository](https://docs.github.com/en/graphql/reference/projects#linkprojectv2torepository).
+
 Regras padrão: feature/bug/task/docs/test mapeiam para Feature/Bug/Task; impacto
 critical/high/normal/low define Urgent/High/Medium/Low; esforço small/medium/large
 define S/M/L. `defaults` muda padrões e `rules.typeByKind`, `priorityByImpact` e
