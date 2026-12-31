@@ -1,0 +1,43 @@
+{
+  "kind": "mcp-simulated-creation",
+  "date": "2026-12-07",
+  "timeZone": "America/Sao_Paulo",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "cliVersion": "codex-cli 0.174.0",
+  "count": 20,
+  "pairs": 2,
+  "profile": "sprints",
+  "inputHash": "a67c88897348cfd4265459fcc2ef0d48342121a5c6f9db951f5352b1aeab840c",
+  "sourceHashes": {
+    "scripts/benchmark-mcp.js": "8400bb57769da700a114a4d72d4cc486daf708dcd34a1d05e5aea0b708a9e558",
+    "scripts/comparison-fixture.js": "01b0009de8637a191b6483b6647e75c716b306d992a0461b955769fdc82557f3",
+    "scripts/comparison-mcp.js": "5f8ec92a4d26d46af77bf8fae029c6f0ae10e8c242bf1e2e4ae9bc6a0e476a07",
+    "scripts/benchmark-workflow.js": "f438916bd5e65f34106da677a18fa671905d4b2c3fe27e5a4c3be0fdd98e16ce",
+    "scripts/usage-check.js": "15a419bb73c5cb5e0328915782f7bdcbc69d368d7a5ccacd8c7a85dc13248bc1",
+    "src/core.js": "db4fa6cb92e6f2324d3df9c75f1bc017809962923c37259f2a02df21d1e59cf6",
+    "src/sync.js": "940c3c5007ab268d6422ae719ee5b948be93dacf88fe027b6ffbec179e25cdfc",
+    "test/fake-github.js": "ef3ed81465aa52b67844e2e2e0c39de80d26518eb3e8f9f7cdca2d2d6cc30121"
+  },
+  "quality": "Títulos, objetivos, checklists, tipos, rótulos, prioridade, tamanho, Status, áreas, sprints/períodos, dependências/URLs, campos, views e agrupamentos; verificador externo ao modelo.",
+  "routes": {
+    "manual": "MCP genérico com importação em lote de payload expandido e resolução de IDs/referências",
+    "tool": "Mesmo MCP genérico mais project_organize, que executa o núcleo real compile/sync sobre o mesmo fixture"
+  },
+  "limits": [
+    "GitHub em memória; sem latência, autorização ou erros reais da API.",
+    "Criação inicial apenas, com configuração factual já preparada igualmente para as duas rotas.",
+    "Rota manual usa importador genérico em lote; não mede scripts arbitrários via shell, indisponível neste ambiente.",
+    "Não comprova a meta original nem generaliza para todo modelo, método ou tipo de projeto."
+  ],
+  "order": [
+    [
+      "tool",
+      "manual"
+    ],
+    [
+      "manual",
+      "tool"
+    ]
+  ]
+}

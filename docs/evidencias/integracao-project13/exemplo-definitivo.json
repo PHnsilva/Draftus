@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-06",
+  "project": 13,
+  "repository": "PHnsilva/base-de-projetos",
+  "issues": [
+    10,
+    11,
+    9,
+    5,
+    4,
+    8,
+    3,
+    12,
+    15,
+    2,
+    13,
+    14
+  ],
+  "firstApplyOperations": 12,
+  "secondApplyOperations": 0,
+  "secondApplyApiCalls": 21,
+  "contentPreserved": true,
+  "statusAndMilestonesPreserved": true,
+  "allProjectValuesPreserved": true,
+  "sixViewsPreserved": true,
+  "visibilityPreserved": true,
+  "roadmapDatesVerifiedInUI": {
+    "start": "Início planejado",
+    "end": "Entrega planejada"
+  },
+  "pending": [
+    {
+      "resource": "Roadmap",
+      "reason": "Conferir datas e marcadores do Roadmap na interface ou usar template configurado."
+    }
+  ]
+}

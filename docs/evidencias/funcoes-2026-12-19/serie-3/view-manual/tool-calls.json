@@ -1,0 +1,53 @@
+[
+  {
+    "tool": "github_batch",
+    "status": "completed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "createView",
+          "view": {
+            "name": "Backlog",
+            "layout": "TABLE_LAYOUT",
+            "filter": "is:open",
+            "columns": "Status",
+            "visible": [
+              "Title",
+              "Status",
+              "Labels",
+              "Priority",
+              "Tamanho"
+            ]
+          }
+        },
+        {
+          "method": "createView",
+          "view": {
+            "name": "Kanban",
+            "layout": "BOARD_LAYOUT",
+            "filter": "is:open",
+            "columns": "Status",
+            "visible": [
+              "Title",
+              "Status",
+              "Labels",
+              "Priority",
+              "Tamanho"
+            ]
+          }
+        }
+      ]
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"actions\":2}"
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  }
+]

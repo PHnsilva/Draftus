@@ -1,0 +1,11 @@
+[
+  {
+    "resource": "Roadmap",
+    "reason": "Conferir datas e marcadores do Roadmap na interface ou usar template configurado."
+  },
+  {
+    "resource": "Roadmap",
+    "reason": "**Roadmap permanece pendente.** O MCP indicou necessidade de conferir datas e marcadores na interface ou usar um template configurado. Não foi possível confirmar os campos e valores explícitos.",
+    "source": "assistant"
+  }
+]

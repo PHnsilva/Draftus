@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const c=facts.config; const repo=s.state.repos[c.target.repositories[0]]; const f=s.state.fields; const issues=c.issues.map(i=>{const x=repo.issues.find(x=>x.body.includes('ghpo:'+c.namespace+':'+i.key+' ' )||x.body.includes('ghpo:'+c.namespace+':'+i.key+' -->')); const size={small:'S',medium:'M',large:'L'}[i.effort],priority={high:'High',normal:'Medium'}[i.impact],type=i.kind[0].toUpperCase()+i.kind.slice(1); const body='<!-- ghpo:'+c.namespace+':'+i.key+' -->\\n\\n## Objetivo\\n\\n'+i.objective+'\\n\\n## Planejamento\\n\\nTipo: '+type+' | Prioridade: '+priority+' | Tamanho: '+size+'\\nSprint: Sem sprint | Funcionalidade: '+i.area+'\\n\\n## Tarefas\\n\\n'+i.tasks.map(t=>'- [ ] '+t).join('\\n')+'\\n\\n## Critérios de aceitação\\n\\n'+i.acceptance.map(t=>'- [ ] '+t).join('\\n'); const item=s.itemList.find(v=>v.content.id===x?.node_id); const fields={Priority:priority,Tamanho:size,Status:'Backlog',Funcionalidade:i.area}; return !!x&&x.title==='['+size+'] '+i.title&&x.body===body&&x.type.name===type&&i.labels.every(l=>x.labels.some(v=>v.name===l))&&!!item&&Object.entries(fields).every(([name,val])=>{const field=f.find(v=>v.name===name);return item.fieldValues.nodes.some(v=>v.field.name===name&&v.optionId===field?.options.find(o=>o.name===val)?.id)});}); if(!issues.every(Boolean)) return {matches:issues}; return {mode:'applied',actions:0};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"actions\":0}"
+      }
+    ],
+    "error": null
+  }
+]

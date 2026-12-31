@@ -1,0 +1,195 @@
+{
+  "manual": 307050,
+  "tool": 274922,
+  "reductionPercent": 10.463442436085323,
+  "results": [
+    {
+      "pair": 0,
+      "route": "manual",
+      "stages": [
+        {
+          "stage": "initial",
+          "tokens": 59846,
+          "cumulative": {
+            "totalTokens": 59846,
+            "inputTokens": 59143,
+            "cachedInputTokens": 38855,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 703,
+            "reasoningOutputTokens": 26
+          },
+          "mutations": 52
+        },
+        {
+          "stage": "maintenance",
+          "tokens": 41764,
+          "cumulative": {
+            "totalTokens": 101610,
+            "inputTokens": 100393,
+            "cachedInputTokens": 79501,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 1217,
+            "reasoningOutputTokens": 62
+          },
+          "mutations": 55
+        },
+        {
+          "stage": "repeat",
+          "tokens": 42111,
+          "cumulative": {
+            "totalTokens": 143721,
+            "inputTokens": 142390,
+            "cachedInputTokens": 121328,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 1331,
+            "reasoningOutputTokens": 85
+          },
+          "mutations": 55
+        }
+      ],
+      "valid": true,
+      "totalTokens": 143721
+    },
+    {
+      "pair": 0,
+      "route": "tool",
+      "stages": [
+        {
+          "stage": "initial",
+          "tokens": 53582,
+          "cumulative": {
+            "totalTokens": 53582,
+            "inputTokens": 53204,
+            "cachedInputTokens": 35007,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 378,
+            "reasoningOutputTokens": 15
+          },
+          "mutations": 52
+        },
+        {
+          "stage": "maintenance",
+          "tokens": 41780,
+          "cumulative": {
+            "totalTokens": 95362,
+            "inputTokens": 94840,
+            "cachedInputTokens": 73926,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 522,
+            "reasoningOutputTokens": 15
+          },
+          "mutations": 55
+        },
+        {
+          "stage": "repeat",
+          "tokens": 42110,
+          "cumulative": {
+            "totalTokens": 137472,
+            "inputTokens": 136852,
+            "cachedInputTokens": 115772,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 620,
+            "reasoningOutputTokens": 15
+          },
+          "mutations": 55
+        }
+      ],
+      "valid": true,
+      "totalTokens": 137472
+    },
+    {
+      "pair": 1,
+      "route": "tool",
+      "stages": [
+        {
+          "stage": "initial",
+          "tokens": 53531,
+          "cumulative": {
+            "totalTokens": 53531,
+            "inputTokens": 53169,
+            "cachedInputTokens": 35002,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 362,
+            "reasoningOutputTokens": 0
+          },
+          "mutations": 52
+        },
+        {
+          "stage": "maintenance",
+          "tokens": 41764,
+          "cumulative": {
+            "totalTokens": 95295,
+            "inputTokens": 94778,
+            "cachedInputTokens": 73875,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 517,
+            "reasoningOutputTokens": 0
+          },
+          "mutations": 55
+        },
+        {
+          "stage": "repeat",
+          "tokens": 42155,
+          "cumulative": {
+            "totalTokens": 137450,
+            "inputTokens": 136810,
+            "cachedInputTokens": 115705,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 640,
+            "reasoningOutputTokens": 22
+          },
+          "mutations": 55
+        }
+      ],
+      "valid": true,
+      "totalTokens": 137450
+    },
+    {
+      "pair": 1,
+      "route": "manual",
+      "stages": [
+        {
+          "stage": "initial",
+          "tokens": 54432,
+          "cumulative": {
+            "totalTokens": 54432,
+            "inputTokens": 53700,
+            "cachedInputTokens": 35213,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 732,
+            "reasoningOutputTokens": 32
+          },
+          "mutations": 52
+        },
+        {
+          "stage": "maintenance",
+          "tokens": 43107,
+          "cumulative": {
+            "totalTokens": 97539,
+            "inputTokens": 96276,
+            "cachedInputTokens": 74711,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 1263,
+            "reasoningOutputTokens": 71
+          },
+          "mutations": 55
+        },
+        {
+          "stage": "repeat",
+          "tokens": 65790,
+          "cumulative": {
+            "totalTokens": 163329,
+            "inputTokens": 161925,
+            "cachedInputTokens": 139856,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 1404,
+            "reasoningOutputTokens": 93
+          },
+          "mutations": 55
+        }
+      ],
+      "valid": true,
+      "totalTokens": 163329
+    }
+  ]
+}

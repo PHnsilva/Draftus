@@ -1,0 +1,54 @@
+{
+  "field": {
+    "name": "Início planejado",
+    "type": "DATE"
+  },
+  "dates": [
+    {
+      "id": "29",
+      "value": {
+        "field": {
+          "name": "Início planejado"
+        },
+        "date": "2026-12-07"
+      }
+    },
+    {
+      "id": "30",
+      "value": {
+        "field": {
+          "name": "Início planejado"
+        },
+        "date": "2026-12-07"
+      }
+    },
+    {
+      "id": "31",
+      "value": {
+        "field": {
+          "name": "Início planejado"
+        },
+        "date": "2026-12-07"
+      }
+    },
+    {
+      "id": "32",
+      "value": {
+        "field": {
+          "name": "Início planejado"
+        },
+        "date": "2026-12-21"
+      }
+    },
+    {
+      "id": "33",
+      "value": {
+        "field": {
+          "name": "Início planejado"
+        },
+        "date": "2026-12-21"
+      }
+    }
+  ],
+  "views": 4
+}

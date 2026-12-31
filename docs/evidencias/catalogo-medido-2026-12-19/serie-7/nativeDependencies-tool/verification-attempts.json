@@ -1,0 +1,14 @@
+[
+  {
+    "turn": 0,
+    "valid": true,
+    "usage": {
+      "totalTokens": 58715,
+      "inputTokens": 58448,
+      "cachedInputTokens": 52529,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 267,
+      "reasoningOutputTokens": 21
+    }
+  }
+]

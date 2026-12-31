@@ -1,0 +1,13 @@
+{
+  "count": 5,
+  "pairs": 2,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cli": "codex-cli 0.179.0-alpha.5.1",
+  "stages": [
+    "initial",
+    "maintenance",
+    "repeat"
+  ],
+  "scope": "Mesmo modelo e fatos, preparação dentro do primeiro turno, criação, alteração e reexecução. GitHub simulado. Controle em lote. Tokens reais por diferença dos totais cumulativos da mesma conversa. Sem descoberta anterior do escopo."
+}

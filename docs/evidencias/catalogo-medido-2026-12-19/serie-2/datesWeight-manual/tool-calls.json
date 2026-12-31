@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s = await api.snapshot(); return {project:s.state.project, fields:s.state.fields.map(f=>({id:f.id,name:f.name,dataType:f.dataType})), items:s.itemList.map(i=>({id:i.id,content:i.content}))};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"project\":{\"id\":\"PVT_1\",\"number\":1,\"url\":\"https://github.com/users/octocat/projects/1\"},\"fields\":[{\"id\":\"1\",\"name\":\"Title\",\"dataType\":\"TITLE\"},{\"id\":\"2\",\"name\":\"Type\",\"dataType\":\"ISSUE_TYPE\"},{\"id\":\"3\",\"name\":\"Labels\",\"dataType\":\"LABELS\"},{\"id\":\"4\",\"name\":\"Status\",\"dataType\":\"SINGLE_SELECT\"},{\"id\":\"10\",\"name\":\"Priority\",\"dataType\":\"SINGLE_SELECT\"},{\"id\":\"15\",\"name\":\"Tamanho\",\"dataType\":\"SINGLE_SELECT\"},{\"id\":\"19\",\"name\":\"Funcionalidade\",\"dataType\":\"SINGLE_SELECT\"}],\"items\":[{\"id\":\"26\",\"content\":{\"id\":\"I_21\"}},{\"id\":\"27\",\"content\":{\"id\":\"I_22\"}},{\"id\":\"28\",\"content\":{\"id\":\"I_23\"}},{\"id\":\"29\",\"content\":{\"id\":\"I_24\"}},{\"id\":\"30\",\"content\":{\"id\":\"I_25\"}}]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const p=s.state.project.id; const specs=[{name:\"Peso\",dataType:\"NUMBER\"},{name:\"Início planejado\",dataType:\"DATE\"},{name:\"Entrega planejada\",dataType:\"DATE\"}]; const fields={}; for(const spec of specs){let f=s.state.fields.find(x=>x.name===spec.name); if(!f) f=await api.createField(p,spec); fields[spec.name]=f.id;} for(const issue of facts.config.issues){const repo=s.state.repos[facts.config.target.repositories[0]]; const native=repo.issues.find(x=>x.body.includes(\"ghpo:\"+facts.config.namespace+\":\"+issue.key+\" \" .trimEnd())); if(!native) throw Error(\"Issue ausente \"+issue.key); const item=s.itemList.find(x=>x.content?.id===native.node_id); if(!item) throw Error(\"Cartão ausente \"+issue.key); await api.setValue(p,item.id,fields[\"Peso\"],{number:issue.planning.weight}); await api.setValue(p,item.id,fields[\"Início planejado\"],{date:issue.planning.start}); await api.setValue(p,item.id,fields[\"Entrega planejada\"],{date:issue.planning.end}); } const after=await api.snapshot(); return {fields,items:after.itemList.map(i=>({id:i.id,values:i.fieldValues.nodes.filter(v=>specs.some(f=>f.name===v.field?.name))}))};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"fields\":{\"Peso\":\"32\",\"Início planejado\":\"33\",\"Entrega planejada\":\"34\"},\"items\":[{\"id\":\"26\",\"values\":[{\"field\":{\"name\":\"Peso\"},\"number\":0},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}]},{\"id\":\"27\",\"values\":[{\"field\":{\"name\":\"Peso\"},\"number\":1},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}]},{\"id\":\"28\",\"values\":[{\"field\":{\"name\":\"Peso\"},\"number\":2},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}]},{\"id\":\"29\",\"values\":[{\"field\":{\"name\":\"Peso\"},\"number\":3},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}]},{\"id\":\"30\",\"values\":[{\"field\":{\"name\":\"Peso\"},\"number\":4},{\"field\":{\"name\":\"Início planejado\"},\"date\":\"2026-12-07\"},{\"field\":{\"name\":\"Entrega planejada\"},\"date\":\"2026-12-18\"}]}]}"
+      }
+    ],
+    "error": null
+  }
+]

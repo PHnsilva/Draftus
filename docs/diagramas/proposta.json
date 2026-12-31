@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "title": "Draftus - MVP local em validação",
+  "environment": "Computador do usuário",
+  "summary": "CLI e MCP implementados. Escrita em organização, milestones e métricas de fluxo validadas em teste sintético. Meta de 50% de economia ainda não comprovada.",
+  "nodes": [
+    {
+      "id": "local",
+      "name": "Execução local",
+      "technology": "Node.js >=24"
+    }
+  ],
+  "people": [
+    {
+      "id": "pessoa",
+      "name": "Pessoa ou Codex",
+      "responsibility": "Define finalidade e fatos; autoriza operações no alvo escolhido."
+    }
+  ],
+  "instances": [
+    {
+      "id": "tool",
+      "parent": "local",
+      "kind": "system",
+      "name": "CLI e servidor MCP",
+      "responsibility": "Recebem planos, backlog Markdown ou configuração e retornam resumos.",
+      "details": "Implementados; sem publicação ou configuração global do agente."
+    },
+    {
+      "id": "core",
+      "parent": "local",
+      "kind": "container",
+      "name": "Compilador e sincronizador",
+      "responsibility": "Aplicam regras, sincronizam Projects, reconciliam vínculos sem reescrever issues e consultam fluxo sob demanda.",
+      "details": "Núcleo determinístico; escrita real validada em Project pessoal e em teste sintético de organização. Roadmap avançado e workflows têm limites de API."
+    },
+    {
+      "id": "config",
+      "parent": "local",
+      "kind": "container",
+      "name": "Configuração, plano e journal",
+      "responsibility": "Preservam planos, identidade das issues, regras, IDs e baselines locais."
+    },
+    {
+      "id": "auth",
+      "parent": "local",
+      "kind": "container",
+      "name": "GitHub CLI ou GH_TOKEN",
+      "responsibility": "Fornece a autenticação da própria pessoa, sem token gravado pelo produto.",
+      "details": "Sessão existente do GitHub CLI reutilizada; nenhuma credencial gravada pelo produto."
+    }
+  ],
+  "externals": [
+    {
+      "id": "github",
+      "name": "GitHub Issues e Projects",
+      "responsibility": "Mantém issues, milestones, campos, sprints, relações, views e eventos de status do alvo autorizado."
+    }
+  ],
+  "relationships": [
+    {
+      "from": "pessoa",
+      "to": "tool",
+      "label": "Fatos, plano compacto e autorização"
+    },
+    {
+      "from": "tool",
+      "to": "core",
+      "label": "Compila, consulta ou aplica em lote"
+    },
+    {
+      "from": "core",
+      "to": "config",
+      "label": "Lê regras; preserva plano e journal"
+    },
+    {
+      "from": "core",
+      "to": "auth",
+      "label": "Verifica a conta e usa seu acesso"
+    },
+    {
+      "from": "auth",
+      "to": "github",
+      "label": "REST e GraphQL; escrita e métricas testadas em organização"
+    }
+  ]
+}

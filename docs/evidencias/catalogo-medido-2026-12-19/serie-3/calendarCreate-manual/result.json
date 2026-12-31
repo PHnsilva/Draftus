@@ -1,0 +1,36 @@
+{
+  "sprint": {
+    "id": "32",
+    "databaseId": 32,
+    "name": "Sprint",
+    "dataType": "ITERATION",
+    "isIssueField": false,
+    "configuration": {
+      "duration": 14,
+      "startDate": "2026-12-07",
+      "iterations": [
+        {
+          "id": "33",
+          "title": "S1",
+          "startDate": "2026-12-07",
+          "duration": 14
+        },
+        {
+          "id": "34",
+          "title": "S2",
+          "startDate": "2026-12-21",
+          "duration": 14
+        }
+      ],
+      "completedIterations": []
+    }
+  },
+  "issueCount": 5,
+  "itemCount": 5,
+  "views": [
+    "Backlog"
+  ],
+  "writes": [
+    "field"
+  ]
+}

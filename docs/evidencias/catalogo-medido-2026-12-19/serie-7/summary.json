@@ -1,0 +1,50 @@
+[
+  {
+    "feature": "labels",
+    "manual": 64267,
+    "tool": null,
+    "reductionPercent": null
+  },
+  {
+    "feature": "milestones",
+    "valid": true,
+    "manual": 58789,
+    "tool": 58906,
+    "reductionPercent": -0.19901682287501998
+  },
+  {
+    "feature": "sprints",
+    "valid": true,
+    "manual": 61779,
+    "tool": 60940,
+    "reductionPercent": 1.3580666569546263
+  },
+  {
+    "feature": "linkExisting",
+    "valid": false,
+    "manual": 58190,
+    "tool": 124328,
+    "reductionPercent": null
+  },
+  {
+    "feature": "projectFields",
+    "valid": true,
+    "manual": 59193,
+    "tool": 58214,
+    "reductionPercent": 1.6539117801091296
+  },
+  {
+    "feature": "nativeDependencies",
+    "valid": true,
+    "manual": 81596,
+    "tool": 58715,
+    "reductionPercent": 28.04181577528311
+  },
+  {
+    "feature": "viewsPresets",
+    "valid": true,
+    "manual": 59067,
+    "tool": 58215,
+    "reductionPercent": 1.44242978312763
+  }
+]

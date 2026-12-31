@@ -1,0 +1,54 @@
+{
+  "series": [
+    {
+      "name": "serie-1",
+      "note": "Inválida: serialização e formato de métricas não explicitado"
+    },
+    {
+      "name": "serie-2",
+      "note": "Dois pares válidos; calendário rejeitado com nomenclatura não explicitada"
+    },
+    {
+      "name": "serie-3",
+      "note": "Pausa após 15 amostras para esclarecer e validar contrato de opções no adaptador manual; produto inalterado"
+    },
+    {
+      "name": "serie-4",
+      "note": "Matriz concluída; três cenários retomados por falha/ambiguidade de padrão e verificação de avisos"
+    },
+    {
+      "name": "serie-5",
+      "note": "Seis pares válidos de fechamento e capacidades adicionais"
+    },
+    {
+      "name": "serie-6",
+      "note": "Interrompida pela queda de energia após três amostras persistidas; labels/manual incompleta"
+    },
+    {
+      "name": "serie-7",
+      "note": "Retomada após energia: labels manual e seis pares iniciais sob controle genérico"
+    }
+  ],
+  "pairings": [
+    {
+      "feature": "update",
+      "manual": "serie-4",
+      "tool": "serie-3",
+      "note": "Aplicação já medida antes da pausa; controle concluído depois. Modelo, esforço, CLI, fatos e estado inicial conferidos como iguais; só o contrato do adaptador manual foi esclarecido."
+    },
+    {
+      "feature": "labels",
+      "tool": "serie-6",
+      "manual": "serie-7",
+      "note": "Após queda de energia; mesmos fatos/estado/CLI, possível variação de contexto temporal."
+    }
+  ],
+  "interrupted": [
+    {
+      "series": "serie-6",
+      "feature": "labels",
+      "route": "manual",
+      "note": "Somente arquivos de preparação persistidos, sem eventos/uso nativo recuperável. Custo desconhecido, não tratado como zero."
+    }
+  ]
+}

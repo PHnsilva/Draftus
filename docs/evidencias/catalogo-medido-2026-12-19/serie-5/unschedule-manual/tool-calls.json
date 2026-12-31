@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const repo=s.state.repos[\"octocat/agenda\"]; const field=s.state.fields.find(f=>f.name===\"Sprint\"); const targets=repo.issues.filter(i=>[26,27,28,29,30].includes(i.number)); if(!field||targets.length!==5) throw Error(\"Alvos ausentes\"); for(const i of targets){const item=s.itemList.find(x=>x.content.id===i.node_id); if(!item) throw Error(\"Item ausente\"); await api.clearValue(s.state.project.id,item.id,field.id); await api.request(\"PATCH\",\"/repos/octocat/agenda/issues/\"+i.number,{milestone:null,title:i.title.replace(/^\\[S1\\]\\s*/,\"\"),body:i.body.replace(/^Sprint: [^\\n|]*/m,\"Sem sprint (sem intervalo) \")});} const end=await api.snapshot(); return end.state.repos[\"octocat/agenda\"].issues.filter(i=>[26,27,28,29,30].includes(i.number)).map(i=>({number:i.number,title:i.title,milestone:i.milestone,sprintLine:i.body.split(\"\\n\").find(l=>l.startsWith(\"Sem sprint\"))})).concat([{sprintValues:end.itemList.map(x=>({id:x.id,sprint:x.fieldValues.nodes.some(n=>n.field.name===\"Sprint\")})),views:end.state.views.length,milestones:end.state.repos[\"octocat/agenda\"].milestones.length}]);"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "[{\"number\":26,\"title\":\"[S] Entregar item 1 da agenda\",\"milestone\":null,\"sprintLine\":\"Sem sprint (sem intervalo) | Funcionalidade: Agenda\"},{\"number\":27,\"title\":\"[M] Entregar item 2 da agenda\",\"milestone\":null,\"sprintLine\":\"Sem sprint (sem intervalo) | Funcionalidade: Agenda\"},{\"number\":28,\"title\":\"[S] Entregar item 3 da agenda\",\"milestone\":null,\"sprintLine\":\"Sem sprint (sem intervalo) | Funcionalidade: Agenda\"},{\"number\":29,\"title\":\"[M] Entregar item 4 da agenda\",\"milestone\":null,\"sprintLine\":\"Sem sprint (sem intervalo) | Funcionalidade: Agenda\"},{\"number\":30,\"title\":\"[S] Entregar item 5 da agenda\",\"milestone\":null,\"sprintLine\":\"Sem sprint (sem intervalo) | Funcionalidade: Agenda\"},{\"sprintValues\":[{\"id\":\"31\",\"sprint\":false},{\"id\":\"32\",\"sprint\":false},{\"id\":\"33\",\"sprint\":false},{\"id\":\"34\",\"sprint\":false},{\"id\":\"35\",\"sprint\":false}],\"views\":4,\"milestones\":1}]"
+      }
+    ],
+    "error": null
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "root": "work/benchmark-conversation/simple-5-1797541805032",
+  "qualityPassed": true,
+  "manualTokens": 166111,
+  "toolTokens": 165092,
+  "reductionPercent": 0.6134452263847678,
+  "results": [
+    {
+      "pair": 0,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 82453,
+        "cached_input_tokens": 81233,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 692,
+        "reasoning_output_tokens": 43
+      },
+      "totalTokens": 83145,
+      "elapsedMs": 40050
+    },
+    {
+      "pair": 0,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 82068,
+        "cached_input_tokens": 65183,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 500,
+        "reasoning_output_tokens": 25
+      },
+      "totalTokens": 82568,
+      "elapsedMs": 40236
+    },
+    {
+      "pair": 1,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 82029,
+        "cached_input_tokens": 65155,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 495,
+        "reasoning_output_tokens": 27
+      },
+      "totalTokens": 82524,
+      "elapsedMs": 26732
+    },
+    {
+      "pair": 1,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 82310,
+        "cached_input_tokens": 65394,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 656,
+        "reasoning_output_tokens": 45
+      },
+      "totalTokens": 82966,
+      "elapsedMs": 24522
+    }
+  ]
+}

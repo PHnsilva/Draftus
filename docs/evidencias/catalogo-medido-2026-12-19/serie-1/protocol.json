@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cli": "codex-cli 0.179.0-alpha.5.1",
+  "features": [
+    "metrics",
+    "datesWeight",
+    "calendarCreate",
+    "calendarExtend",
+    "typeLabels",
+    "customRules",
+    "customFields",
+    "multipleRepos",
+    "adoption",
+    "update",
+    "repeat",
+    "preview",
+    "recreate",
+    "markdown",
+    "templates",
+    "nativePriority",
+    "roadmap",
+    "kanban",
+    "sprintProfile"
+  ],
+  "absoluteOnly": [
+    "init",
+    "add",
+    "plan",
+    "show",
+    "options",
+    "help"
+  ],
+  "sources": {
+    "scripts/benchmark-catalogue.js": "b5ad2d2994f7b02c180087374f812dbc36ff851aa1b5219c2645d663fc8b4636",
+    "scripts/catalogue-mcp.js": "67ac081ebdf711d47a92db0a7466643159e18f4035e16c173e5b0cd55eaaef95",
+    "scripts/catalogue-fixture.js": "d6237645e87030d7345c72e5be018684ab7e923040fb71cf229f3a453f51f32d",
+    "scripts/catalogue-session.js": "4b8ea0354c35ede2a94aba7c5bced630962efe17b788ac598f3239c9ca9c85f6",
+    "scripts/comparison-fixture.js": "4aec7c237736db22682dfdfbf6d2f95ba909ffc0c748a9146274cf2a3c17985c",
+    "src/metrics.js": "4d95e4914b941853192211c33a6d5b0573fb9fa36cff21b0eab07802cfed1850",
+    "bin/ghpo.js": "1b390339c95f1a11a6ec438af81fbfc8036917c6e5a46c145e3b56e9928dc551",
+    "src/backlog-markdown.js": "bcc6366e63af25ea96cb8aa6e9beeba759d2dd6ca83cc796cc857454ad758603",
+    "scripts/usage-check.js": "15a419bb73c5cb5e0328915782f7bdcbc69d368d7a5ccacd8c7a85dc13248bc1",
+    "src/compact-plan.js": "56524643b9e382e1465365c09be4d59eb751d7aa5fcb3d19c7cf3aaf9e5f9480",
+    "src/sync.js": "ab22b1e46628fd21a5073124bfa5d142a88cc5c3d891303a7a8588a581a00833",
+    "src/reconcile.js": "25fca6594a5fb8de97f97d755444032bef09585a86df172c4fdd848024f0d8ac",
+    "bin/ghpo-mcp.js": "47c4ff0864af731a9c257bf26e6e739d01d9c51fd0239b4b2f9b7e021050e145",
+    "src/core.js": "15d0b7816a261984b9be071a76421ff728c1172f13b3f384cb877f6e0a14f3d2",
+    "src/github.js": "fa0d961318010baab50948f9cb4b7ff9bab4631b20033265d09a317cff228657",
+    "test/fake-github.js": "bba4a8411b5c5d83f3d251274142c3579c201b5cca4e045e45c5eb1cb1c07333"
+  },
+  "scope": "Catálogo ampliado. Comandos locais init/add/plan/show/options/help: apenas consumo absoluto do Codex, sem percentual comparativo. Demais casos: um par por funcionalidade, ordem alternada, configuração factual já salva igualmente acessível às duas rotas; preparação prévia dessa configuração fora do recorte. Argumentos, código manual, aplicação, correções e resposta dentro da sessão. Sem aceite geral. GitHub simulado; comparação manual usa JavaScript genérico com APIs sintéticas, sem compilador ou regras Draftus."
+}

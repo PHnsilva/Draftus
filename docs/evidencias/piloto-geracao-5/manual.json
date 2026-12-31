@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "key": "t1",
+      "title": "[S1][S] Entregar item 1 da agenda",
+      "body": "## Objetivo\n\nEntregar item 1 da agenda\n\n## Planejamento\n\n- Tipo: Task\n- Prioridade: High\n- Tamanho: S\n- Sprint/período: S1 (2026-12-07 a 2026-12-20)\n- Funcionalidade: Agenda\n\n## Tarefas\n\n- [ ] Implementar comportamento do item 1\n\n## Critérios de aceitação\n\n- [ ] Comprovar o resultado do item 1\n\n## Dependências",
+      "type": "Task",
+      "priority": "High",
+      "size": "S",
+      "sprint": "S1",
+      "dependsOn": []
+    },
+    {
+      "key": "t2",
+      "title": "[S1][M] Entregar item 2 da agenda",
+      "body": "## Objetivo\n\nEntregar item 2 da agenda\n\n## Planejamento\n\n- Tipo: Feature\n- Prioridade: Medium\n- Tamanho: M\n- Sprint/período: S1 (2026-12-07 a 2026-12-20)\n- Funcionalidade: Agenda\n\n## Tarefas\n\n- [ ] Implementar comportamento do item 2\n\n## Critérios de aceitação\n\n- [ ] Comprovar o resultado do item 2\n\n## Dependências\n\n- @t1",
+      "type": "Feature",
+      "priority": "Medium",
+      "size": "M",
+      "sprint": "S1",
+      "dependsOn": ["t1"]
+    },
+    {
+      "key": "t3",
+      "title": "[S1][S] Entregar item 3 da agenda",
+      "body": "## Objetivo\n\nEntregar item 3 da agenda\n\n## Planejamento\n\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Sprint/período: S1 (2026-12-07 a 2026-12-20)\n- Funcionalidade: Agenda\n\n## Tarefas\n\n- [ ] Implementar comportamento do item 3\n\n## Critérios de aceitação\n\n- [ ] Comprovar o resultado do item 3\n\n## Dependências\n\n- @t2",
+      "type": "Feature",
+      "priority": "High",
+      "size": "S",
+      "sprint": "S1",
+      "dependsOn": ["t2"]
+    },
+    {
+      "key": "t4",
+      "title": "[S1][M] Entregar item 4 da agenda",
+      "body": "## Objetivo\n\nEntregar item 4 da agenda\n\n## Planejamento\n\n- Tipo: Task\n- Prioridade: Medium\n- Tamanho: M\n- Sprint/período: S1 (2026-12-07 a 2026-12-20)\n- Funcionalidade: Agenda\n\n## Tarefas\n\n- [ ] Implementar comportamento do item 4\n\n## Critérios de aceitação\n\n- [ ] Comprovar o resultado do item 4\n\n## Dependências\n\n- @t3",
+      "type": "Task",
+      "priority": "Medium",
+      "size": "M",
+      "sprint": "S1",
+      "dependsOn": ["t3"]
+    },
+    {
+      "key": "t5",
+      "title": "[S1][S] Entregar item 5 da agenda",
+      "body": "## Objetivo\n\nEntregar item 5 da agenda\n\n## Planejamento\n\n- Tipo: Feature\n- Prioridade: High\n- Tamanho: S\n- Sprint/período: S1 (2026-12-07 a 2026-12-20)\n- Funcionalidade: Agenda\n\n## Tarefas\n\n- [ ] Implementar comportamento do item 5\n\n## Critérios de aceitação\n\n- [ ] Comprovar o resultado do item 5\n\n## Dependências\n\n- @t4",
+      "type": "Feature",
+      "priority": "High",
+      "size": "S",
+      "sprint": "S1",
+      "dependsOn": ["t4"]
+    }
+  ]
+}

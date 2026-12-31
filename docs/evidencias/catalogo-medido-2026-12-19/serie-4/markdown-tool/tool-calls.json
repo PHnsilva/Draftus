@@ -1,0 +1,35 @@
+[
+  {
+    "tool": "project_organize",
+    "status": "completed",
+    "arguments": {
+      "account": "octocat",
+      "planId": "agenda",
+      "plan": {
+        "namespace": "comparison-simple-5",
+        "target": {
+          "owner": "octocat",
+          "ownerType": "user",
+          "repositories": [
+            "octocat/agenda"
+          ]
+        },
+        "profile": "simple",
+        "dependencies": false,
+        "areas": [
+          "Agenda"
+        ],
+        "sourcePath": "backlog.md"
+      },
+      "apply": true,
+      "response": "compact"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"actions\":37,\"issues\":5,\"pending\":[]}"
+      }
+    ],
+    "error": null
+  }
+]

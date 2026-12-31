@@ -1,0 +1,400 @@
+[
+  {
+    "name": "project_plan",
+    "description": "Gera plano local de Issues e Projects a partir de fatos já salvos. Retorna resumo; não reenvie o arquivo inteiro ao chat.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "configPath": {
+          "type": "string"
+        },
+        "outputPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "configPath",
+        "outputPath"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "project_organize",
+    "description": "Organiza Issues e Projects. Use configPath ou planId. Para plano novo envie plan com namespace, target, profile e issues. Para editar envie planId e changes. A prévia é padrão. apply=true exige autorização.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "configPath": {
+          "type": "string"
+        },
+        "planId": {
+          "type": "string"
+        },
+        "plan": {
+          "type": "object",
+          "properties": {
+            "namespace": {
+              "type": "string"
+            },
+            "target": {
+              "type": "object",
+              "properties": {
+                "owner": {
+                  "type": "string"
+                },
+                "ownerType": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "organization"
+                  ]
+                },
+                "repositories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "projectNumber": {
+                  "type": "integer"
+                },
+                "projectTitle": {
+                  "type": "string"
+                },
+                "templateId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "owner",
+                "ownerType",
+                "repositories"
+              ]
+            },
+            "profile": {
+              "type": "string",
+              "enum": [
+                "simple",
+                "kanban",
+                "sprints"
+              ]
+            },
+            "areas": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dependencies": {
+              "type": "boolean"
+            },
+            "common": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "impact": {
+                  "type": "string"
+                },
+                "effort": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "string"
+                },
+                "area": {
+                  "type": "string"
+                },
+                "sprint": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "sprints": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "string"
+                },
+                "days": {
+                  "type": "integer"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "calendar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "objective": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "impact": {
+                    "type": "string"
+                  },
+                  "effort": {
+                    "type": "string"
+                  },
+                  "area": {
+                    "type": "string"
+                  },
+                  "sprint": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tasks": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "acceptance": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dependsOn": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "key",
+                  "title"
+                ]
+              }
+            }
+          },
+          "required": [
+            "namespace",
+            "target",
+            "issues"
+          ]
+        },
+        "changes": {
+          "type": "object",
+          "description": "issues atualiza por key ou acrescenta. common aplica valores às issues novas. Outras propriedades substituem o valor inteiro.",
+          "properties": {
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "objective": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "impact": {
+                    "type": "string"
+                  },
+                  "effort": {
+                    "type": "string"
+                  },
+                  "area": {
+                    "type": "string"
+                  },
+                  "sprint": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tasks": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "acceptance": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dependsOn": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              }
+            },
+            "common": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "impact": {
+                  "type": "string"
+                },
+                "effort": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "string"
+                },
+                "area": {
+                  "type": "string"
+                },
+                "sprint": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "account": {
+          "type": "string"
+        },
+        "apply": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "account"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "project_metrics",
+    "description": "Retorna um resumo compacto de fluxo somente quando solicitado (throughput, tempo de ciclo/lead e WIP). Não grava relatório, não roda junto de project_organize e exige os status ativos/concluídos configurados no arquivo.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "configPath": {
+          "type": "string"
+        },
+        "account": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "configPath",
+        "account"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  }
+]

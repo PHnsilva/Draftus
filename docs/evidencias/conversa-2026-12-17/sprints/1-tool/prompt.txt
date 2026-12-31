@@ -1,0 +1,13 @@
+Use exclusivamente o MCP benchmark desta sessão. Não use shell, arquivos, skills ou outros serviços. A simulação é local e autorizada.
+Use project_organize com planId agenda, account octocat e apply=true. Na primeira chamada envie plan com namespace,target,profile,areas,common e issues conforme a conversa. common aceita valores compartilhados como area e labels; cada issue só precisa dos valores diferentes. Inclua sprints somente no perfil sprints, com start YYYY-MM-DD, days e count. Nos demais omita sprints. Nas seguintes envie changes somente para mudanças por key e depois somente planId e apply=true.
+
+Conversa de Pedro
+Organize o projeto com namespace comparison-sprints-5, conta octocat, ownerType user, owner octocat, repositório octocat/agenda. Perfil sprints. Use planId agenda se usar Draftus.
+Sprints começam em 2026-12-07, duram 14 dias, são 2. Dependências habilitadas.
+Área Agenda. Todas as issues têm rótulo exemplo.
+t1: Entregar item 1 da agenda. Objetivo Permitir operação 1 da agenda. Tipo de trabalho task, impacto high, esforço small, sprint S1. Tarefa: Implementar comportamento do item 1. Aceite: Comprovar o resultado do item 1.
+t2: Entregar item 2 da agenda. Objetivo Permitir operação 2 da agenda. Tipo de trabalho feature, impacto normal, esforço medium, sprint S1, depende de t1. Tarefa: Implementar comportamento do item 2. Aceite: Comprovar o resultado do item 2.
+t3: Entregar item 3 da agenda. Objetivo Permitir operação 3 da agenda. Tipo de trabalho feature, impacto high, esforço small, sprint S1, depende de t2. Tarefa: Implementar comportamento do item 3. Aceite: Comprovar o resultado do item 3.
+t4: Entregar item 4 da agenda. Objetivo Permitir operação 4 da agenda. Tipo de trabalho task, impacto normal, esforço medium, sprint S2, depende de t3. Tarefa: Implementar comportamento do item 4. Aceite: Comprovar o resultado do item 4.
+t5: Entregar item 5 da agenda. Objetivo Permitir operação 5 da agenda. Tipo de trabalho feature, impacto high, esforço small, sprint S2, depende de t4. Tarefa: Implementar comportamento do item 5. Aceite: Comprovar o resultado do item 5.
+Aplique a organização, receba as próximas solicitações pelo retorno da ferramenta e termine após reaplicar sem mudanças.

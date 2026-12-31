@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s = await api.snapshot();\nconst p = s.state.project;\nconst existing = s.state.fields.find(f => f.name === \"Sprint\");\nif (existing) return {error:\"Campo Sprint já existe\",field:existing};\nconst cfg = facts.config.sprints;\nconst calendar = Array.from({length:cfg.count}, (_,i) => ({name:\"S\"+(i+1),start:new Date(Date.parse(cfg.start+\"T00:00:00Z\")+i*cfg.days*86400000).toISOString().slice(0,10),days:cfg.days}));\nconst field = await api.createField(p.id,{name:\"Sprint\",dataType:\"ITERATION\",calendar});\nreturn {field,calendar};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"field\":{\"id\":\"32\",\"databaseId\":32,\"name\":\"Sprint\",\"dataType\":\"ITERATION\",\"isIssueField\":false,\"configuration\":{\"duration\":14,\"startDate\":\"2026-12-07\",\"iterations\":[{\"id\":\"33\",\"title\":\"S1\",\"startDate\":\"2026-12-07\",\"duration\":14},{\"id\":\"34\",\"title\":\"S2\",\"startDate\":\"2026-12-21\",\"duration\":14}],\"completedIterations\":[]}},\"calendar\":[{\"name\":\"S1\",\"start\":\"2026-12-07\",\"days\":14},{\"name\":\"S2\",\"start\":\"2026-12-21\",\"days\":14}]}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); return {sprint:s.state.fields.find(f=>f.name===\"Sprint\"),issueCount:s.state.repos[\"octocat/agenda\"].issues.length,itemCount:s.itemList.length,views:s.state.views.map(v=>v.name),writes:s.writes};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"sprint\":{\"id\":\"32\",\"databaseId\":32,\"name\":\"Sprint\",\"dataType\":\"ITERATION\",\"isIssueField\":false,\"configuration\":{\"duration\":14,\"startDate\":\"2026-12-07\",\"iterations\":[{\"id\":\"33\",\"title\":\"S1\",\"startDate\":\"2026-12-07\",\"duration\":14},{\"id\":\"34\",\"title\":\"S2\",\"startDate\":\"2026-12-21\",\"duration\":14}],\"completedIterations\":[]}},\"issueCount\":5,\"itemCount\":5,\"views\":[\"Backlog\"],\"writes\":[\"field\"]}"
+      }
+    ],
+    "error": null
+  }
+]

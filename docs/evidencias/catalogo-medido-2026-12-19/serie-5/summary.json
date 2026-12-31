@@ -1,0 +1,44 @@
+[
+  {
+    "feature": "templates",
+    "valid": true,
+    "manual": 80468,
+    "tool": 92812,
+    "reductionPercent": -15.340259482030127
+  },
+  {
+    "feature": "roadmap",
+    "valid": true,
+    "manual": 285295,
+    "tool": 59417,
+    "reductionPercent": 79.17348709230797
+  },
+  {
+    "feature": "sprintProfile",
+    "valid": true,
+    "manual": 286414,
+    "tool": 72458,
+    "reductionPercent": 74.7016556453246
+  },
+  {
+    "feature": "templateCopy",
+    "valid": true,
+    "manual": 205021,
+    "tool": 55881,
+    "reductionPercent": 72.74376771160027
+  },
+  {
+    "feature": "customViews",
+    "valid": true,
+    "manual": 79691,
+    "tool": 59040,
+    "reductionPercent": 25.913842215557594
+  },
+  {
+    "feature": "unschedule",
+    "valid": true,
+    "manual": 61921,
+    "tool": 61367,
+    "reductionPercent": 0.8946883932753003
+  }
+]

@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "namespace": "base-reservas",
+  "target": {
+    "owner": "PHnsilva",
+    "ownerType": "user",
+    "repositories": ["PHnsilva/base-de-projetos"],
+    "projectNumber": 13,
+    "projectTitle": "Base de Projetos · Acervo e evolução"
+  },
+  "profile": "sprints",
+  "dependencies": true,
+  "fieldNames": {
+    "Priority": "Prioridade"
+  },
+  "defaults": {
+    "type": "Task",
+    "priority": "Média",
+    "size": "M"
+  },
+  "rules": {
+    "priorityByImpact": {
+      "critical": "Alta",
+      "high": "Alta",
+      "normal": "Média",
+      "low": "Baixa"
+    },
+    "sizeByEffort": {
+      "small": "P",
+      "medium": "M",
+      "large": "L"
+    }
+  },
+  "sprints": {
+    "calendar": [
+      {
+        "name": "S1",
+        "start": "2026-11-23",
+        "days": 7
+      },
+      {
+        "name": "S2",
+        "start": "2026-11-30",
+        "days": 7
+      },
+      {
+        "name": "S3",
+        "start": "2026-12-07",
+        "days": 7
+      },
+      {
+        "name": "S4",
+        "start": "2026-12-14",
+        "days": 7
+      }
+    ]
+  },
+  "areas": [
+    "Planejamento",
+    "Decisão",
+    "Solicitação",
+    "Histórico",
+    "Operação",
+    "Agenda",
+    "Ciclo de vida",
+    "Notificações"
+  ],
+  "views": [
+    {
+      "preset": "Kanban por sprints",
+      "filter": "is:open label:exemplo"
+    },
+    {
+      "preset": "Sprints",
+      "name": "Sprints e carga",
+      "filter": "is:open label:exemplo"
+    },
+    {
+      "preset": "Por funcionalidade",
+      "filter": "is:open label:exemplo"
+    },
+    {
+      "preset": "Roadmap",
+      "filter": "is:open label:exemplo"
+    },
+    {
+      "preset": "Dependências",
+      "filter": "is:open label:exemplo is:blocked"
+    },
+    "Evolução do acervo"
+  ],
+  "issues": [
+    {
+      "key": "reserva-10",
+      "number": 10,
+      "title": "[S1][M] Delimitar o MVP e validar os requisitos que afetam a arquitetura",
+      "preserveContent": true,
+      "type": "Task",
+      "priority": "Alta",
+      "size": "M",
+      "area": "Planejamento",
+      "sprint": "S1",
+      "planning": {
+        "weight": 3,
+        "start": "2026-11-23",
+        "end": "2026-11-25"
+      },
+      "dependsOn": [],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-11",
+      "number": 11,
+      "title": "[S1][P] Definir as fronteiras entre interface, casos de uso e persistência",
+      "preserveContent": true,
+      "type": "Task",
+      "priority": "Alta",
+      "size": "P",
+      "area": "Decisão",
+      "sprint": "S1",
+      "planning": {
+        "weight": 2,
+        "start": "2026-11-26",
+        "end": "2026-11-28"
+      },
+      "dependsOn": ["reserva-10"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-9",
+      "number": 9,
+      "title": "[S1][M] Validar o protótipo da solicitação e a recuperação dos erros",
+      "preserveContent": true,
+      "type": "Task",
+      "priority": "Média",
+      "size": "M",
+      "area": "Solicitação",
+      "sprint": "S1",
+      "planning": {
+        "weight": 3,
+        "start": "2026-11-26",
+        "end": "2026-11-29"
+      },
+      "dependsOn": ["reserva-10"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-5",
+      "number": 5,
+      "title": "[S2][M] Solicitar reserva e receber o identificador do pedido",
+      "preserveContent": true,
+      "type": "Feature",
+      "priority": "Alta",
+      "size": "M",
+      "area": "Solicitação",
+      "sprint": "S2",
+      "planning": {
+        "weight": 3,
+        "start": "2026-11-30",
+        "end": "2026-12-02"
+      },
+      "dependsOn": ["reserva-9", "reserva-11"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-4",
+      "number": 4,
+      "title": "[S2][L] Impedir duas confirmações sobrepostas do mesmo equipamento",
+      "preserveContent": true,
+      "type": "Bug",
+      "priority": "Alta",
+      "size": "L",
+      "area": "Decisão",
+      "sprint": "S2",
+      "planning": {
+        "weight": 5,
+        "start": "2026-12-03",
+        "end": "2026-12-06"
+      },
+      "dependsOn": ["reserva-5", "reserva-11"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-8",
+      "number": 8,
+      "title": "[S2][M] Entregar o histórico com isolamento entre associados",
+      "preserveContent": true,
+      "type": "Feature",
+      "priority": "Média",
+      "size": "M",
+      "area": "Histórico",
+      "sprint": "S2",
+      "planning": {
+        "weight": 3,
+        "start": "2026-12-03",
+        "end": "2026-12-06"
+      },
+      "dependsOn": ["reserva-5", "reserva-11"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-3",
+      "number": 3,
+      "title": "[S3][P] Documentar decisões e falhas do fluxo de aprovação",
+      "preserveContent": true,
+      "type": "Task",
+      "priority": "Média",
+      "size": "P",
+      "area": "Decisão",
+      "sprint": "S3",
+      "planning": {
+        "weight": 2,
+        "start": "2026-12-07",
+        "end": "2026-12-10"
+      },
+      "dependsOn": ["reserva-11"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-12",
+      "number": 12,
+      "title": "[S3][M] Preparar a regressão integrada de decisão e isolamento",
+      "preserveContent": true,
+      "type": "Task",
+      "priority": "Alta",
+      "size": "M",
+      "area": "Operação",
+      "sprint": "S3",
+      "planning": {
+        "weight": 3,
+        "start": "2026-12-07",
+        "end": "2026-12-10"
+      },
+      "dependsOn": ["reserva-4", "reserva-8", "reserva-11"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-15",
+      "number": 15,
+      "title": "[S3][M] Ensaiar publicação e recuperação do piloto de reservas",
+      "preserveContent": true,
+      "type": "Task",
+      "priority": "Alta",
+      "size": "M",
+      "area": "Operação",
+      "sprint": "S3",
+      "planning": {
+        "weight": 3,
+        "start": "2026-12-11",
+        "end": "2026-12-13"
+      },
+      "dependsOn": ["reserva-12"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-2",
+      "number": 2,
+      "title": "[S4][M] Decidir quando integrar uma agenda externa",
+      "preserveContent": true,
+      "type": "Task",
+      "priority": "Baixa",
+      "size": "M",
+      "area": "Agenda",
+      "sprint": "S4",
+      "planning": {
+        "weight": 3,
+        "start": "2026-12-14",
+        "end": "2026-12-17"
+      },
+      "dependsOn": ["reserva-15"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-13",
+      "number": 13,
+      "title": "[S4][M] Especificar expiração e cancelamento sem alterar o estado do MVP",
+      "preserveContent": true,
+      "type": "Task",
+      "priority": "Baixa",
+      "size": "M",
+      "area": "Ciclo de vida",
+      "sprint": "S4",
+      "planning": {
+        "weight": 3,
+        "start": "2026-12-16",
+        "end": "2026-12-19"
+      },
+      "dependsOn": ["reserva-15"],
+      "labels": ["exemplo"]
+    },
+    {
+      "key": "reserva-14",
+      "number": 14,
+      "title": "[S4][L] Validar entrega assíncrona do e-mail de decisão",
+      "preserveContent": true,
+      "type": "Task",
+      "priority": "Baixa",
+      "size": "L",
+      "area": "Notificações",
+      "sprint": "S4",
+      "planning": {
+        "weight": 5,
+        "start": "2026-12-14",
+        "end": "2026-12-20"
+      },
+      "dependsOn": ["reserva-15"],
+      "labels": ["exemplo"]
+    }
+  ]
+}

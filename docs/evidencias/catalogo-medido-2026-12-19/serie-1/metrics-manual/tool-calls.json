@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const h=await api.history(); return {project:h.project,statusField:h.statusField,items:h.items,histories:h.histories,apiCalls:h.apiCalls};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"project\":{\"id\":\"P_METRICS\",\"number\":1,\"title\":\"Agenda\",\"url\":\"https://github.com/users/octocat/projects/1\"},\"statusField\":{\"name\":\"Status\",\"options\":[{\"id\":\"active\",\"name\":\"In progress\"},{\"id\":\"done\",\"name\":\"Done\"}]},\"items\":[{\"content\":{\"__typename\":\"Issue\",\"id\":\"I_1\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"done\"}]}},{\"content\":{\"__typename\":\"Issue\",\"id\":\"I_2\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"done\"}]}},{\"content\":{\"__typename\":\"Issue\",\"id\":\"I_3\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"done\"}]}},{\"content\":{\"__typename\":\"Issue\",\"id\":\"I_4\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"active\"}]}},{\"content\":{\"__typename\":\"Issue\",\"id\":\"I_5\"},\"fieldValues\":{\"nodes\":[{\"field\":{\"name\":\"Status\"},\"optionId\":\"active\"}]}}],\"histories\":[{\"id\":\"I_1\",\"createdAt\":\"2026-12-01T00:00:00Z\",\"truncated\":false,\"events\":[{\"previousStatus\":\"Backlog\",\"status\":\"In progress\",\"createdAt\":\"2026-12-03T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}},{\"previousStatus\":\"In progress\",\"status\":\"Done\",\"createdAt\":\"2026-12-08T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}}]},{\"id\":\"I_2\",\"createdAt\":\"2026-12-01T00:00:00Z\",\"truncated\":false,\"events\":[{\"previousStatus\":\"Backlog\",\"status\":\"In progress\",\"createdAt\":\"2026-12-03T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}},{\"previousStatus\":\"In progress\",\"status\":\"Done\",\"createdAt\":\"2026-12-08T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}}]},{\"id\":\"I_3\",\"createdAt\":\"2026-12-01T00:00:00Z\",\"truncated\":false,\"events\":[{\"previousStatus\":\"Backlog\",\"status\":\"In progress\",\"createdAt\":\"2026-12-03T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}},{\"previousStatus\":\"In progress\",\"status\":\"Done\",\"createdAt\":\"2026-12-08T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}}]},{\"id\":\"I_4\",\"createdAt\":\"2026-12-01T00:00:00Z\",\"truncated\":false,\"events\":[{\"previousStatus\":\"Backlog\",\"status\":\"In progress\",\"createdAt\":\"2026-12-03T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}}]},{\"id\":\"I_5\",\"createdAt\":\"2026-12-01T00:00:00Z\",\"truncated\":false,\"events\":[{\"previousStatus\":\"Backlog\",\"status\":\"In progress\",\"createdAt\":\"2026-12-03T00:00:00Z\",\"project\":{\"id\":\"P_METRICS\"}}]}],\"apiCalls\":3}"
+      }
+    ],
+    "error": null
+  },
+  {
+    "tool": "github_code",
+    "status": "completed",
+    "arguments": {
+      "code": "const s=await api.snapshot(); const h=await api.history(); const day=86400000, now=Date.parse(facts.now); const ids=new Set(h.items.map(i=>i.content.id)); const names=new Map(h.statusField.options.map(o=>[o.id,o.name])); const current={}; const monthly={}; const cycle=[],lead=[],ages=[]; let covered=0, transitions=0; for(const item of h.items){const v=item.fieldValues.nodes.find(n=>n.field.name===\"Status\");const st=names.get(v?.optionId)||\"Unknown\";current[st]=(current[st]||0)+1;} for(const x of h.histories.filter(x=>ids.has(x.id))){const ev=x.events.filter(e=>e.project?.id===h.project.id).sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt)); if(!x.truncated) covered++; let active=null; for(const e of ev){if(e.status===e.previousStatus)continue;transitions++; if(e.status===\"In progress\" && !active)active=Date.parse(e.createdAt); if(e.status===\"Done\"){const t=Date.parse(e.createdAt); const m=e.createdAt.slice(0,7);monthly[m]=(monthly[m]||0)+1;lead.push((t-Date.parse(x.createdAt))/day);if(active!==null)cycle.push((t-active)/day); active=null;}} if(active!==null && ev.at(-1)?.status===\"In progress\") ages.push({id:x.id,days:(now-active)/day});} const median=a=>{a.sort((x,y)=>x-y);return a.length?(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2:null};return {metrics:{throughputByMonth:monthly,cycleMedianDays:median(cycle),leadMedianDays:median(lead),wip:ages.length,aging:ages,currentStatusCounts:current,transitionCount:transitions,cycleSamples:cycle.length,leadSamples:lead.length},coverage:{items:ids.size,completeHistories:covered,ratio:covered/ids.size},mode:\"preview\",actions:[],pending:[]};"
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"metrics\":{\"throughputByMonth\":{\"2026-12\":3},\"cycleMedianDays\":5,\"leadMedianDays\":7,\"wip\":2,\"aging\":[{\"id\":\"I_4\",\"days\":16},{\"id\":\"I_5\",\"days\":16}],\"currentStatusCounts\":{\"Done\":3,\"In progress\":2},\"transitionCount\":8,\"cycleSamples\":3,\"leadSamples\":3},\"coverage\":{\"items\":5,\"completeHistories\":5,\"ratio\":1},\"mode\":\"preview\",\"actions\":[],\"pending\":[]}"
+      }
+    ],
+    "error": null
+  }
+]

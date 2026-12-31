@@ -1,0 +1,13 @@
+{
+  "status": "blocked",
+  "reason": "Limite preventivo do benchmark: uso da janela >=85%",
+  "initialQuotaCheck": {
+    "primaryUsedPercent": 89,
+    "secondaryUsedPercent": 44,
+    "ordinaryUsageAllowed": true,
+    "additionalCredits": false
+  },
+  "benchmarkExitCode": 1,
+  "newModelSessionsStarted": 0,
+  "newTokenComparisons": null
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "turn": 0,
+    "valid": false,
+    "error": "Project ausente.",
+    "usage": {
+      "totalTokens": 77594,
+      "inputTokens": 76758,
+      "cachedInputTokens": 69647,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 836,
+      "reasoningOutputTokens": 58
+    }
+  },
+  {
+    "turn": 1,
+    "valid": false,
+    "error": "Fato ausente no corpo: t1",
+    "usage": {
+      "totalTokens": 259856,
+      "inputTokens": 257801,
+      "cachedInputTokens": 242323,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2055,
+      "reasoningOutputTokens": 259
+    }
+  }
+]

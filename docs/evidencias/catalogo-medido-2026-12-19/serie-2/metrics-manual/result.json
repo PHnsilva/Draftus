@@ -1,0 +1,33 @@
+{
+  "metrics": {
+    "items": 5,
+    "workInProgress": 2,
+    "completionTransitions": 3,
+    "completionsByMonth": {
+      "2026-12": 3
+    },
+    "medianCycleTimeDays": 5,
+    "medianLeadTimeDays": 7,
+    "medianWipAgeDays": 16,
+    "oldestWipAgeDays": 16,
+    "currentItemsByStatus": {
+      "Done": 3,
+      "In progress": 2
+    },
+    "transitions": {
+      "Backlog → In progress": 5,
+      "In progress → Done": 3
+    }
+  },
+  "coverage": {
+    "issuesWithStatusHistory": 5,
+    "issuesWithoutHistory": 0,
+    "issuesWithoutStatus": 0,
+    "activeIssuesWithoutAgeStart": 0,
+    "doneIssuesWithoutHistory": 0,
+    "doneIssuesWithStatusMismatch": 0,
+    "historiesOver100Events": 0,
+    "nonIssueItemsIgnored": 0,
+    "complete": true
+  }
+}

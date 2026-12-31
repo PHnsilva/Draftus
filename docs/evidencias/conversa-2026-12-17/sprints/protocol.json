@@ -1,0 +1,38 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "codex-cli 0.178.0-alpha.5",
+  "count": 5,
+  "pairs": 2,
+  "profile": "sprints",
+  "sourceHashes": {
+    "scripts/benchmark-conversation.js": "9c60acac88c1eb92a5760bf9c0d15e6747c84ca2ecbbc3b8ed911369d269f655",
+    "scripts/workflow-mcp.js": "bf1c4854796a1129535610b2e9d8442b12538f8627f4c73644d78cf595e3f103",
+    "scripts/comparison-fixture.js": "4aec7c237736db22682dfdfbf6d2f95ba909ffc0c748a9146274cf2a3c17985c",
+    "scripts/benchmark-workflow.js": "f438916bd5e65f34106da677a18fa671905d4b2c3fe27e5a4c3be0fdd98e16ce",
+    "scripts/usage-check.js": "15a419bb73c5cb5e0328915782f7bdcbc69d368d7a5ccacd8c7a85dc13248bc1",
+    "bin/ghpo-mcp.js": "ced72dc09755f0cbaca05f93313654dba27fcc3244af07d1df9c032e5b4d5e9f",
+    "src/compact-plan.js": "dadc6de174ef851ae4009cd7ee1ac009a8105760e34beeb38a22aece56867efe",
+    "src/core.js": "15d0b7816a261984b9be071a76421ff728c1172f13b3f384cb877f6e0a14f3d2",
+    "src/sync.js": "5f323ea7852b0b8b33bb16ee28cacb17be30f029ca9678d0839ddd425208382f",
+    "src/files.js": "b7bc9f0619ff8fcd93d5cfc0715bbf7f88951580b6e522e02476c63354a270e9",
+    "test/fake-github.js": "763e9b2ebea02ac234fb37a15c9ad6171691a985233ac7f7961eeb6e52281a3e"
+  },
+  "order": [
+    [
+      "manual",
+      "tool"
+    ],
+    [
+      "tool",
+      "manual"
+    ]
+  ],
+  "phases": [
+    "initial",
+    "maintenance",
+    "repeat"
+  ],
+  "scope": "Conversa sintética inicial no prompt, alterações entregues pelo transporte após cada fase. Cada rota usa o mesmo texto factual. GitHub simulado. Tokens da sessão incluem preparação e chamadas. Verificação externa de cada snapshot e zero mutações na repetição.",
+  "limits": "Sem acesso real ao GitHub. Controle manual usa importador genérico em lote. Não inclui a descoberta do escopo antes da conversa sintética nem o custo do chat controlador."
+}

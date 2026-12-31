@@ -1,0 +1,22 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cli": "codex-cli 0.179.0-alpha.5.1",
+  "features": [
+    "milestones"
+  ],
+  "inlineMilestones": true,
+  "sources": {
+    "scripts/benchmark-operations.js": "6a993a23db0d32c988af499e1c90f98cea064fbca88c219406bd36a4970c0c72",
+    "scripts/operation-mcp.js": "74898afd33028075346a8900c21c3fa08f77e729742f314bcebef15db8962e43",
+    "scripts/operation-fixture.js": "7e8135487da283973b7922104772bd5b05e7bd884d4996c99d8abdd9b99b53f0",
+    "src/compact-plan.js": "56524643b9e382e1465365c09be4d59eb751d7aa5fcb3d19c7cf3aaf9e5f9480",
+    "src/sync.js": "ab22b1e46628fd21a5073124bfa5d142a88cc5c3d891303a7a8588a581a00833",
+    "src/reconcile.js": "25fca6594a5fb8de97f97d755444032bef09585a86df172c4fdd848024f0d8ac",
+    "bin/ghpo-mcp.js": "47c4ff0864af731a9c257bf26e6e739d01d9c51fd0239b4b2f9b7e021050e145",
+    "src/core.js": "15d0b7816a261984b9be071a76421ff728c1172f13b3f384cb877f6e0a14f3d2",
+    "src/github.js": "fa0d961318010baab50948f9cb4b7ff9bab4631b20033265d09a317cff228657",
+    "test/fake-github.js": "bba4a8411b5c5d83f3d251274142c3579c201b5cca4e045e45c5eb1cb1c07333"
+  },
+  "scope": "Um par por funcionalidade: criação completa de cinco issues com vínculos e campos, ou manutenção isolada de rótulos, milestones e alocação de sprints. Fatos e estado inicial iguais. Preparação de argumentos e todas as chamadas na sessão; conferência externa. GitHub em memória, sem rede. Controle eficiente em lote. Uma amostra por rota, diagnóstico sem aceite geral. Não inclui a descoberta prévia do escopo, chat controlador ou manutenção/reexecução das novas tarefas."
+}

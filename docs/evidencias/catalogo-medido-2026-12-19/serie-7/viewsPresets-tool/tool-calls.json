@@ -1,0 +1,29 @@
+[
+  {
+    "tool": "project_reconcile",
+    "status": "completed",
+    "arguments": {
+      "account": "octocat",
+      "apply": true,
+      "target": {
+        "owner": "octocat",
+        "ownerType": "user",
+        "repositories": [
+          "octocat/agenda"
+        ],
+        "projectNumber": 1
+      },
+      "views": [
+        "Backlog",
+        "Kanban"
+      ]
+    },
+    "result": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"issues\":0,\"actions\":2,\"byFeature\":{\"link\":0,\"field\":0,\"dependency\":0,\"view\":2}}"
+      }
+    ],
+    "error": null
+  }
+]

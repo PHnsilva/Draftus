@@ -1,0 +1,98 @@
+[
+  {
+    "tool": "project_reconcile",
+    "status": "failed",
+    "arguments": {
+      "account": "octocat",
+      "apply": true,
+      "target": {
+        "owner": "octocat",
+        "ownerType": "user",
+        "repositories": [
+          "octocat/agenda"
+        ],
+        "projectNumber": 1
+      },
+      "numbers": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "plan": {
+        "issues": [
+          {
+            "key": "t1",
+            "number": 21
+          },
+          {
+            "key": "t2",
+            "number": 22
+          },
+          {
+            "key": "t3",
+            "number": 23
+          },
+          {
+            "key": "t4",
+            "number": 24
+          },
+          {
+            "key": "t5",
+            "number": 25
+          }
+        ]
+      },
+      "views": []
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Argumento desconhecido."
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  },
+  {
+    "tool": "project_reconcile",
+    "status": "completed",
+    "arguments": {
+      "account": "octocat",
+      "apply": true,
+      "plan": {
+        "target": {
+          "owner": "octocat",
+          "ownerType": "user",
+          "repositories": [
+            "octocat/agenda"
+          ],
+          "projectNumber": 1
+        },
+        "numbers": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "views": []
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":\"applied\",\"project\":\"https://github.com/users/octocat/projects/1\",\"issues\":5,\"actions\":5,\"byFeature\":{\"link\":5,\"field\":0,\"dependency\":0,\"view\":0}}"
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  }
+]

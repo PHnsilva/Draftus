@@ -1,0 +1,242 @@
+{
+  "project": {
+    "id": "PVT_1",
+    "number": 1,
+    "url": "https://github.com/users/octocat/projects/1"
+  },
+  "fields": [
+    {
+      "name": "Title"
+    },
+    {
+      "name": "Type"
+    },
+    {
+      "name": "Labels"
+    },
+    {
+      "name": "Status"
+    },
+    {
+      "name": "Priority"
+    },
+    {
+      "name": "Tamanho"
+    },
+    {
+      "name": "Funcionalidade"
+    },
+    {
+      "name": "Sprint",
+      "calendar": {
+        "duration": 14,
+        "startDate": "2026-12-07",
+        "iterations": [
+          {
+            "id": "22",
+            "title": "S1",
+            "startDate": "2026-12-07",
+            "duration": 14
+          },
+          {
+            "id": "23",
+            "title": "S2",
+            "startDate": "2026-12-21",
+            "duration": 14
+          }
+        ],
+        "completedIterations": []
+      }
+    },
+    {
+      "name": "Início planejado"
+    },
+    {
+      "name": "Entrega planejada"
+    }
+  ],
+  "items": [
+    {
+      "id": "31",
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "5"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "12"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "16"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "20"
+        },
+        {
+          "field": {
+            "name": "Sprint"
+          },
+          "iterationId": "22"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "5"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "13"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "17"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "20"
+        },
+        {
+          "field": {
+            "name": "Sprint"
+          },
+          "iterationId": "22"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "5"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "12"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "16"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "20"
+        },
+        {
+          "field": {
+            "name": "Sprint"
+          },
+          "iterationId": "22"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "5"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "13"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "17"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "20"
+        },
+        {
+          "field": {
+            "name": "Sprint"
+          },
+          "iterationId": "23"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "values": [
+        {
+          "field": {
+            "name": "Status"
+          },
+          "optionId": "5"
+        },
+        {
+          "field": {
+            "name": "Priority"
+          },
+          "optionId": "12"
+        },
+        {
+          "field": {
+            "name": "Tamanho"
+          },
+          "optionId": "16"
+        },
+        {
+          "field": {
+            "name": "Funcionalidade"
+          },
+          "optionId": "20"
+        },
+        {
+          "field": {
+            "name": "Sprint"
+          },
+          "iterationId": "23"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "Kanban por sprints",
+    "Sprints",
+    "Roadmap",
+    "Por funcionalidade"
+  ],
+  "issueCount": 5
+}

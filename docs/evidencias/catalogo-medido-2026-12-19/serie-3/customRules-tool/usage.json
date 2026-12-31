@@ -1,0 +1,65 @@
+[
+  {
+    "tokenUsage": {
+      "total": {
+        "totalTokens": 19078,
+        "inputTokens": 19029,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 49,
+        "reasoningOutputTokens": 0
+      },
+      "last": {
+        "totalTokens": 19078,
+        "inputTokens": 19029,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 49,
+        "reasoningOutputTokens": 0
+      },
+      "modelContextWindow": 258400
+    }
+  },
+  {
+    "tokenUsage": {
+      "total": {
+        "totalTokens": 38876,
+        "inputTokens": 38754,
+        "cachedInputTokens": 19026,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 122,
+        "reasoningOutputTokens": 25
+      },
+      "last": {
+        "totalTokens": 19798,
+        "inputTokens": 19725,
+        "cachedInputTokens": 19026,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 73,
+        "reasoningOutputTokens": 25
+      },
+      "modelContextWindow": 258400
+    }
+  },
+  {
+    "tokenUsage": {
+      "total": {
+        "totalTokens": 58801,
+        "inputTokens": 58617,
+        "cachedInputTokens": 38748,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 184,
+        "reasoningOutputTokens": 32
+      },
+      "last": {
+        "totalTokens": 19925,
+        "inputTokens": 19863,
+        "cachedInputTokens": 19722,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 62,
+        "reasoningOutputTokens": 7
+      },
+      "modelContextWindow": 258400
+    }
+  }
+]

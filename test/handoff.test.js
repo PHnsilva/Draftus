@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile,mkdtemp,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {handoffPreview,validateHandoff} from "../src/handoff.js";
+import {compile} from "../src/core.js";
+import {main} from "../bin/ghpo.js";
+const source=JSON.parse(await readFile(new URL("./fixtures/mytools-v1.json",import.meta.url),"utf8"));
+const target={owner:"octocat",ownerType:"user",repositories:["octocat/agenda"]};
+test("exemplo real do contrato MyTools v1 preserva agrupamento, critérios, IDs, revisão e dúvidas",()=>{
+  const before=structuredClone(source),{config,review}=handoffPreview(source,{target});
+  assert.equal(config.issues.length,2);assert.deepEqual(config.issues[1].dependsOn,["WI-01"]);
+  assert.equal(config.issues[1].acceptance.length,2);assert.match(config.issues[1].objective,/horários ocupados/);
+  assert.ok(config.issues[0].refs.some(r=>r.includes("SRC-01")));assert.ok(config.issues[0].refs.some(r=>r.includes(source.revision)));
+  assert.deepEqual(review.openQuestions,source.openQuestions);assert.equal(review.githubWrites,0);assert.equal(review.requiresApproval,true);
+  assert.deepEqual(source,before);assert.equal(compile(config).issues.length,2);
+  assert.equal(compile(config).typeMode,"labels");
+  assert.ok(compile(config).views.every(v=>v.visible.includes("Labels")&&!v.visible.includes("Type")));
+});
+test("sem workItems gera itens de requisitos e preserva dependências",()=>{
+  const data=structuredClone(source);data.workItems=[];const {config}=handoffPreview(data,{target});
+  assert.equal(config.issues.length,3);assert.deepEqual(config.issues.find(i=>i.key==="RF-02").dependsOn,["RF-01"]);
+});
+test("requisitos sem cobertura não desaparecem e IDs incompatíveis têm associação estável",()=>{
+  const data=structuredClone(source);data.workItems=data.workItems.slice(0,1);data.workItems[0].id="1.item";
+  const a=handoffPreview(data,{target}),b=handoffPreview(data,{target});
+  assert.equal(a.config.issues.length,3);assert.match(a.config.issues[0].key,/^id-/);assert.deepEqual(a.config,b.config);
+  assert.equal(a.review.mapping[0].id,"1.item");
+});
+test("dependência ambígua permanece como achado verificável",()=>{
+  const data=structuredClone(source);data.workItems.push({id:"WI-03",title:"Outra entrega",requirementIds:["RF-01"],dependsOn:[]});
+  const {review}=handoffPreview(data,{target});assert.ok(review.findings.some(f=>f.id.startsWith("DEP-")&&f.evidence.includes("RF-01")));
+});
+test("preserva dependências explícitas e sinaliza inferência que fecharia ciclo",()=>{
+  const data=structuredClone(source);
+  data.requirements=[
+    {...data.requirements[0],id:"R1",dependsOn:[]},
+    {...data.requirements[1],id:"R2",dependsOn:["R1"]},
+  ];
+  data.useCases=[];data.uiFlows=[];
+  data.workItems=[
+    {id:"A",title:"Item A",requirementIds:["R2"],dependsOn:[]},
+    {id:"B",title:"Item B",requirementIds:["R1"],dependsOn:["A"]},
+  ];
+  const before=structuredClone(data),{config,review}=handoffPreview(data,{target});
+  assert.deepEqual(config.issues.map(i=>[i.key,i.dependsOn]),[["A",[]],["B",["A"]]]);
+  assert.ok(review.findings.some(f=>f.id==="DEP-A-R1"&&f.evidence.includes("ciclo")));
+  assert.equal(compile(config).issues.length,2);assert.deepEqual(data,before);
+});
+test("mantém inferências seguras e rejeita ciclos explícitos de itens",()=>{
+  const data=structuredClone(source);
+  data.workItems=[
+    {id:"A",title:"Item A",requirementIds:["RF-02"],dependsOn:[]},
+    {id:"B",title:"Item B",requirementIds:["RF-01"],dependsOn:[]},
+  ];
+  const {config}=handoffPreview(data,{target});
+  assert.ok(config.issues.find(i=>i.key==="A").dependsOn.includes("B"));
+  data.workItems[0].dependsOn=["B"];data.workItems[1].dependsOn=["A"];
+  assert.throws(()=>handoffPreview(data,{target}),/Ciclo de dependências/);
+});
+test("rejeita ciclos, referências inexistentes, IDs duplicados e falta de destino",()=>{
+  for(const mutate of [d=>d.requirements[0].dependsOn.push("RF-02"),d=>d.requirements[0].sourceIds.push("INEXISTENTE"),d=>d.workItems[0].id="RF-01"]){const d=structuredClone(source);mutate(d);assert.throws(()=>validateHandoff(d));}
+  assert.throws(()=>handoffPreview(source),/--repo/);
+});
+test("CLI escreve configuração nativa e revisão separada sem rede ou alteração de originais",async()=>{
+  const root=await mkdtemp(join(tmpdir(),"draftus-handoff-")),input=join(root,"input.json"),out=join(root,"plan.json");
+  const fs=await import("node:fs/promises");await fs.writeFile(input,JSON.stringify(source));const before=await readFile(input,"utf8");
+  const fetchBefore=global.fetch;global.fetch=()=>{throw Error("Rede proibida neste teste");};
+  try{
+    const result=await main(["handoff-preview",input,"--out",out,"--repo","octocat/agenda","--owner-type","user","--result",join(root,"result.json"),"--project-root",root]);
+    const stage=JSON.parse(await readFile(result.result));assert.equal(stage.stage,"planning");assert.deepEqual(stage.outputs.map(i=>i.kind),["work-plan","review"]);assert.equal(stage.outputs[0].path,"plan.json");assert.match(stage.validation,/Zero escrita GitHub/);
+    assert.equal(result.githubWrites,0);assert.equal((JSON.parse(await readFile(result.review))).findings.length,2);
+    assert.equal(compile(JSON.parse(await readFile(out))).issues.length,2);assert.equal(await readFile(input,"utf8"),before);
+    await assert.rejects(main(["handoff-preview",input,"--out",out,"--repo","octocat/agenda","--owner-type","user"]),/já existe/);
+    await assert.rejects(main(["handoff-preview",input,"--out",input,"--repo","octocat/agenda","--owner-type","user"]),/Preserve/);
+    await assert.rejects(main(["handoff-preview",input,"--out",join(root,"new.json"),"--repo","octocat/agenda","--owner-type","user","--yes"]),/inválida/);
+  }finally{global.fetch=fetchBefore;await rm(root,{recursive:true,force:true});}
+});
+test("resultado recusa escape por junction e colisão física entre saídas",async t=>{
+  const fs=await import("node:fs/promises"),root=await mkdtemp(join(tmpdir(),"draftus-handoff-links-")),outside=await mkdtemp(join(tmpdir(),"draftus-outside-"));
+  try{
+    const input=join(root,"input.json");await fs.writeFile(input,JSON.stringify(source));
+    try{await fs.symlink(outside,join(root,"escape"),process.platform==="win32"?"junction":"dir");await fs.symlink(root,join(root,"alias"),process.platform==="win32"?"junction":"dir");}catch(e){if(["EPERM","ENOTSUP","EACCES"].includes(e.code)){t.skip("Sistema não permite criar links de teste");return;}throw e;}
+    const args=["--repo","octocat/agenda","--owner-type","user","--result",join(root,"result.json"),"--project-root",root];
+    await assert.rejects(main(["handoff-preview",input,"--out",join(root,"escape","sub","plan.json"),...args]),/fora da pasta real/);
+    assert.deepEqual(await fs.readdir(outside),[]);
+    await assert.rejects(main(["handoff-preview",input,"--out",join(root,"plan.json"),"--review-out",join(root,"alias","plan.json"),...args]),/colidem/);
+    await assert.rejects(fs.stat(join(root,"plan.json")),{code:"ENOENT"});
+  }finally{await rm(root,{recursive:true,force:true});await rm(outside,{recursive:true,force:true});}
+});

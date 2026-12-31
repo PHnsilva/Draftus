@@ -1,0 +1,148 @@
+{
+  "kind": "mcp-simulated-creation",
+  "count": 20,
+  "profile": "sprints",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cliVersion": "codex-cli 0.174.0",
+  "completeQualityPassed": false,
+  "manualTokens": 402712,
+  "toolTokens": 253941,
+  "reductionPercent": null,
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "manualTokens": 128826,
+      "toolTokens": 126957,
+      "reductionPercent": 1.4507940943598308
+    },
+    {
+      "pair": 1,
+      "valid": false,
+      "manualTokens": 273886,
+      "toolTokens": 126984,
+      "reductionPercent": null
+    },
+    {
+      "pair": 2,
+      "valid": false,
+      "manualTokens": null,
+      "toolTokens": null,
+      "reductionPercent": null
+    }
+  ],
+  "samples": [
+    {
+      "pair": 0,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 126730,
+        "cached_input_tokens": 122880,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 227,
+        "reasoning_output_tokens": 15
+      },
+      "totalTokens": 126957,
+      "elapsedMs": 12980,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "b910012e232d4e88e2a6d5e86a2445a81319348deca23781257aff7251c95dd2"
+    },
+    {
+      "pair": 0,
+      "route": "manual",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 127842,
+        "cached_input_tokens": 123392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 984,
+        "reasoning_output_tokens": 122
+      },
+      "totalTokens": 128826,
+      "elapsedMs": 25074,
+      "mcpCalls": [
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "4deddbfb8b797e6d044f7835813d0e135f0ff1a920f9fcbbe5cdb126f1e67fae"
+    },
+    {
+      "pair": 1,
+      "route": "manual",
+      "valid": false,
+      "error": "Agrupamento divergente",
+      "usage": {
+        "input_tokens": 271347,
+        "cached_input_tokens": 231552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2539,
+        "reasoning_output_tokens": 616
+      },
+      "totalTokens": 273886,
+      "elapsedMs": 65297,
+      "mcpCalls": [
+        "scenario_read",
+        "scenario_read",
+        "github_import_batch",
+        "scenario_read",
+        "github_import_batch",
+        "result_check",
+        "scenario_read",
+        "github_import_batch",
+        "result_check"
+      ],
+      "mcpErrors": [
+        {
+          "name": "github_import_batch",
+          "error": "Dependência ausente: @t1"
+        },
+        {
+          "name": "result_check",
+          "error": "Agrupamento divergente"
+        },
+        {
+          "name": "result_check",
+          "error": "Agrupamento divergente"
+        }
+      ],
+      "includedUsage": true,
+      "eventsSha256": "becd7dd7e7be83ca83f07460efdf5591783e9bda9d73c04f6f4f3d9a78db566d"
+    },
+    {
+      "pair": 1,
+      "route": "tool",
+      "valid": true,
+      "error": null,
+      "usage": {
+        "input_tokens": 126750,
+        "cached_input_tokens": 99584,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 234,
+        "reasoning_output_tokens": 35
+      },
+      "totalTokens": 126984,
+      "elapsedMs": 13144,
+      "mcpCalls": [
+        "scenario_read",
+        "project_organize",
+        "result_check"
+      ],
+      "mcpErrors": [],
+      "includedUsage": true,
+      "eventsSha256": "b8268020db48af60122eed3cbc37b0e146c1607a951b716ff43f1d78240976d8"
+    }
+  ]
+}

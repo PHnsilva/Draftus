@@ -1,0 +1,4 @@
+[
+  "Vou usar apenas o MCP benchmark para aplicar os presets às views, preservando as issues existentes.",
+  "Simulação concluída. [Projeto](https://github.com/users/octocat/projects/1)\n\n- **Bloqueadas** — agrupada por Sprint, filtro `is:open is:blocked`.\n- **Trabalho real** — agrupada por Status, filtro `is:open -label:exemplo`.\n\nAs 5 issues foram preservadas. MCP confirmou 2 ações aplicadas, sem pendências."
+]

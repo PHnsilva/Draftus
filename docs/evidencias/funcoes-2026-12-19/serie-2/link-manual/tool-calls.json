@@ -1,0 +1,56 @@
+[
+  {
+    "tool": "github_batch",
+    "status": "completed",
+    "arguments": {
+      "operations": [
+        {
+          "method": "addItem",
+          "args": [
+            "PVT_1",
+            "I_21"
+          ]
+        },
+        {
+          "method": "addItem",
+          "args": [
+            "PVT_1",
+            "I_22"
+          ]
+        },
+        {
+          "method": "addItem",
+          "args": [
+            "PVT_1",
+            "I_23"
+          ]
+        },
+        {
+          "method": "addItem",
+          "args": [
+            "PVT_1",
+            "I_24"
+          ]
+        },
+        {
+          "method": "addItem",
+          "args": [
+            "PVT_1",
+            "I_25"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"actions\":5}"
+        }
+      ],
+      "structuredContent": null,
+      "_meta": null
+    },
+    "error": null
+  }
+]
